@@ -1,0 +1,22 @@
+{
+  "attributes": {
+    "num_samples": 5,
+    "fields": {
+      "core": {
+        "atomic_numbers": "atom",
+        "positions": "atom",
+        "atomic_masses": "atom",
+        "atom_categories": "atom",
+        "velocities": "atom",
+        "neighbor_matrix": "atom",
+        "num_neighbors": "atom",
+        "forces": "atom",
+        "charge": "system",
+        "energy": "system"
+      },
+      "custom": {}
+    }
+  },
+  "zarr_format": 3,
+  "node_type": "group"
+}
