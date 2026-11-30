@@ -1,7 +1,7 @@
 {
   "model_id": "sPPB_type_research_trimer",
-  "created_utc": "2026-11-30T14:18:13+00:00",
-  "task_state": "constructed",
+  "created_utc": "2026-11-30T14:41:09+00:00",
+  "task_state": "minimised_provisional (pilot only)",
   "software": {
     "python": "3.12.13",
     "nvalchemi": "0.3.0",
@@ -34,30 +34,30 @@
     ],
     "reference_implementation": "aimnet 0.2.0 AIMNet2Calculator (same checkpoint)",
     "checks": {
-      "energy vs AIMNet2 reference, max |diff| (meV)": 0.37426105700433254,
-      "forces vs AIMNet2 reference, max |diff| (eV/\u00c5)": 3.796815872192383e-05,
-      "energy spread under rigid motions (meV)": 0.04693638766184449,
-      "forces vs -dE/dx (directional FD), max relative error": 0.0022596313788064014,
-      "batch of 6 vs single calls, max |dE| (meV)": 0.05439756205305457,
-      "batch of 6 vs single calls, max |dF| (eV/\u00c5)": 7.62939453125e-06,
-      "sum of partial charges, max |q_total| (e)": 2.0265579223632812e-06
+      "energy vs AIMNet2 reference, max |diff| (meV)": 0.4109209403395653,
+      "forces vs AIMNet2 reference, max |diff| (eV/\u00c5)": 3.814697265625e-05,
+      "energy spread under rigid motions (meV)": 0.055640528444200754,
+      "forces vs -dE/dx (directional FD), max relative error": 0.0027183269519515285,
+      "batch of 6 vs single calls, max |dE| (meV)": 0.05787669215351343,
+      "batch of 6 vs single calls, max |dF| (eV/\u00c5)": 6.67572021484375e-06,
+      "sum of partial charges, max |q_total| (e)": 6.794929504394531e-06
     },
     "timing": {
       "1": {
-        "ms_per_call": 12.929011000020788,
-        "peak_GB": 0.16822272
+        "ms_per_call": 13.31516933335782,
+        "peak_GB": 0.326203392
       },
       "4": {
-        "ms_per_call": 13.448999999885322,
-        "peak_GB": 0.388013568
+        "ms_per_call": 13.607283000055759,
+        "peak_GB": 0.548716032
       },
       "16": {
-        "ms_per_call": 24.72119300000486,
-        "peak_GB": 1.270218752
+        "ms_per_call": 24.745533333316416,
+        "peak_GB": 1.428265472
       },
       "32": {
-        "ms_per_call": 43.0351496665935,
-        "peak_GB": 2.444673536
+        "ms_per_call": 43.209242333280905,
+        "peak_GB": 2.60363264
       }
     }
   },
@@ -106,5 +106,32 @@
       "2-pi turn: max coordinate change, \u00c5": 4.440892098500626e-15,
       "Batch of 2 (float32) vs single (float64), max |diff| deg": 9.461829312819921e-05
     }
+  },
+  "pilot": {
+    "isomers": {
+      "pppppp": "isomer_01",
+      "mmmmmm": "isomer_36",
+      "pmpmpm": "isomer_19"
+    },
+    "seeds_per_isomer": 16,
+    "seed_base": 20261130,
+    "relaxation": {
+      "fire_fmax": 0.02,
+      "fire_steps": 2000,
+      "final_fmax": 0.002,
+      "final_steps": 10000
+    },
+    "embed_s_total": 70.2,
+    "relax_s_total": 324.5,
+    "ms_per_molecule_step": 2.344,
+    "molecule_steps": 138421,
+    "accepted": 48,
+    "seeds": 48,
+    "outputs": [
+      "pilot/seeds.csv",
+      "pilot/minima_provisional.csv",
+      "pilot/minima_provisional.sdf"
+    ],
+    "note": "CSV in place of parquet: pyarrow is not installed"
   }
 }
