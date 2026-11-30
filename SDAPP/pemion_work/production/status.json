@@ -1,0 +1,32 @@
+{
+  "state": "finished",
+  "n_starts": 2448,
+  "n_chunks": 10,
+  "settings": {
+    "grid_backgrounds": 2,
+    "sobol_points": 256,
+    "sobol_backgrounds": 4,
+    "etkdg_starts": 128,
+    "etkdg_seed_base": 31000000,
+    "background_seed_base": 32000000,
+    "sobol_seed_base": 33000000,
+    "kappa_eV": 0.5,
+    "restrained_fmax": 0.05,
+    "restrained_steps": 1000,
+    "fire_fmax": 0.02,
+    "fire_steps": 2000,
+    "final_fmax": 0.002,
+    "final_steps": 10000,
+    "chunk_size": 256,
+    "batch_size": 64,
+    "refill_every": 10
+  },
+  "updated_utc": "2026-11-30T17:50:05+00:00",
+  "pid": 73881,
+  "chunks_done": 10,
+  "last_chunk": 9,
+  "last_chunk_minutes": 9.8,
+  "eta_hours": 0.0,
+  "hours": 2.69,
+  "accepted": 1974
+}

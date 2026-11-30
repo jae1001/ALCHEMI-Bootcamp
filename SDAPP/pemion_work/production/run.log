@@ -1,0 +1,37 @@
+/home/ubuntu/workspace/.alchemi-runtime/venv/lib/python3.12/site-packages/nvalchemi/models/aimnet2.py:354: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  values = [float(v) for v in (rc_s, rc_v) if v is not None]
+[2026-11-30 15:08:55 UTC] start: search of ['pppppp', 'mmmmmm', 'pmpmpm']; settings {"grid_backgrounds": 2, "sobol_points": 256, "sobol_backgrounds": 4, "etkdg_starts": 128, "etkdg_seed_base": 31000000, "background_seed_base": 32000000, "sobol_seed_base": 33000000, "kappa_eV": 0.5, "restrained_fmax": 0.05, "restrained_steps": 1000, "fire_fmax": 0.02, "fire_steps": 2000, "final_fmax": 0.002, "final_steps": 10000, "chunk_size": 256, "batch_size": 64, "refill_every": 10}; 6 embedding workers; output /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/production
+W1130 15:09:35.466000 73881 torch/_dynamo/convert_frame.py:1853] [6/8] torch._dynamo hit config.recompile_limit (8)
+W1130 15:09:35.466000 73881 torch/_dynamo/convert_frame.py:1853] [6/8]    function: 'neighbor_list' (/home/ubuntu/workspace/.alchemi-runtime/venv/lib/python3.12/site-packages/nvalchemiops/torch/neighbors/__init__.py:102)
+W1130 15:09:35.466000 73881 torch/_dynamo/convert_frame.py:1853] [6/8]    last reason: 6/7: cutoff == 15.0  # _batch_naive_neighbor_matrix_no_pbc(  # nvalchemiops/torch/neighbors/batch_naive.py:1968 in batch_naive_neighbor_list (_ops.py:871 in __call__)
+W1130 15:09:35.466000 73881 torch/_dynamo/convert_frame.py:1853] [6/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1130 15:09:35.466000 73881 torch/_dynamo/convert_frame.py:1853] [6/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[2026-11-30 15:09:39 UTC] backgrounds: 12 embedded and relaxed to 0.02 eV/A -> backgrounds.sdf
+[2026-11-30 15:09:39 UTC] starts: 2448 in 10 chunks of up to 256 (1296 grid, 768 Sobol, 384 ETKDG)
+/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/pemion_lib.py:112: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  now = float(dihedrals(torch.as_tensor(pos), torch.as_tensor([quartet])))
+[2026-11-30 15:33:10 UTC] chunk 0: 256 starts (grid 256) in 23.5 min; accepted 244, other {'rejected_impossible': 10, 'changed_microstate': 2}; 9 chunks left, about 3.5 h
+[2026-11-30 15:52:52 UTC] chunk 1: 256 starts (grid 176, sobol 80) in 19.7 min; accepted 198, other {'rejected_impossible': 47, 'changed_microstate': 11}; 8 chunks left, about 2.9 h
+[2026-11-30 16:09:51 UTC] chunk 2: 256 starts (sobol 176, grid 80) in 17.0 min; accepted 175, other {'rejected_impossible': 71, 'changed_microstate': 10}; 7 chunks left, about 2.3 h
+[2026-11-30 16:21:03 UTC] chunk 3: 256 starts (grid 256) in 11.2 min; accepted 152, other {'rejected_impossible': 92, 'changed_microstate': 12}; 6 chunks left, about 1.8 h
+[2026-11-30 16:35:25 UTC] chunk 4: 256 starts (sobol 160, grid 96) in 14.4 min; accepted 203, other {'rejected_impossible': 38, 'changed_microstate': 14, 'unconverged': 1}; 5 chunks left, about 1.4 h
+[2026-11-30 16:50:22 UTC] chunk 5: 256 starts (grid 160, sobol 96) in 15.0 min; accepted 176, other {'rejected_impossible': 61, 'changed_microstate': 19}; 4 chunks left, about 1.1 h
+[2026-11-30 17:07:53 UTC] chunk 6: 256 starts (grid 256) in 17.5 min; accepted 219, other {'rejected_impossible': 29, 'changed_microstate': 6, 'unconverged': 2}; 3 chunks left, about 0.8 h
+[2026-11-30 17:24:44 UTC] chunk 7: 256 starts (sobol 240, grid 16) in 16.9 min; accepted 209, other {'rejected_impossible': 36, 'changed_microstate': 11}; 2 chunks left, about 0.6 h
+[2026-11-30 17:24:44 UTC] waiting for the ETKDG embeddings to finish ...
+[2026-11-30 17:24:44 UTC] ETKDG embeddings: 384/384 succeeded
+[2026-11-30 17:40:09 UTC] chunk 8: 256 starts (etkdg 240, sobol 16) in 15.4 min; accepted 254, other {'changed_microstate': 1, 'rejected_impossible': 1}; 1 chunks left, about 0.3 h
+[2026-11-30 17:49:59 UTC] chunk 9: 144 starts (etkdg 144) in 9.8 min; accepted 144, other {}; 0 chunks left, about 0.0 h
+[2026-11-30 17:50:05 UTC] finished; per isomer, family and status:
+status         changed_microstate  minimised_provisional  rejected_impossible  unconverged
+word   family                                                                             
+mmmmmm etkdg                    0                    128                    0            0
+       grid                    23                    290                  119            0
+       sobol                   16                    177                   62            1
+pmpmpm etkdg                    0                    128                    0            0
+       grid                    19                    340                   71            2
+       sobol                   12                    212                   32            0
+pppppp etkdg                    0                    128                    0            0
+       grid                     8                    384                   40            0
+       sobol                    8                    187                   61            0
