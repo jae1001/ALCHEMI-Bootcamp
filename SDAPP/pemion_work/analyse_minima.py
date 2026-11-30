@@ -15,10 +15,15 @@ Identity test (all three must hold; energy is only a prefilter, as the guideline
   * every one of the six bridge torsions within TORS_TOL (periodic difference);
   * identical directed acid hydrogen-bond pattern (donor group -> acceptor group, H...O < 2.2 A), so different acid
     proton arrangements are never merged.
-Usage: python analyse_minima.py
+Usage: python analyse_minima.py              round 1 only -> production/analysis/
+       python analyse_minima.py --round2     rounds 1 + 2 clustered together -> production_round2/analysis/, plus
+                                             round-2 statistics: whether hops return to their parent basin or find a
+                                             lower one, and whether the fresh Sobol round (sobol2) found basins within
+                                             20 kJ/mol that round 1 never reached (the section 9 test)
 """
 from __future__ import annotations
 
+import argparse
 import json
 import sys
 from pathlib import Path
@@ -107,13 +112,29 @@ def cluster(rows, rmsd_tol, tors_tol):
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    table = pd.read_csv(PROD / "minima_all.csv")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--round2", action="store_true")
+    args = ap.parse_args()
+    sources = [(1, PROD / "minima_all.csv", PROD / "minima_all.sdf")]
+    out_dir = OUT
+    if args.round2:
+        r2 = WORK / "production_round2"
+        sources.append((2, r2 / "minima_round2.csv", r2 / "minima_round2.sdf"))
+        out_dir = r2 / "analysis"
+    out_dir.mkdir(exist_ok=True)
+    parts = []
+    for rnd, csv, _ in sources:
+        t = pd.read_csv(csv)
+        t["round"] = rnd
+        parts.append(t)
+    table = pd.concat(parts, ignore_index=True)
     acc = table[table.status == "minimised_provisional"].copy()
     names = set(acc.start_id)
-    sdf = {m.GetProp("_Name"): m for m in Chem.SDMolSupplier(str(PROD / "minima_all.sdf"), removeHs=False)
-           if m is not None and m.GetProp("_Name") in names}
-    assert len(sdf) == len(acc), (len(sdf), len(acc))
+    sdf = {}
+    for _, _, sdf_path in sources:
+        sdf.update({m.GetProp("_Name"): m for m in Chem.SDMolSupplier(str(sdf_path), removeHs=False)
+                    if m is not None and m.GetProp("_Name") in names})
+    assert len(sdf) == len(acc) == len(names), (len(sdf), len(acc), len(names))
 
     basin_rows, assign_rows, sens_rows, conv, lowest = [], [], [], {}, []
     for word, g in acc.groupby("word"):
@@ -140,7 +161,8 @@ def main():
         members = {b: [] for b in reps}
         for i, (b, d, t) in enumerate(assign):
             members[b].append(i)
-            assign_rows.append({"start_id": g.start_id[i], "word": word, "basin_id": bid[b],
+            assign_rows.append({"start_id": g.start_id[i], "word": word, "round": int(g["round"][i]),
+                                "family": g.family[i], "basin_id": bid[b],
                                 "rel_kJ_mol": rows[i]["kj"], "rmsd_to_rep_A": d, "torsion_to_rep_deg": t})
         for k, b in enumerate(reps):
             mem = g.iloc[members[b]]
@@ -149,6 +171,8 @@ def main():
                 "rel_kJ_mol": rows[b]["kj"], "energy_eV": g.energy_eV[b], "fmax_eV_A": g.fmax_eV_A[b],
                 "representative": g.start_id[b], "times_found": len(mem),
                 "families": "+".join(sorted(mem.family.unique())), "n_families": mem.family.nunique(),
+                "rounds": "+".join(str(x) for x in sorted(mem["round"].unique())),
+                "found_in_round_1": bool((mem["round"] == 1).any()),
                 "backgrounds": "+".join(str(int(x)) for x in sorted(mem.background.dropna().unique())),
                 "n_acid_hbonds": len(rows[b]["hb"]),
                 "hbond_pattern": ";".join(f"{a}>{c}" for a, c in rows[b]["hb"]),
@@ -178,11 +202,34 @@ def main():
             "fresh_rounds_without_new_low_basin": 0,
             "verdict": "search_incomplete",
         }
+        if args.round2:
+            a = pd.DataFrame([r for r in assign_rows if r["word"] == word])
+            bb = b.set_index("basin_id")
+            hops = a[a.family == "hop"].merge(table[["start_id", "parent_basin"]], on="start_id")
+            # Parent basins are named in round-1 numbering; map each to its combined basin via its representative.
+            r1b = pd.read_csv(OUT / "basins.csv").set_index("basin_id").representative
+            rep_to_basin = a.set_index("start_id").basin_id
+            hops["parent_now"] = hops.parent_basin.map(r1b).map(rep_to_basin)
+            hops["parent_kj"] = hops.parent_now.map(bb.rel_kJ_mol)
+            fresh = a[(a.family == "sobol2")]
+            new_low = lead[~lead.found_in_round_1]
+            r1_low = float(b[b.found_in_round_1].rel_kJ_mol.min())
+            conv[word].update({
+                "round2_hops_accepted": len(hops),
+                "hops_back_in_parent_basin": int((hops.basin_id == hops.parent_now).sum()),
+                "hops_lower_than_parent": int((hops.rel_kJ_mol < hops.parent_kj - 0.1).sum()),
+                "sobol2_accepted": len(fresh),
+                "lowest_improvement_over_round1_kJ": round(r1_low, 3),
+                "new_basins_within_window_not_in_round1": len(new_low),
+                "new_basins_within_window_from_sobol2_only": int(new_low.families.eq("sobol2").sum()),
+                "new_basins_within_window_from_hops": int(new_low.families.str.contains("hop").sum()),
+                "fresh_rounds_without_new_low_basin": int(not new_low.families.str.contains("sobol2").any()),
+            })
 
-    pd.DataFrame(basin_rows).to_csv(OUT / "basins.csv", index=False)
-    pd.DataFrame(assign_rows).to_csv(OUT / "assignment.csv", index=False)
-    pd.DataFrame(sens_rows).to_csv(OUT / "sensitivity.csv", index=False)
-    w = Chem.SDWriter(str(OUT / "basins_lowest.sdf"))
+    pd.DataFrame(basin_rows).to_csv(out_dir / "basins.csv", index=False)
+    pd.DataFrame(assign_rows).to_csv(out_dir / "assignment.csv", index=False)
+    pd.DataFrame(sens_rows).to_csv(out_dir / "sensitivity.csv", index=False)
+    w = Chem.SDWriter(str(out_dir / "basins_lowest.sdf"))
     w.SetForceV3000(True)
     for m in lowest:
         w.write(m)
@@ -190,7 +237,8 @@ def main():
     conv["_settings"] = {"rmsd_tol_A": RMSD_TOL, "torsion_tol_deg": TORS_TOL, "hbond_cut_A": HB_CUT,
                          "energy_prefilter_kJ": E_PREFILTER, "window_kJ": WINDOW,
                          "label": "sPPB_type_research_trimer; AIMNet2+Coulomb+D3, provisional (no quantum reference)"}
-    (OUT / "convergence.json").write_text(json.dumps(conv, indent=2))
+    conv["_settings"]["rounds"] = [s[0] for s in sources]
+    (out_dir / "convergence.json").write_text(json.dumps(conv, indent=2))
     print(json.dumps(conv, indent=2))
     print(pd.DataFrame(sens_rows).to_string(index=False))
 
