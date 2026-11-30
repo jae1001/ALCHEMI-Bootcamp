@@ -150,8 +150,9 @@ def chemical_state(mol, pos):
     return "intact" if not issues else "; ".join(issues)
 
 
-def impossible(mol, pos, min_heavy=0.7):
-    """Geometrically impossible proposal: two heavy atoms nearly on top of each other."""
+def impossible(mol, pos, min_heavy=1.0):
+    """Geometrically impossible proposal: two heavy atoms closer than 1.0 A (the test run showed 0.7-1.0 A overlaps
+    tearing bonds apart under the restrained relaxation, so they are rejected and recorded, not relaxed)."""
     heavy = np.array([a.GetAtomicNum() > 1 for a in mol.GetAtoms()])
     p = pos[heavy]
     d = np.linalg.norm(p[:, None] - p[None], axis=-1) + np.eye(len(p)) * 10
@@ -208,8 +209,10 @@ def to_atomic_data(mol, pos, device, simulation_id=None):
     atoms = Atoms([a.GetSymbol() for a in mol.GetAtoms()], positions=np.asarray(pos, dtype=float))
     atoms.info["charge"] = Chem.GetFormalCharge(mol)
     data = AtomicData.from_atoms(atoms, device=device)
-    if simulation_id is not None:
-        data.simulation_id = torch.full_like(data.simulation_id, int(simulation_id))
+    if simulation_id is not None:                         # per-molecule fields used by refilled FusedStage runs
+        dev = data.positions.device
+        data.add_system_property("simulation_id", torch.tensor([[int(simulation_id)]], dtype=torch.long, device=dev))
+        data.add_system_property("status", torch.zeros((1, 1), dtype=torch.long, device=dev))
     return data
 
 
