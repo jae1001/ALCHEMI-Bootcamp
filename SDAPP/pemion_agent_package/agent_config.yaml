@@ -1,0 +1,73 @@
+# Proposed study settings. ALCHEMI orchestration must read and validate them.
+# No model checkpoint or GPU job has been selected or executed by this file.
+study:
+  model_id: sPPB_type_research_trimer
+  commercial_hnn8_identity_asserted: false
+  repeats: 3
+  end_caps: phenyl
+  acid_groups: 12
+  protonation: all_SO3H
+  charge: 0
+  multiplicity: 1
+  periodic: [false, false, false]
+  solvent: none
+  expected_formula: C198H134O36S12
+  expected_atoms_with_hydrogens: 380
+  expected_unique_graphs: 36
+  target_chart: bridge_1
+  monitor_other_chart: bridge_2
+  spectator_degrees_of_freedom: mobile
+  constitutional_weights: unspecified
+potential:
+  candidate_family: AIMNet2_or_validated_polymer_MLIP
+  checkpoint: null
+  checkpoint_sha256: null
+  energy_unit: eV_per_molecule
+  force_unit: eV_per_angstrom
+  requires_force_energy_consistency_check: true
+  quantum_reference_status: pending
+pilot:
+  words: [pppppp, mmmmmm, pmpmpm]
+  etkdg_seeds_each: 16
+  initial_batch_size: 4
+production:
+  etkdg_seeds_each: 128
+  joint_grid_angles_degrees: [-150, -90, -30, 30, 90, 150]
+  joint_grid_spectator_backgrounds: 2
+  scrambled_sobol_triplets_each: 256
+  sobol_spectator_backgrounds: 4
+  initial_proposals_per_isomer: 816
+  gpu_hour_budget: null
+relaxation:
+  initial_fmax_eV_per_angstrom: 0.02
+  initial_steps: 2000
+  final_fmax_eV_per_angstrom: 0.002
+  final_steps: 10000
+  reported_minimum_check_fmax_eV_per_angstrom: 0.001
+  periodic_restraint_kappa_eV: 0.5
+  remove_all_restraints_before_ranking: true
+clustering:
+  initial_heavy_atom_rmsd_angstrom: 0.35
+  initial_periodic_torsion_tolerance_degrees: 15
+  preserve_acid_proton_microstates: true
+  allow_reflection_alignment: false
+  deduplicate_across_constitutional_isomers: false
+optional_metadynamics:
+  enabled_after_static_pilot: false
+  temperature_K: 300
+  time_step_fs: 0.25
+  sigma_degrees: [20, 20, 20]
+  periods_degrees: [360, 360, 360]
+  initial_hill_height_kJ_per_mol: 0.25
+  bias_factor: 10
+  deposition_steps: 500
+  walkers_per_isomer: 4
+  initial_time_ps_per_walker: 20
+  isolate_history_by: [isomer_id, chemical_state, coordinate_chart, replicate]
+convergence:
+  fresh_starts_per_round: 128
+  additional_rounds_without_new_low_minimum: 3
+  low_energy_window_kJ_per_mol: 20
+  best_energy_change_threshold_kJ_per_mol: 0.1
+  independent_rediscoveries: 3
+  proposal_families_for_rediscovery: 2

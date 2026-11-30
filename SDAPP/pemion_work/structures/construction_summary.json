@@ -1,0 +1,24 @@
+{
+  "model": "sPPB type Pemion-family neutral acid trimer",
+  "commercial_identity": "not asserted",
+  "n_repeat_blocks": 3,
+  "raw_regio_assignments": 64,
+  "unique_constitutional_graphs": 36,
+  "formula": "C198H134O36S12",
+  "heavy_atoms": 246,
+  "atoms_with_hydrogens": 380,
+  "acid_groups": 12,
+  "backbone_inter_ring_rotors": 14,
+  "targeted_torsions_per_bridge": 3,
+  "available_biphenyl_bridges": 2,
+  "geometry_optimisation": "not performed",
+  "conformational_search": "not performed",
+  "rdkit_version": "2026.03.4",
+  "example_seed": {
+    "isomer": "pppppp",
+    "embedding_status": 0,
+    "method": "ETKDGv3",
+    "seed": 11030,
+    "energy_status": "not evaluated with ALCHEMI or quantum chemistry"
+  }
+}

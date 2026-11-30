@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "constitutional_graphs": 36,
+  "raw_assignments": 64,
+  "palindromic_assignments": 8,
+  "roundtrip_sdf_identity": "passed",
+  "formula_charge_and_connectivity": "passed",
+  "torsion_atom_mapping": "passed",
+  "all_assignment_correspondences": "passed",
+  "alchemi_execution_test": "not run",
+  "energy_validation": "not run",
+  "example_3d_seed": "finite 3D coordinates and graph identity passed; not minimised"
+}

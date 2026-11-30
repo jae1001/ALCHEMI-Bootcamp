@@ -1,0 +1,110 @@
+{
+  "model_id": "sPPB_type_research_trimer",
+  "created_utc": "2026-11-30T14:18:13+00:00",
+  "task_state": "constructed",
+  "software": {
+    "python": "3.12.13",
+    "nvalchemi": "0.3.0",
+    "torch": "2.12.0+cu130",
+    "cuda": "13.0",
+    "rdkit": "2026.03.4",
+    "rdkit_pinned_by_package": "2026.9.3"
+  },
+  "hardware": {
+    "device": "cuda",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "gpu_memory_GB": 102.0
+  },
+  "potential": {
+    "candidate": "aimnet2-wb97m-d3_0",
+    "checkpoint_path": "/home/ubuntu/workspace/.alchemi-runtime/aimnet/aimnet2_wb97m_d3_0.pt",
+    "checkpoint_sha256": "f0f7c054539ad3261bd36f9b11c56d12f87cb723e25bea7521755bbd3ec24e28",
+    "qualification": "numerical checks against the reference implementation; no quantum-chemical reference (energies are provisional screening results)",
+    "model": "AIMNet2Wrapper + Coulomb (all pairs, float64) + DFTD3 (BJ, 15 \u00c5, smoothing 0.2)",
+    "coulomb_cutoff_A": 100.0,
+    "d3_params": {
+      "a1": 0.566,
+      "a2": 3.128,
+      "s8": 0.3908,
+      "cutoff": 15.0
+    },
+    "precision_fixes": [
+      "atomic_shift restored to float64 from the checkpoint",
+      "Coulomb summed in float64"
+    ],
+    "reference_implementation": "aimnet 0.2.0 AIMNet2Calculator (same checkpoint)",
+    "checks": {
+      "energy vs AIMNet2 reference, max |diff| (meV)": 0.37426105700433254,
+      "forces vs AIMNet2 reference, max |diff| (eV/\u00c5)": 3.796815872192383e-05,
+      "energy spread under rigid motions (meV)": 0.04693638766184449,
+      "forces vs -dE/dx (directional FD), max relative error": 0.0022596313788064014,
+      "batch of 6 vs single calls, max |dE| (meV)": 0.05439756205305457,
+      "batch of 6 vs single calls, max |dF| (eV/\u00c5)": 7.62939453125e-06,
+      "sum of partial charges, max |q_total| (e)": 2.0265579223632812e-06
+    },
+    "timing": {
+      "1": {
+        "ms_per_call": 12.929011000020788,
+        "peak_GB": 0.16822272
+      },
+      "4": {
+        "ms_per_call": 13.448999999885322,
+        "peak_GB": 0.388013568
+      },
+      "16": {
+        "ms_per_call": 24.72119300000486,
+        "peak_GB": 1.270218752
+      },
+      "32": {
+        "ms_per_call": 43.0351496665935,
+        "peak_GB": 2.444673536
+      }
+    }
+  },
+  "units": {
+    "energy": "eV per molecule",
+    "force": "eV/angstrom",
+    "reported_relative_energy": "kJ/mol",
+    "eV_to_kJ_per_mol": 96.48533212
+  },
+  "construction": {
+    "rebuilt_identical_to_shipped": true,
+    "validation": {
+      "passed": true,
+      "constitutional_graphs": 36,
+      "raw_assignments": 64,
+      "palindromic_assignments": 8,
+      "roundtrip_sdf_identity": "passed",
+      "formula_charge_and_connectivity": "passed",
+      "torsion_atom_mapping": "passed",
+      "all_assignment_correspondences": "passed",
+      "alchemi_execution_test": "not run",
+      "energy_validation": "not run",
+      "example_3d_seed": "finite 3D coordinates and graph identity passed; not minimised"
+    },
+    "pilot_isomers": {
+      "pppppp": "isomer_01",
+      "mmmmmm": "isomer_36",
+      "pmpmpm": "isomer_19"
+    }
+  },
+  "torsions": {
+    "pppppp_seed_bridge_1_deg": [
+      -99.92,
+      -146.06,
+      107.18
+    ],
+    "checks": {
+      "matches RDKit (seed + 200 random), max |diff| deg": 5.088887490341627e-14,
+      "rigid-motion invariance, max |diff| deg": 3.053332494204976e-13,
+      "autograd vs finite differences, max relative error": 4.998444191037674e-10,
+      "set_torsion: |reached - 77| deg": 0.0,
+      "set_torsion: max bond-length change, \u00c5": 3.1086244689504383e-15,
+      "set_torsion: max change of the other 5 torsions, deg": 7.63333123551244e-14,
+      "seam: all values in [-pi, pi)": true,
+      "seam: max |step - 1 deg|, deg": 9.044702375411876e-14,
+      "2-pi turn: max coordinate change, \u00c5": 4.440892098500626e-15,
+      "Batch of 2 (float32) vs single (float64), max |diff| deg": 9.461829312819921e-05
+    }
+  }
+}

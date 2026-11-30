@@ -1,0 +1,9 @@
+Read Pemion_trimer_ALCHEMI_agent_guideline.md and agent_config.yaml. Implement the specified scientific workflow using the installed NVIDIA ALCHEMI Toolkit, starting from the tested build_pemion_trimer.py and the graph inventory in structures/.
+
+Use the explicitly defined sPPB-type research trimer. Preserve its model qualification, acid state, caps, atom maps and constitutional-isomer identities. The three specified torsions are collective variables; all spectator coordinates must remain mobile during the final unconstrained relaxation.
+
+First inspect available dependencies and model checkpoints, record versions, rerun and validate the graph builder, and implement the molecular-data and torsion interfaces. Select a chemically appropriate available checkpoint and verify units, force/energy consistency and single-versus-batch agreement. Do not invent a checkpoint identifier or a missing model capability.
+
+Run the three-isomer pilot, retaining failures and provisional results. Estimate the production cost from observed timings, declare a finite budget consistent with the available allocation, and then carry out batched joint torsion searches for the full graph set. Do not buy cloud compute or launch an unbounded job without an existing allocation.
+
+Keep restrained search configurations, unbiased minima, relaxed energy surfaces and equilibrium free energies distinct. Do not Boltzmann-weight constitutional isomers, mix metadynamics histories between isomers, or present unperformed calculations as results. Deliver the data products and convergence report specified in the guideline. If a required dependency is absent, complete the independent stages, export the prepared inputs and report the precise remaining dependency.

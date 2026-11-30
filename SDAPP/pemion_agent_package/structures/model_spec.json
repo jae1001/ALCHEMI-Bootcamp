@@ -1,0 +1,51 @@
+{
+  "model": "sPPB type Pemion-family neutral acid trimer",
+  "commercial_identity": "not asserted",
+  "n_repeat_blocks": 3,
+  "raw_regio_assignments": 64,
+  "unique_constitutional_graphs": 36,
+  "formula": "C198H134O36S12",
+  "heavy_atoms": 246,
+  "atoms_with_hydrogens": 380,
+  "acid_groups": 12,
+  "backbone_inter_ring_rotors": 14,
+  "targeted_torsions_per_bridge": 3,
+  "available_biphenyl_bridges": 2,
+  "geometry_optimisation": "not performed",
+  "conformational_search": "not performed",
+  "rdkit_version": "2026.09.3",
+  "end_caps": "two phenyl caps",
+  "protonation": "12 neutral SO3H groups",
+  "charge": 0,
+  "multiplicity": 1,
+  "pbc": [
+    false,
+    false,
+    false
+  ],
+  "solvent": null,
+  "constitutional_weights": null,
+  "word_order": [
+    "U1L",
+    "U1R",
+    "U2L",
+    "U2R",
+    "U3L",
+    "U3R"
+  ],
+  "primary_chart": "bridge_1",
+  "secondary_chart": "bridge_2",
+  "ring_position_rules_1_based": {
+    "1": "para_sulfophenyl",
+    "2": "central_phenylene",
+    "3": "phenyl",
+    "4": "para_sulfophenyl",
+    "5": "external_if_p_else_H",
+    "6": "external_if_m_else_H"
+  },
+  "sources": [
+    "https://doi.org/10.1021/jacs.5b07865",
+    "https://doi.org/10.1002/anie.201703916"
+  ],
+  "scope": "Constructed research model; selected 3-CV search in a fully flexible trimer"
+}

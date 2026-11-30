@@ -1,0 +1,2 @@
+# Construction and graph validation only. Install ALCHEMI separately on its target GPU host.
+rdkit==2026.9.3
