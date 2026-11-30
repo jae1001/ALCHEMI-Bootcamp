@@ -1,0 +1,25 @@
+/home/ubuntu/workspace/.alchemi-runtime/venv/lib/python3.12/site-packages/nvalchemi/models/aimnet2.py:354: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  values = [float(v) for v in (rc_s, rc_v) if v is not None]
+[2026-11-30 22:08:53 UTC] start: round 2 of ['pppppp', 'mmmmmm', 'pmpmpm']; settings {"hop_basins": 16, "hop_copies": 8, "hop_kick_deg": [20.0, 40.0], "hop_acid_groups": [2, 4], "hop_seed_base": 34000000, "sobol_points": 128, "sobol_backgrounds": 4, "background_seed_base": 35000000, "sobol_seed_base": 36000000, "kappa_eV": 0.5, "restrained_fmax": 0.05, "restrained_steps": 1000, "fire_fmax": 0.02, "fire_steps": 2000, "final_fmax": 0.002, "final_steps": 10000, "chunk_size": 256, "batch_size": 64, "refill_every": 10}; output /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/production_round2
+W1130 22:09:27.818000 9851 torch/_dynamo/convert_frame.py:1853] [6/8] torch._dynamo hit config.recompile_limit (8)
+W1130 22:09:27.818000 9851 torch/_dynamo/convert_frame.py:1853] [6/8]    function: 'neighbor_list' (/home/ubuntu/workspace/.alchemi-runtime/venv/lib/python3.12/site-packages/nvalchemiops/torch/neighbors/__init__.py:102)
+W1130 22:09:27.818000 9851 torch/_dynamo/convert_frame.py:1853] [6/8]    last reason: 6/7: cutoff == 15.0  # _batch_naive_neighbor_matrix_no_pbc(  # nvalchemiops/torch/neighbors/batch_naive.py:1968 in batch_naive_neighbor_list (_ops.py:871 in __call__)
+W1130 22:09:27.818000 9851 torch/_dynamo/convert_frame.py:1853] [6/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1130 22:09:27.818000 9851 torch/_dynamo/convert_frame.py:1853] [6/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[2026-11-30 22:09:28 UTC] backgrounds: 12 new ones embedded and relaxed to 0.02 eV/A -> backgrounds.sdf
+/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/pemion_lib.py:112: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  now = float(dihedrals(torch.as_tensor(pos), torch.as_tensor([quartet])))
+[2026-11-30 22:09:33 UTC] starts: 768 in 3 chunks (384 hop, 384 sobol2)
+[2026-11-30 22:28:12 UTC] chunk 0: 256 starts (hop 128, sobol2 128) in 18.6 min; accepted 238, other {'rejected_impossible': 12, 'changed_microstate': 5, 'unconverged': 1}; 2 chunks left, about 0.6 h
+[2026-11-30 22:42:37 UTC] chunk 1: 256 starts (hop 128, sobol2 128) in 14.4 min; accepted 208, other {'rejected_impossible': 38, 'changed_microstate': 9, 'unconverged': 1}; 1 chunks left, about 0.3 h
+[2026-11-30 22:58:40 UTC] chunk 2: 256 starts (hop 128, sobol2 128) in 16.1 min; accepted 203, other {'rejected_impossible': 43, 'changed_microstate': 9, 'unconverged': 1}; 0 chunks left, about 0.0 h
+[2026-11-30 22:58:42 UTC] finished; per isomer, family and status:
+status         changed_microstate  minimised_provisional  rejected_impossible  unconverged
+word   family                                                                             
+mmmmmm hop                      8                     96                   23            1
+       sobol2                   1                    112                   15            0
+pmpmpm hop                      5                    101                   21            1
+       sobol2                   4                    102                   22            0
+pppppp hop                      2                    120                    6            0
+       sobol2                   3                    118                    6            1
