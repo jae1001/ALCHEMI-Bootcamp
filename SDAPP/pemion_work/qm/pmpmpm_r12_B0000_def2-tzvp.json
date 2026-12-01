@@ -1,0 +1,60 @@
+{
+  "label": "sPPB_type_research_trimer; quantum reference single point at the AIMNet2+Coulomb+D3 minimum geometry",
+  "name": "pmpmpm_B0000",
+  "tag": "pmpmpm_r12_B0000",
+  "source_sdf": "production_round2/analysis/basins_lowest.sdf",
+  "word": "pmpmpm",
+  "aimnet_energy_eV": -411449.8939405717,
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-tzvp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-06,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "converged": true,
+  "e_tot_hartree": -15120.2996732817,
+  "e_tot_eV": -411444.3145647545,
+  "dispersion_hartree": -0.9831773721347619,
+  "homo_lumo_gap_eV": 7.75821,
+  "overlap_eigenvectors_removed": 1,
+  "guess": "qm/pmpmpm_r12_B0000_def2-tzvp_timing4.chk",
+  "natm": 380,
+  "nao": 8502,
+  "nelectron": 1802,
+  "n_cycles": 5,
+  "wall_seconds": 4997.1,
+  "cycles": [
+    {
+      "cycle": 0,
+      "e_tot": -15120.29928678,
+      "seconds": 2202.9
+    },
+    {
+      "cycle": 1,
+      "e_tot": -15120.29900169,
+      "seconds": 836.0
+    },
+    {
+      "cycle": 2,
+      "e_tot": -15120.29967049,
+      "seconds": 792.4
+    },
+    {
+      "cycle": 3,
+      "e_tot": -15120.29967319,
+      "seconds": 616.7
+    },
+    {
+      "cycle": 4,
+      "e_tot": -15120.29967328,
+      "seconds": 549.1
+    }
+  ],
+  "recovered_from_log": "SCF converged; JSON rebuilt from the PySCF log after the original script crashed while writing it; dispersion recomputed from the geometry; wall_seconds = sum of cycles",
+  "recovered_utc": "2026-12-01T22:55:46+00:00"
+}

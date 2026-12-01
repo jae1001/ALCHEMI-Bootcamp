@@ -15,6 +15,7 @@ import argparse
 import gzip
 import json
 import platform
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -91,9 +92,9 @@ def main():
                    "conv_tol": a.conv_tol, "charge": charge, "spin": 0, "environment": "gas phase"},
         "converged": bool(mf.converged), "e_tot_hartree": float(e), "e_tot_eV": float(e) * 27.211386245988,
         "dispersion_hartree": float(np.sum(s.get("dispersion", 0.0))), "homo_lumo_gap_eV": float(s.get("gap", np.nan)),
-        "overlap_eigenvectors_removed": sum(int(l.split("WARN:")[1].split()[0]) for l in
-                                            Path(str(stem) + ".log").read_text().splitlines()
-                                            if "small eigenvectors of overlap matrix removed" in l),
+        # only PySCF's own warning lines: at verbose 4 the log also echoes this script's source
+        "overlap_eigenvectors_removed": sum(int(x) for x in re.findall(
+            r"^WARN: (\d+) small eigenvectors of overlap matrix removed", Path(str(stem) + ".log").read_text(), re.M)),
         "guess": str(a.guess_chk) if a.guess_chk else "minao",
         "natm": mol.natm, "nao": mol.nao, "nelectron": mol.nelectron,
         "n_cycles": len(cycles), "wall_seconds": round(wall, 1), "cycles": cycles,
