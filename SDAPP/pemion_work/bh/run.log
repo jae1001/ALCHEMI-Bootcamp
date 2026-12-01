@@ -1,0 +1,13 @@
+/home/ubuntu/workspace/.alchemi-runtime/venv/lib/python3.12/site-packages/nvalchemi/models/aimnet2.py:354: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  values = [float(v) for v in (rc_s, rc_v) if v is not None]
+[2026-12-01 16:17:55 UTC] start: 3 isomers x 64 chains from the lowest basins of rounds 1+2; settings {"chains": 64, "kT_kJ": 5.0, "p_acid": 0.5, "acid_groups": [1, 2], "torsions": [1, 3], "kick_deg": [10.0, 15.0], "proposal_tries": 10, "seed": 37000000, "fire_fmax": 0.02, "fire_steps": 2000, "final_fmax": 0.002, "final_steps": 10000, "batch_size": 64, "refill_every": 10}
+/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/pemion_lib.py:112: UserWarning: Creating a tensor from a list of numpy.ndarrays is extremely slow. Please consider converting the list to a single numpy.ndarray with numpy.array() before converting to a tensor. (Triggered internally at /pytorch/torch/csrc/utils/tensor_new.cpp:253.)
+  now = float(dihedrals(torch.as_tensor(pos), torch.as_tensor([quartet])))
+W1201 16:22:38.541000 6296 torch/_dynamo/convert_frame.py:1853] [6/8] torch._dynamo hit config.recompile_limit (8)
+W1201 16:22:38.541000 6296 torch/_dynamo/convert_frame.py:1853] [6/8]    function: 'neighbor_list' (/home/ubuntu/workspace/.alchemi-runtime/venv/lib/python3.12/site-packages/nvalchemiops/torch/neighbors/__init__.py:102)
+W1201 16:22:38.541000 6296 torch/_dynamo/convert_frame.py:1853] [6/8]    last reason: 6/7: cutoff == 15.0  # _batch_naive_neighbor_matrix_no_pbc(  # nvalchemiops/torch/neighbors/batch_naive.py:1968 in batch_naive_neighbor_list (_ops.py:871 in __call__)
+W1201 16:22:38.541000 6296 torch/_dynamo/convert_frame.py:1853] [6/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1201 16:22:38.541000 6296 torch/_dynamo/convert_frame.py:1853] [6/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+[2026-12-01 16:22:53 UTC] iteration 0: 192 proposals in 5.0 min (1.6 s per relaxation); status {'minimised_provisional': 186, 'changed_microstate': 6}; median steps 1010; proposal tries > 1: 5; pppppp accepted 43/64, best -30.1 kJ/mol vs rounds 1+2; mmmmmm accepted 31/64, best -22.6 kJ/mol vs rounds 1+2; pmpmpm accepted 47/64, best -12.7 kJ/mol vs rounds 1+2
+[2026-12-01 16:22:53 UTC] finished

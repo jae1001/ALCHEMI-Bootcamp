@@ -1,0 +1,14 @@
+{
+  "iterations_done": 1,
+  "words": [
+    "pppppp",
+    "mmmmmm",
+    "pmpmpm"
+  ],
+  "chains": 64,
+  "reference_eV": [
+    -411449.6516902182,
+    -411450.29970702325,
+    -411449.8939405717
+  ]
+}
