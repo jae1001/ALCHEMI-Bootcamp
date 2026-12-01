@@ -16,7 +16,7 @@ probability min(1, exp(-dE/kT)), kT = 5 kJ/mol. Every converged, intact minimum 
 not. Seeds: numpy SeedSequence([SEED, isomer number, chain, iteration]), so any step can be re-drawn exactly
 (the relaxations themselves are not bit-reproducible on the GPU, as found in the pilot).
 
-Output (bh/ unless --out): iter_NNN.csv + iter_NNN.sdf per iteration, state.npz (chain positions, current and best
+Output (bh/ unless --out): iter_NNN.csv + iter_NNN.sdf.gz (gzip, V3000) per iteration, state.npz (chain positions, current and best
 energies), state.json, status.json, run.log. A restart continues from the last finished iteration.
 Run:  python run_bh.py --iterations N        (total iterations; re-run with a larger N to extend)
       python run_bh.py --test                tiny end-to-end check into bh_test/
@@ -24,6 +24,7 @@ Run:  python run_bh.py --iterations N        (total iterations; re-run with a la
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import os
 import sys
@@ -168,7 +169,8 @@ def main():
         energy, fmax = E.evaluate(model, [mols[words[props[k][0]]] for k in ok], [relaxed[k][0] for k in ok], S, device)
         efm = {k: (e, f) for k, e, f in zip(ok, energy, fmax)}
 
-        writer = Chem.SDWriter(str(out / f"iter_{it:03d}.sdf"))
+        sdf_gz = gzip.open(out / f"iter_{it:03d}.sdf.gz", "wt")
+        writer = Chem.SDWriter(sdf_gz)
         writer.SetForceV3000(True)
         for k, (wi, c, _) in enumerate(props):
             r = rows[k]
@@ -197,6 +199,7 @@ def main():
                 if e < best_e[wi, c]:
                     best_pos[wi, c], best_e[wi, c] = p, e
         writer.close()
+        sdf_gz.close()
         d = pd.DataFrame(rows)
         d.to_csv(out / f"iter_{it:03d}.csv", index=False)
         tmp = out / "state.tmp.npz"
