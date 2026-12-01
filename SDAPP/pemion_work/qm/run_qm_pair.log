@@ -1,0 +1,3 @@
+[2026-12-01 21:31:23 UTC] 1/3 rounds 1+2 lowest, def2-TZVP, resumed from the timing checkpoint
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_r12_B0000_def2-tzvp.log
+pmpmpm_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_r12_B0000_def2-tzvp_timing4.chk

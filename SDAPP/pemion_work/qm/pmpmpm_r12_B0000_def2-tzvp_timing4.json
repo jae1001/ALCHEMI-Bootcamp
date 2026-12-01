@@ -19,7 +19,7 @@
   "e_tot_hartree": -15120.299355549952,
   "e_tot_eV": -411444.3059188332,
   "dispersion_hartree": -0.9831773721347619,
-  "homo_lumo_gap_hartree": 7.762777359239755,
+  "homo_lumo_gap_eV": 7.762777359239755,
   "natm": 380,
   "nao": 8502,
   "nelectron": 1802,

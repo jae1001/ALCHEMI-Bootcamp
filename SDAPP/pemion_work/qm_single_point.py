@@ -50,9 +50,10 @@ def main():
     ap.add_argument("--max-cycle", type=int, default=60)
     ap.add_argument("--guess-chk", type=Path, help="chkfile of a converged smaller-basis run to project from")
     ap.add_argument("--out", type=Path, default=WORK / "qm")
+    ap.add_argument("--tag", help="output file stem instead of --name (two SDFs can hold the same basin id)")
     a = ap.parse_args()
     a.out.mkdir(exist_ok=True)
-    stem = a.out / f"{a.name}_{a.basis}"
+    stem = a.out / f"{a.tag or a.name}_{a.basis}"
     m = load(a.sdf if a.sdf.is_absolute() else WORK / a.sdf, a.name)
     atoms = [(x.GetSymbol(), tuple(p)) for x, p in zip(m.GetAtoms(), m.GetConformer().GetPositions())]
     charge = Chem.GetFormalCharge(m)
@@ -83,13 +84,17 @@ def main():
     wall = time.time() - t_start
     s = mf.scf_summary
     res = {
-        "label": LABEL, "name": a.name, "source_sdf": str(a.sdf), "word": m.GetProp("word") if m.HasProp("word") else None,
+        "label": LABEL, "name": a.name, "tag": a.tag, "source_sdf": str(a.sdf), "word": m.GetProp("word") if m.HasProp("word") else None,
         "aimnet_energy_eV": float(m.GetProp("energy_eV")) if m.HasProp("energy_eV") else None,
         "method": {"xc": a.xc, "basis": a.basis, "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
                    "scf": "RKS, direct J/K on GPU (no density fitting)", "grids_level": a.grids_level,
                    "conv_tol": a.conv_tol, "charge": charge, "spin": 0, "environment": "gas phase"},
         "converged": bool(mf.converged), "e_tot_hartree": float(e), "e_tot_eV": float(e) * 27.211386245988,
-        "dispersion_hartree": float(np.sum(s.get("dispersion", 0.0))), "homo_lumo_gap_hartree": float(s.get("gap", np.nan)),
+        "dispersion_hartree": float(np.sum(s.get("dispersion", 0.0))), "homo_lumo_gap_eV": float(s.get("gap", np.nan)),
+        "overlap_eigenvectors_removed": sum(int(l.split("WARN:")[1].split()[0]) for l in
+                                            Path(str(stem) + ".log").read_text().splitlines()
+                                            if "small eigenvectors of overlap matrix removed" in l),
+        "guess": str(a.guess_chk) if a.guess_chk else "minao",
         "natm": mol.natm, "nao": mol.nao, "nelectron": mol.nelectron,
         "n_cycles": len(cycles), "wall_seconds": round(wall, 1), "cycles": cycles,
         "software": {"gpu4pyscf": gpu4pyscf.__version__, "pyscf": pyscf.__version__, "cupy": cupy.__version__,
