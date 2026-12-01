@@ -1,0 +1,4 @@
+[2026-12-01 16:25:38 UTC] watching run_bh.py (PID 12989); will commit, push and stop Brev instance nvidia-alchemi-tutorial-4b94f9 afterwards
+[2026-12-01 16:26:22 UTC] watching run_bh.py (PID 12995); will commit, push and stop Brev instance nvidia-alchemi-tutorial-4b94f9 afterwards
+[2026-12-01 18:26:42 UTC] basin hopping ended: state/iterations 'finished 24'
+[2026-12-01 18:26:16 UTC] iteration 23: 192 proposals in 6.4 min (2.0 s per relaxation); status {'minimised_provisional': 183, 'changed_microstate': 8, 'unconverged': 1}; median steps 958; proposal tries > 1: 7; pppppp accepted 34/64, best -65.2 kJ/mol vs rounds 1+2; mmmmmm accepted 29/64, best -80.3 kJ/mol vs rounds 1+2; pmpmpm accepted 33/64, best -109.4 kJ/mol vs rounds 1+2
