@@ -20,10 +20,16 @@ Usage: python analyse_minima.py              round 1 only -> production/analysis
                                              round-2 statistics: whether hops return to their parent basin or find a
                                              lower one, and whether the fresh Sobol round (sobol2) found basins within
                                              20 kJ/mol that round 1 never reached (the section 9 test)
+       python analyse_minima.py --bh         rounds 1 + 2 + basin hopping (bh/iter_*.csv, .sdf.gz) clustered together
+                                             -> bh/analysis/. A chain that revisits a basin is not an independent find,
+                                             so basins also report independent_finds = distinct non-BH starts + distinct
+                                             BH chains, and the >=3-seed test uses it; best_by_iteration.csv gives the
+                                             lowest energy so far after each BH iteration.
 """
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import sys
 from pathlib import Path
@@ -114,6 +120,7 @@ def cluster(rows, rmsd_tol, tors_tol):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--round2", action="store_true")
+    ap.add_argument("--bh", action="store_true")
     args = ap.parse_args()
     sources = [(1, PROD / "minima_all.csv", PROD / "minima_all.sdf")]
     out_dir = OUT
@@ -121,6 +128,11 @@ def main():
         r2 = WORK / "production_round2"
         sources.append((2, r2 / "minima_round2.csv", r2 / "minima_round2.sdf"))
         out_dir = r2 / "analysis"
+    if args.bh:
+        r2, bh = WORK / "production_round2", WORK / "bh"
+        sources.append((2, r2 / "minima_round2.csv", r2 / "minima_round2.sdf"))
+        sources += [(3, f, f.with_suffix("").with_suffix(".sdf.gz")) for f in sorted(bh.glob("iter_*.csv"))]
+        out_dir = bh / "analysis"
     out_dir.mkdir(exist_ok=True)
     parts = []
     for rnd, csv, _ in sources:
@@ -129,14 +141,18 @@ def main():
         parts.append(t)
     table = pd.concat(parts, ignore_index=True)
     acc = table[table.status == "minimised_provisional"].copy()
+    # independent seed: a non-BH start is its own seed; all minima of one BH chain share one seed
+    acc["seed"] = np.where(acc["round"] == 3, "bh_chain_" + acc.get("chain", pd.Series(dtype=float)).fillna(-1)
+                           .astype(int).astype(str), acc.start_id)
     names = set(acc.start_id)
     sdf = {}
     for _, _, sdf_path in sources:
-        sdf.update({m.GetProp("_Name"): m for m in Chem.SDMolSupplier(str(sdf_path), removeHs=False)
-                    if m is not None and m.GetProp("_Name") in names})
+        supplier = (Chem.ForwardSDMolSupplier(gzip.open(sdf_path), removeHs=False) if sdf_path.suffix == ".gz"
+                    else Chem.SDMolSupplier(str(sdf_path), removeHs=False))
+        sdf.update({m.GetProp("_Name"): m for m in supplier if m is not None and m.GetProp("_Name") in names})
     assert len(sdf) == len(acc) == len(names), (len(sdf), len(acc), len(names))
 
-    basin_rows, assign_rows, sens_rows, conv, lowest = [], [], [], {}, []
+    basin_rows, assign_rows, sens_rows, conv, lowest, best_rows = [], [], [], {}, [], []
     for word, g in acc.groupby("word"):
         g = g.sort_values("energy_eV").reset_index(drop=True)
         template = sdf[g.start_id[0]]
@@ -174,6 +190,8 @@ def main():
                 "rounds": "+".join(str(x) for x in sorted(mem["round"].unique())),
                 "found_in_round_1": bool((mem["round"] == 1).any()),
                 "backgrounds": "+".join(str(int(x)) for x in sorted(mem.background.dropna().unique())),
+                "independent_finds": mem.seed.nunique(),
+                "bh_chains": int(mem[mem["round"] == 3].seed.nunique()),
                 "n_acid_hbonds": len(rows[b]["hb"]),
                 "hbond_pattern": ";".join(f"{a}>{c}" for a, c in rows[b]["hb"]),
                 **{c: g[c][b] for c in TORS}})
@@ -194,7 +212,9 @@ def main():
             "accepted_minima": n, "basins": len(b), f"basins_within_{WINDOW:.0f}kJ": len(lead),
             "lowest_energy_eV": float(e0), "lowest_basin_times_found": int(b.times_found.iloc[0]),
             "lowest_basin_families": b.families.iloc[0],
-            "leading_basins_found_>=3_seeds_and_>=2_families": int(((lead.times_found >= 3) & (lead.n_families >= 2)).sum()),
+            "lowest_basin_independent_finds": int(b.independent_finds.iloc[0]),
+            "lowest_basin_acid_hbonds": int(b.n_acid_hbonds.iloc[0]),
+            "leading_basins_found_>=3_seeds_and_>=2_families": int(((lead.independent_finds >= 3) & (lead.n_families >= 2)).sum()),
             # Good-Turing: chance that one more start lands in a so-far-unseen basin within the window
             "p_new_low_basin_per_start": singles_low / n,
             "distinct_hbond_patterns_in_window": int(lead.hbond_pattern.nunique()),
@@ -202,6 +222,24 @@ def main():
             "fresh_rounds_without_new_low_basin": 0,
             "verdict": "search_incomplete",
         }
+        if args.bh:
+            prev = b[b.rounds.str.contains("1|2")]
+            prev_low = float(prev.rel_kJ_mol.min())
+            new_low = lead[~lead.rounds.str.contains("1|2")]
+            gb = g[g["round"] == 3]
+            best = gb.groupby("iteration").energy_eV.min().cummin()
+            e12 = float(g[g["round"] < 3].energy_eV.min())
+            best_rows.extend({"word": word, "iteration": int(i), "best_rel_rounds12_kJ_mol": (e - e12) * EV}
+                             for i, e in best.items())
+            conv[word].update({
+                "bh_minima_converged_intact": len(gb),
+                "lowest_improvement_over_rounds12_kJ": round(prev_low, 3),
+                "new_basins_within_window_not_in_rounds12": len(new_low),
+                "last_iteration_with_new_lowest": int(best.diff().fillna(-1).lt(-1e-6).iloc[::-1].idxmax()),
+                "acid_hbonds_rounds12_lowest": int(prev.n_acid_hbonds.iloc[0]),
+                "spearman_energy_vs_acid_hbonds_in_lowest_200": float(
+                    b.head(200)[["rel_kJ_mol", "n_acid_hbonds"]].corr(method="spearman").iloc[0, 1]),
+            })
         if args.round2:
             a = pd.DataFrame([r for r in assign_rows if r["word"] == word])
             bb = b.set_index("basin_id")
@@ -229,6 +267,8 @@ def main():
     pd.DataFrame(basin_rows).to_csv(out_dir / "basins.csv", index=False)
     pd.DataFrame(assign_rows).to_csv(out_dir / "assignment.csv", index=False)
     pd.DataFrame(sens_rows).to_csv(out_dir / "sensitivity.csv", index=False)
+    if best_rows:
+        pd.DataFrame(best_rows).to_csv(out_dir / "best_by_iteration.csv", index=False)
     w = Chem.SDWriter(str(out_dir / "basins_lowest.sdf"))
     w.SetForceV3000(True)
     for m in lowest:
@@ -237,7 +277,7 @@ def main():
     conv["_settings"] = {"rmsd_tol_A": RMSD_TOL, "torsion_tol_deg": TORS_TOL, "hbond_cut_A": HB_CUT,
                          "energy_prefilter_kJ": E_PREFILTER, "window_kJ": WINDOW,
                          "label": "sPPB_type_research_trimer; AIMNet2+Coulomb+D3, provisional (no quantum reference)"}
-    conv["_settings"]["rounds"] = [s[0] for s in sources]
+    conv["_settings"]["rounds"] = sorted({s[0] for s in sources})
     (out_dir / "convergence.json").write_text(json.dumps(conv, indent=2))
     print(json.dumps(conv, indent=2))
     print(pd.DataFrame(sens_rows).to_string(index=False))
