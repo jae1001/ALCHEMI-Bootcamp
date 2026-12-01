@@ -1,0 +1,95 @@
+{
+  "label": "sPPB_type_research_trimer; quantum reference single point at the AIMNet2+Coulomb+D3 minimum geometry",
+  "name": "pmpmpm_B0000",
+  "tag": "pmpmpm_bh_B0000",
+  "source_sdf": "bh/analysis/basins_lowest.sdf",
+  "word": "pmpmpm",
+  "aimnet_energy_eV": -411451.0277768841,
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-svp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-08,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "converged": true,
+  "e_tot_hartree": -15106.4711089892,
+  "e_tot_eV": -411068.0201605638,
+  "dispersion_hartree": -1.0281113613148711,
+  "homo_lumo_gap_eV": 7.97488,
+  "overlap_eigenvectors_removed": 0,
+  "guess": "minao",
+  "natm": 380,
+  "nao": 4162,
+  "nelectron": 1802,
+  "n_cycles": 12,
+  "wall_seconds": 1146.1,
+  "cycles": [
+    {
+      "cycle": 0,
+      "e_tot": -15102.53851985,
+      "seconds": 196.9
+    },
+    {
+      "cycle": 1,
+      "e_tot": -15101.62685321,
+      "seconds": 124.5
+    },
+    {
+      "cycle": 2,
+      "e_tot": -15106.41589743,
+      "seconds": 115.8
+    },
+    {
+      "cycle": 3,
+      "e_tot": -15106.45305084,
+      "seconds": 106.3
+    },
+    {
+      "cycle": 4,
+      "e_tot": -15106.47057103,
+      "seconds": 100.2
+    },
+    {
+      "cycle": 5,
+      "e_tot": -15106.4710109,
+      "seconds": 90.0
+    },
+    {
+      "cycle": 6,
+      "e_tot": -15106.47109804,
+      "seconds": 82.2
+    },
+    {
+      "cycle": 7,
+      "e_tot": -15106.47110689,
+      "seconds": 76.4
+    },
+    {
+      "cycle": 8,
+      "e_tot": -15106.47110868,
+      "seconds": 71.2
+    },
+    {
+      "cycle": 9,
+      "e_tot": -15106.47110893,
+      "seconds": 66.0
+    },
+    {
+      "cycle": 10,
+      "e_tot": -15106.47110898,
+      "seconds": 60.7
+    },
+    {
+      "cycle": 11,
+      "e_tot": -15106.47110899,
+      "seconds": 55.9
+    }
+  ],
+  "recovered_from_log": "SCF converged; JSON rebuilt from the PySCF log after the original script crashed while writing it; dispersion recomputed from the geometry; wall_seconds = sum of cycles",
+  "recovered_utc": "2026-12-01T23:13:59+00:00"
+}
