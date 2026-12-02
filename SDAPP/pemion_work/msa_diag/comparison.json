@@ -1,0 +1,56 @@
+{
+  "label": "methanesulfonic acid diagnostic: wB97M-D3(BJ) single points at AIMNet2+Coulomb+D3 geometries, gas phase; energies in kJ/mol",
+  "dimers": [
+    {
+      "name": "msa_dimer_hb0",
+      "hbonds": 0,
+      "AIMNet2_binding": -34.10041765173861,
+      "AIMNet2_binding_without_D3": -20.66055831573146,
+      "AIMNet2_D3_binding": -13.43985933600715,
+      "DFT_D3_binding": -13.44040253719683,
+      "DFT_def2-tzvp_binding": -32.88183294521149,
+      "DFT_def2-tzvp_binding_CP": -30.476745401991067,
+      "DFT_def2-tzvp_BSSE": 2.405087543220425,
+      "DFT_def2-tzvpp_binding": -32.9125277052123,
+      "DFT_def2-tzvpp_binding_CP": -30.42954051553624,
+      "DFT_def2-tzvpp_BSSE": 2.4829871896760594,
+      "DFT_def2-qzvpp_binding": -30.96989310682958,
+      "DFT_def2-qzvpp_binding_CP": -30.37851545617096,
+      "DFT_def2-qzvpp_BSSE": 0.5913776506586217
+    },
+    {
+      "name": "msa_dimer_hb1",
+      "hbonds": 1,
+      "AIMNet2_binding": -60.98393059410263,
+      "AIMNet2_binding_without_D3": -44.05469081961978,
+      "AIMNet2_D3_binding": -16.92923977448285,
+      "DFT_D3_binding": -16.930347370107874,
+      "DFT_def2-tzvp_binding": -57.676907250913345,
+      "DFT_def2-tzvp_binding_CP": -54.02607896213408,
+      "DFT_def2-tzvp_BSSE": 3.650828288779266,
+      "DFT_def2-tzvpp_binding": -57.59897712259792,
+      "DFT_def2-tzvpp_binding_CP": -54.14418925767409,
+      "DFT_def2-tzvpp_BSSE": 3.45478786492383,
+      "DFT_def2-qzvpp_binding": -55.13265147561602,
+      "DFT_def2-qzvpp_binding_CP": -54.2190325695178,
+      "DFT_def2-qzvpp_BSSE": 0.9136189060982218
+    },
+    {
+      "name": "msa_dimer_hb2",
+      "hbonds": 2,
+      "AIMNet2_binding": -89.30546750114851,
+      "AIMNet2_binding_without_D3": -70.92710881343636,
+      "AIMNet2_D3_binding": -18.378358687712154,
+      "DFT_D3_binding": -18.37930925181858,
+      "DFT_def2-tzvp_binding": -82.5849565370365,
+      "DFT_def2-tzvp_binding_CP": -77.77450405737376,
+      "DFT_def2-tzvp_BSSE": 4.810452479662743,
+      "DFT_def2-tzvpp_binding": -82.56185277317871,
+      "DFT_def2-tzvpp_binding_CP": -78.23637012179175,
+      "DFT_def2-tzvpp_BSSE": 4.325482651386963,
+      "DFT_def2-qzvpp_binding": -79.37969054484803,
+      "DFT_def2-qzvpp_binding_CP": -78.30247839797366,
+      "DFT_def2-qzvpp_BSSE": 1.0772121468743734
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+ "msa_monomer|def2-tzvp": {
+  "e": -664.5962470321368,
+  "nao": 185,
+  "seconds": 192.4,
+  "engine": "gpu4pyscf"
+ },
+ "msa_dimer_hb0|AB|def2-tzvp": {
+  "e": -1329.1998989140475,
+  "nao": 370,
+  "seconds": 253.5,
+  "engine": "gpu4pyscf"
+ },
+ "msa_dimer_hb0|A|def2-tzvp": {
+  "e": -664.5959298282879,
+  "nao": 185,
+  "seconds": 191.9,
+  "engine": "gpu4pyscf"
+ },
+ "msa_dimer_hb0|B|def2-tzvp": {
+  "e": -664.5960416050198,
+  "nao": 185,
+  "seconds": 190.9,
+  "engine": "gpu4pyscf"
+ },
+ "msa_dimer_hb0|A_ghostB|def2-tzvp": {
+  "e": -664.5963271887558,
+  "nao": 370,
+  "seconds": 112.2,
+  "engine": "gpu4pyscf"
+ },
+ "msa_dimer_hb0|B_ghostA|def2-tzvp": {
+  "e": -664.5965602940182,
+  "nao": 370,
+  "seconds": 113.0,
+  "engine": "gpu4pyscf"
+ },
+ "msa_monomer|def2-tzvpp": {
+  "e": -664.5997151230356,
+  "nao": 222,
+  "seconds": 34.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|AB|def2-tzvpp": {
+  "e": -1329.2068467868617,
+  "nao": 444,
+  "seconds": 260.6,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|A|def2-tzvpp": {
+  "e": -664.5993894632276,
+  "nao": 222,
+  "seconds": 39.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|B|def2-tzvpp": {
+  "e": -664.5995083663026,
+  "nao": 222,
+  "seconds": 42.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|A_ghostB|def2-tzvpp": {
+  "e": -664.5997956201211,
+  "nao": 444,
+  "seconds": 271.8,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|B_ghostA|def2-tzvpp": {
+  "e": -664.6000479292838,
+  "nao": 444,
+  "seconds": 272.1,
+  "engine": "pyscf CPU"
+ },
+ "msa_monomer|def2-qzvpp": {
+  "e": -664.6282512142056,
+  "nao": 418,
+  "seconds": 331.7,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|AB|def2-qzvpp": {
+  "e": -1329.2631790587598,
+  "nao": 836,
+  "seconds": 1960.2,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|A|def2-qzvpp": {
+  "e": -664.6279012823927,
+  "nao": 418,
+  "seconds": 334.9,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|B|def2-qzvpp": {
+  "e": -664.6280354225564,
+  "nao": 418,
+  "seconds": 333.2,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|A_ghostB|def2-qzvpp": {
+  "e": -664.6279979510664,
+  "nao": 836,
+  "seconds": 1735.3,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb0|B_ghostA|def2-qzvpp": {
+  "e": -664.6281639977342,
+  "nao": 836,
+  "seconds": 1709.9,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|AB|def2-tzvp": {
+  "e": -1329.2080136093064,
+  "nao": 370,
+  "seconds": 225.0,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|A|def2-tzvp": {
+  "e": -664.5952594342916,
+  "nao": 185,
+  "seconds": 33.3,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|B|def2-tzvp": {
+  "e": -664.5952390081327,
+  "nao": 185,
+  "seconds": 32.8,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|A_ghostB|def2-tzvp": {
+  "e": -664.5960110105875,
+  "nao": 370,
+  "seconds": 204.6,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|B_ghostA|def2-tzvp": {
+  "e": -664.5958779588948,
+  "nao": 370,
+  "seconds": 205.3,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|AB|def2-tzvpp": {
+  "e": -1329.2149201090856,
+  "nao": 444,
+  "seconds": 316.2,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|A|def2-tzvpp": {
+  "e": -664.5986594035435,
+  "nao": 222,
+  "seconds": 43.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|B|def2-tzvpp": {
+  "e": -664.5986942892904,
+  "nao": 222,
+  "seconds": 42.5,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|A_ghostB|def2-tzvpp": {
+  "e": -664.599303292378,
+  "nao": 444,
+  "seconds": 286.0,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|B_ghostA|def2-tzvpp": {
+  "e": -664.5993662596599,
+  "nao": 444,
+  "seconds": 287.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|AB|def2-qzvpp": {
+  "e": -1329.2710529175974,
+  "nao": 836,
+  "seconds": 2089.0,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|A|def2-qzvpp": {
+  "e": -664.627233972587,
+  "nao": 418,
+  "seconds": 334.3,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|B|def2-qzvpp": {
+  "e": -664.6272078470017,
+  "nao": 418,
+  "seconds": 333.7,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|A_ghostB|def2-qzvpp": {
+  "e": -664.6274243990893,
+  "nao": 836,
+  "seconds": 1869.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb1|B_ghostA|def2-qzvpp": {
+  "e": -664.6273653995631,
+  "nao": 836,
+  "seconds": 1831.8,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|AB|def2-tzvp": {
+  "e": -1329.216948703814,
+  "nao": 370,
+  "seconds": 227.2,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|A|def2-tzvp": {
+  "e": -664.5915883995132,
+  "nao": 185,
+  "seconds": 33.5,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|B|def2-tzvp": {
+  "e": -664.5908663494629,
+  "nao": 185,
+  "seconds": 33.2,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|A_ghostB|def2-tzvp": {
+  "e": -664.5926101301201,
+  "nao": 370,
+  "seconds": 206.6,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|B_ghostA|def2-tzvp": {
+  "e": -664.5916768234422,
+  "nao": 370,
+  "seconds": 204.6,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|AB|def2-tzvpp": {
+  "e": -1329.2238760858527,
+  "nao": 444,
+  "seconds": 320.7,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|A|def2-tzvpp": {
+  "e": -664.5948289450669,
+  "nao": 222,
+  "seconds": 42.6,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|B|def2-tzvpp": {
+  "e": -664.59424560002,
+  "nao": 222,
+  "seconds": 42.9,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|A_ghostB|def2-tzvpp": {
+  "e": -664.5957675213849,
+  "nao": 444,
+  "seconds": 291.9,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|B_ghostA|def2-tzvpp": {
+  "e": -664.5949545130359,
+  "nao": 444,
+  "seconds": 289.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|AB|def2-qzvpp": {
+  "e": -1329.27973624661,
+  "nao": 836,
+  "seconds": 2150.7,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|A|def2-qzvpp": {
+  "e": -664.6233658311955,
+  "nao": 418,
+  "seconds": 334.2,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|B|def2-qzvpp": {
+  "e": -664.6228331059067,
+  "nao": 418,
+  "seconds": 336.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|A_ghostB|def2-qzvpp": {
+  "e": -664.6235765119923,
+  "nao": 836,
+  "seconds": 1953.4,
+  "engine": "pyscf CPU"
+ },
+ "msa_dimer_hb2|B_ghostA|def2-qzvpp": {
+  "e": -664.6230327135484,
+  "nao": 836,
+  "seconds": 1881.4,
+  "engine": "pyscf CPU"
+ }
+}
