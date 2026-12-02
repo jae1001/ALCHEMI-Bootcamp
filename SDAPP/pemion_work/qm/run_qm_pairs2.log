@@ -1,0 +1,38 @@
+[2026-12-02 02:28:00 UTC] SVP pppppp r12
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_r12_B0000_def2-svp.log
+pppppp_B0000: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.40822697  151.0 s
+  cycle   1  E = -15101.41357620  90.4 s
+  cycle   2  E = -15106.36871791  83.2 s
+  cycle   3  E = -15106.40447502  78.2 s
+  cycle   4  E = -15106.42080412  74.0 s
+  cycle   5  E = -15106.42120120  67.6 s
+  cycle   6  E = -15106.42128163  62.4 s
+  cycle   7  E = -15106.42129028  58.7 s
+  cycle   8  E = -15106.42129206  55.2 s
+  cycle   9  E = -15106.42129230  51.9 s
+  cycle  10  E = -15106.42129235  48.0 s
+  cycle  11  E = -15106.42129235  44.4 s
+pppppp_B0000 def2-svp: E = -15106.42129235 Eh, converged True, 12 cycles, 14.4 min
+[2026-12-02 02:42:26 UTC] exit 0
+[2026-12-02 02:42:26 UTC] SVP pppppp bh
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_bh_B0000_def2-svp.log
+pppppp_B0000: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15101.58322452  153.1 s
+  cycle   1  E = -15100.57473752  91.7 s
+  cycle   2  E = -15105.51689535  84.6 s
+  cycle   3  E = -15105.55492194  79.3 s
+  cycle   4  E = -15105.57109884  75.1 s
+  cycle   5  E = -15105.57151418  68.4 s
+  cycle   6  E = -15105.57159859  63.0 s
+  cycle   7  E = -15105.57160764  59.1 s
+  cycle   8  E = -15105.57160936  55.6 s
+  cycle   9  E = -15105.57160960  52.1 s
+  cycle  10  E = -15105.57160964  48.4 s
+  cycle  11  E = -15105.57160965  44.9 s
+pppppp_B0000 def2-svp: E = -15105.57160965 Eh, converged True, 12 cycles, 14.6 min
+[2026-12-02 02:57:04 UTC] exit 0
+[2026-12-02 02:57:04 UTC] SVP mmmmmm r12
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_r12_B0000_def2-svp.log
+mmmmmm_B0000: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.46586711  181.8 s

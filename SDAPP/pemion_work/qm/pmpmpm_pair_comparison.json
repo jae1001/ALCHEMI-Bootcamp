@@ -1,0 +1,32 @@
+{
+  "label": "sPPB_type_research_trimer; pmpmpm, E(basin-hopping lowest) - E(rounds 1+2 lowest), kJ/mol; single points at the AIMNet2+Coulomb+D3 geometries, wB97M-D3(BJ), gas phase",
+  "structures_def2-svp": [
+    "pmpmpm_r12_B0000_def2-svp",
+    "pmpmpm_bh_B0000_def2-svp"
+  ],
+  "dE_def2-svp_kJ_mol": -93.73617130097408,
+  "dE_def2-svp_dispersion_kJ_mol": -117.97417237120679,
+  "def2-svp_converged": [
+    true,
+    true
+  ],
+  "def2-svp_overlap_eigenvectors_removed": [
+    null,
+    0
+  ],
+  "dE_AIMNet2_Coulomb_D3_kJ_mol": -109.39857317106308,
+  "structures_def2-tzvp": [
+    "pmpmpm_r12_B0000_def2-tzvp",
+    "pmpmpm_bh_B0000_def2-tzvp"
+  ],
+  "dE_def2-tzvp_kJ_mol": -22.028917827607664,
+  "dE_def2-tzvp_dispersion_kJ_mol": -117.97417237120679,
+  "def2-tzvp_converged": [
+    true,
+    true
+  ],
+  "def2-tzvp_overlap_eigenvectors_removed": [
+    1,
+    1
+  ]
+}

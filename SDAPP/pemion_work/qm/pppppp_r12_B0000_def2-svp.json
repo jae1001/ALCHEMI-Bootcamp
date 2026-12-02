@@ -1,0 +1,102 @@
+{
+  "label": "sPPB_type_research_trimer; quantum reference single point at the AIMNet2+Coulomb+D3 minimum geometry",
+  "name": "pppppp_B0000",
+  "tag": "pppppp_r12_B0000",
+  "source_sdf": "production_round2/analysis/basins_lowest.sdf",
+  "word": "pppppp",
+  "aimnet_energy_eV": -411449.6516902182,
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-svp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-08,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "converged": true,
+  "e_tot_hartree": -15106.421292351546,
+  "e_tot_eV": -411066.6645807951,
+  "dispersion_hartree": -0.9664601383572314,
+  "homo_lumo_gap_eV": 7.809953314355793,
+  "overlap_eigenvectors_removed": 0,
+  "guess": "minao",
+  "natm": 380,
+  "nao": 4162,
+  "nelectron": 1802,
+  "n_cycles": 12,
+  "wall_seconds": 865.1,
+  "cycles": [
+    {
+      "cycle": 0,
+      "e_tot": -15102.408226972491,
+      "seconds": 151.0
+    },
+    {
+      "cycle": 1,
+      "e_tot": -15101.413576198482,
+      "seconds": 90.4
+    },
+    {
+      "cycle": 2,
+      "e_tot": -15106.368717911058,
+      "seconds": 83.2
+    },
+    {
+      "cycle": 3,
+      "e_tot": -15106.404475022138,
+      "seconds": 78.2
+    },
+    {
+      "cycle": 4,
+      "e_tot": -15106.420804122814,
+      "seconds": 74.0
+    },
+    {
+      "cycle": 5,
+      "e_tot": -15106.421201197796,
+      "seconds": 67.6
+    },
+    {
+      "cycle": 6,
+      "e_tot": -15106.421281628138,
+      "seconds": 62.4
+    },
+    {
+      "cycle": 7,
+      "e_tot": -15106.421290277229,
+      "seconds": 58.7
+    },
+    {
+      "cycle": 8,
+      "e_tot": -15106.421292062429,
+      "seconds": 55.2
+    },
+    {
+      "cycle": 9,
+      "e_tot": -15106.421292304776,
+      "seconds": 51.9
+    },
+    {
+      "cycle": 10,
+      "e_tot": -15106.421292345973,
+      "seconds": 48.0
+    },
+    {
+      "cycle": 11,
+      "e_tot": -15106.421292351546,
+      "seconds": 44.4
+    }
+  ],
+  "software": {
+    "gpu4pyscf": "1.9.3",
+    "pyscf": "2.15.1",
+    "cupy": "14.2.0",
+    "python": "3.12.13",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  },
+  "gpu_peak_bytes": 2236569600,
+  "finished_utc": "2026-12-02T02:42:26+00:00"
+}

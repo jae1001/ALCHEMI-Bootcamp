@@ -1,0 +1,113 @@
+{
+  "label": "methanesulfonic acid diagnostic; AIMNet2+Coulomb+D3 (pemion_lib.build_model), gas phase",
+  "settings": {
+    "batch_size": 64,
+    "fire_fmax": 0.02,
+    "fire_steps": 2000,
+    "final_fmax": 0.002,
+    "final_steps": 10000,
+    "refill_every": 10,
+    "n_starts": 256,
+    "seed": 41000000,
+    "hbond_cut_A": 2.2
+  },
+  "monomer": {
+    "name": "msa_monomer",
+    "full_eV": -18084.986463619563,
+    "aimnet_short_range_eV": -18077.37840719136,
+    "coulomb_eV": -7.320360305078793,
+    "d3_eV": -0.28769612312316895
+  },
+  "dimers": [
+    {
+      "name": "msa_dimer_hb0",
+      "hbonds": 0,
+      "com_distance_A": 4.384,
+      "times_found_within_0.1kJ": 10,
+      "full_eV": -36170.32635316307,
+      "aimnet_short_range_eV": -36155.76982024299,
+      "coulomb_eV": -13.841846347531828,
+      "d3_eV": -0.7146865725517273,
+      "frozen_A": {
+        "full_eV": -18084.977206972715,
+        "aimnet_short_range_eV": -18077.358996115097,
+        "coulomb_eV": -7.330393051612191,
+        "d3_eV": -0.2878178358078003
+      },
+      "frozen_B": {
+        "full_eV": -18084.976336363183,
+        "aimnet_short_range_eV": -18077.374258842654,
+        "coulomb_eV": -7.314222640434309,
+        "d3_eV": -0.2878548800945282
+      },
+      "binding_full_kJ": -34.10041765173861,
+      "interaction_full_kJ": -35.970679992573224,
+      "binding_aimnet_short_range_kJ": -97.74020686729791,
+      "interaction_aimnet_short_range_kJ": -100.0133458102398,
+      "binding_coulomb_kJ": 77.07964855156645,
+      "interaction_coulomb_kJ": 77.45546682125287,
+      "binding_d3_kJ": -13.43985933600715,
+      "interaction_d3_kJ": -13.412798128099313
+    },
+    {
+      "name": "msa_dimer_hb1",
+      "hbonds": 1,
+      "com_distance_A": 4.096,
+      "times_found_within_0.1kJ": 2,
+      "full_eV": -36170.604981140525,
+      "aimnet_short_range_eV": -36156.81475421209,
+      "coulomb_eV": -13.03937535687146,
+      "d3_eV": -0.7508514523506165,
+      "frozen_A": {
+        "full_eV": -18084.93909083713,
+        "aimnet_short_range_eV": -18077.43085106817,
+        "coulomb_eV": -7.219507746915042,
+        "d3_eV": -0.28873199224472046
+      },
+      "frozen_B": {
+        "full_eV": -18084.958521897468,
+        "aimnet_short_range_eV": -18077.37271842221,
+        "coulomb_eV": -7.298256780977681,
+        "d3_eV": -0.28754669427871704
+      },
+      "binding_full_kJ": -60.98393059410263,
+      "interaction_full_kJ": -68.2506755768764,
+      "binding_aimnet_short_range_kJ": -198.5610079197693,
+      "interaction_aimnet_short_range_kJ": -194.04982582907115,
+      "binding_coulomb_kJ": 154.50632860209743,
+      "interaction_coulomb_kJ": 142.64287016859802,
+      "binding_d3_kJ": -16.92923977448285,
+      "interaction_d3_kJ": -16.84371128994235
+    },
+    {
+      "name": "msa_dimer_hb2",
+      "hbonds": 2,
+      "com_distance_A": 4.22,
+      "times_found_within_0.1kJ": 17,
+      "full_eV": -36170.89851318612,
+      "aimnet_short_range_eV": -36157.72600139588,
+      "coulomb_eV": -12.406641338311601,
+      "d3_eV": -0.7658705115318298,
+      "frozen_A": {
+        "full_eV": -18084.8414148139,
+        "aimnet_short_range_eV": -18077.338603635406,
+        "coulomb_eV": -7.215505316784402,
+        "d3_eV": -0.2873058617115021
+      },
+      "frozen_B": {
+        "full_eV": -18084.80616557404,
+        "aimnet_short_range_eV": -18077.47487396863,
+        "coulomb_eV": -7.040787179645122,
+        "d3_eV": -0.29050442576408386
+      },
+      "binding_full_kJ": -89.30546750114851,
+      "interaction_full_kJ": -120.69666649208605,
+      "binding_aimnet_short_range_kJ": -286.4829950908779,
+      "interaction_aimnet_short_range_kJ": -281.01582536358205,
+      "binding_coulomb_kJ": 215.55588052646763,
+      "interaction_coulomb_kJ": 178.46420629715033,
+      "binding_d3_kJ": -18.378358687712154,
+      "interaction_d3_kJ": -18.145053176628306
+    }
+  ]
+}

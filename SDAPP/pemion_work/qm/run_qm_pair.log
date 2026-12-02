@@ -1,3 +1,62 @@
 [2026-12-01 21:31:23 UTC] 1/3 rounds 1+2 lowest, def2-TZVP, resumed from the timing checkpoint
 output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_r12_B0000_def2-tzvp.log
 pmpmpm_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_r12_B0000_def2-tzvp_timing4.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.29928678  2202.9 s
+  cycle   1  E = -15120.29900169  836.0 s
+  cycle   2  E = -15120.29967049  792.4 s
+  cycle   3  E = -15120.29967319  616.7 s
+  cycle   4  E = -15120.29967328  549.1 s
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm_single_point.py", line 113, in <module>
+    main()
+  File "/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm_single_point.py", line 94, in main
+    "overlap_eigenvectors_removed": sum(int(l.split("WARN:")[1].split()[0]) for l in
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm_single_point.py", line 94, in <genexpr>
+    "overlap_eigenvectors_removed": sum(int(l.split("WARN:")[1].split()[0]) for l in
+                                            ~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+[2026-12-01 22:54:45 UTC] exit 1
+[2026-12-01 22:54:45 UTC] 2/3 basin-hopping lowest, def2-SVP
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bh_B0000_def2-svp.log
+pmpmpm_B0000: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.53851985  196.9 s
+  cycle   1  E = -15101.62685321  124.5 s
+  cycle   2  E = -15106.41589743  115.8 s
+  cycle   3  E = -15106.45305084  106.3 s
+  cycle   4  E = -15106.47057103  100.2 s
+  cycle   5  E = -15106.47101090  90.0 s
+  cycle   6  E = -15106.47109804  82.2 s
+  cycle   7  E = -15106.47110689  76.4 s
+  cycle   8  E = -15106.47110868  71.2 s
+  cycle   9  E = -15106.47110893  66.0 s
+  cycle  10  E = -15106.47110898  60.7 s
+  cycle  11  E = -15106.47110899  55.9 s
+Traceback (most recent call last):
+  File "/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm_single_point.py", line 113, in <module>
+    lib.num_threads(8)
+    ^^^^^^
+  File "/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm_single_point.py", line 94, in main
+    "dispersion_hartree": float(np.sum(s.get("dispersion", 0.0))), "homo_lumo_gap_eV": float(s.get("gap", np.nan)),
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm_single_point.py", line 94, in <genexpr>
+    "dispersion_hartree": float(np.sum(s.get("dispersion", 0.0))), "homo_lumo_gap_eV": float(s.get("gap", np.nan)),
+                                            ^^^^^^^^^^^^^^^^^^^
+IndexError: list index out of range
+[2026-12-01 23:13:52 UTC] exit 1
+[2026-12-01 23:13:52 UTC] 3/3 basin-hopping lowest, def2-TZVP from the projected SVP density
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bh_B0000_def2-tzvp.log
+pmpmpm_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_bh_B0000_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.25606562  3578.7 s
+  cycle   1  E = -15120.28378163  1404.8 s
+  cycle   2  E = -15120.30511624  1169.1 s
+  cycle   3  E = -15120.30773730  1091.0 s
+  cycle   4  E = -15120.30804342  1007.1 s
+  cycle   5  E = -15120.30806073  862.2 s
+  cycle   6  E = -15120.30806341  806.3 s
+  cycle   7  E = -15120.30806365  1136.0 s
+pmpmpm_B0000 def2-tzvp: E = -15120.30806365 Eh, converged True, 8 cycles, 183.7 min
