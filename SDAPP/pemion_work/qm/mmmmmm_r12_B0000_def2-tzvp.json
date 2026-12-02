@@ -1,0 +1,82 @@
+{
+  "label": "sPPB_type_research_trimer; quantum reference single point at the AIMNet2+Coulomb+D3 minimum geometry",
+  "name": "mmmmmm_B0000",
+  "tag": "mmmmmm_r12_B0000",
+  "source_sdf": "production_round2/analysis/basins_lowest.sdf",
+  "word": "mmmmmm",
+  "aimnet_energy_eV": -411450.29970702325,
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-tzvp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-06,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "converged": true,
+  "e_tot_hartree": -15120.3151786064,
+  "e_tot_eV": -411444.73648613377,
+  "dispersion_hartree": -1.0056715333514883,
+  "homo_lumo_gap_eV": 8.075405079667068,
+  "overlap_eigenvectors_removed": 3,
+  "guess": "qm/mmmmmm_r12_B0000_def2-svp.chk",
+  "natm": 380,
+  "nao": 8502,
+  "nelectron": 1802,
+  "n_cycles": 8,
+  "wall_seconds": 9604.4,
+  "cycles": [
+    {
+      "cycle": 0,
+      "e_tot": -15120.263078121385,
+      "seconds": 3305.5
+    },
+    {
+      "cycle": 1,
+      "e_tot": -15120.290863729202,
+      "seconds": 1272.6
+    },
+    {
+      "cycle": 2,
+      "e_tot": -15120.312205334081,
+      "seconds": 1063.9
+    },
+    {
+      "cycle": 3,
+      "e_tot": -15120.314860604067,
+      "seconds": 996.9
+    },
+    {
+      "cycle": 4,
+      "e_tot": -15120.315159422946,
+      "seconds": 918.4
+    },
+    {
+      "cycle": 5,
+      "e_tot": -15120.315175619475,
+      "seconds": 793.1
+    },
+    {
+      "cycle": 6,
+      "e_tot": -15120.315178368695,
+      "seconds": 736.5
+    },
+    {
+      "cycle": 7,
+      "e_tot": -15120.3151786064,
+      "seconds": 622.6
+    }
+  ],
+  "software": {
+    "gpu4pyscf": "1.9.3",
+    "pyscf": "2.15.1",
+    "cupy": "14.2.0",
+    "python": "3.12.13",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  },
+  "gpu_peak_bytes": 1222800896,
+  "finished_utc": "2026-12-02T10:40:24+00:00"
+}

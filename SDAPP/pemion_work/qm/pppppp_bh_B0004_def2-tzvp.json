@@ -1,0 +1,82 @@
+{
+  "label": "sPPB_type_research_trimer; quantum reference single point at the AIMNet2+Coulomb+D3 minimum geometry",
+  "name": "pppppp_B0004",
+  "tag": "pppppp_bh_B0004",
+  "source_sdf": "bh/analysis/basins_lowest.sdf",
+  "word": "pppppp",
+  "aimnet_energy_eV": -411450.17726823175,
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-tzvp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-06,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "converged": true,
+  "e_tot_hartree": -15120.29201661974,
+  "e_tot_eV": -411444.10621636856,
+  "dispersion_hartree": -0.9757641979200722,
+  "homo_lumo_gap_eV": 8.14182285266643,
+  "overlap_eigenvectors_removed": 0,
+  "guess": "qm/pppppp_bh_B0004_def2-svp.chk",
+  "natm": 380,
+  "nao": 8502,
+  "nelectron": 1802,
+  "n_cycles": 8,
+  "wall_seconds": 7547.8,
+  "cycles": [
+    {
+      "cycle": 0,
+      "e_tot": -15120.240228799692,
+      "seconds": 2632.2
+    },
+    {
+      "cycle": 1,
+      "e_tot": -15120.268079718047,
+      "seconds": 989.2
+    },
+    {
+      "cycle": 2,
+      "e_tot": -15120.28912257477,
+      "seconds": 830.3
+    },
+    {
+      "cycle": 3,
+      "e_tot": -15120.29170309295,
+      "seconds": 776.7
+    },
+    {
+      "cycle": 4,
+      "e_tot": -15120.29199847337,
+      "seconds": 716.3
+    },
+    {
+      "cycle": 5,
+      "e_tot": -15120.292013756796,
+      "seconds": 621.8
+    },
+    {
+      "cycle": 6,
+      "e_tot": -15120.292016377014,
+      "seconds": 583.3
+    },
+    {
+      "cycle": 7,
+      "e_tot": -15120.29201661974,
+      "seconds": 500.9
+    }
+  ],
+  "software": {
+    "gpu4pyscf": "1.9.3",
+    "pyscf": "2.15.1",
+    "cupy": "14.2.0",
+    "python": "3.12.13",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition"
+  },
+  "gpu_peak_bytes": 1096893952,
+  "finished_utc": "2026-12-02T07:58:32+00:00"
+}

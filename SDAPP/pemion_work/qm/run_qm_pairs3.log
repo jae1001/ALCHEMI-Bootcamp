@@ -1,1 +1,94 @@
 [2026-12-02 03:00:01 UTC] waiting for the running SVP mmmmmm r12 job (PID 268729)
+[2026-12-02 03:14:42 UTC] --sdf bh/analysis/basins_lowest.sdf --name mmmmmm_B0000 --tag mmmmmm_bh_B0000 --basis def2-svp
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bh_B0000_def2-svp.log
+mmmmmm_B0000: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.54614617  182.8 s
+  cycle   1  E = -15101.58290842  114.3 s
+  cycle   2  E = -15106.44092739  106.9 s
+  cycle   3  E = -15106.47870237  98.0 s
+  cycle   4  E = -15106.49621397  92.7 s
+  cycle   5  E = -15106.49665783  83.3 s
+  cycle   6  E = -15106.49674740  76.4 s
+  cycle   7  E = -15106.49675613  70.6 s
+  cycle   8  E = -15106.49675788  65.9 s
+  cycle   9  E = -15106.49675812  61.1 s
+  cycle  10  E = -15106.49675818  56.9 s
+  cycle  11  E = -15106.49675819  52.3 s
+mmmmmm_B0000 def2-svp: E = -15106.49675819 Eh, converged True, 12 cycles, 17.7 min
+[2026-12-02 03:32:25 UTC] exit 0
+[2026-12-02 03:32:25 UTC] --sdf bh/analysis/basins_lowest.sdf --name pppppp_B0004 --tag pppppp_bh_B0004 --basis def2-svp
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_bh_B0004_def2-svp.log
+pppppp_B0004: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.48027961  153.7 s
+  cycle   1  E = -15101.55351983  92.2 s
+  cycle   2  E = -15106.38371837  85.3 s
+  cycle   3  E = -15106.42105456  79.7 s
+  cycle   4  E = -15106.43755293  75.5 s
+  cycle   5  E = -15106.43795360  68.5 s
+  cycle   6  E = -15106.43803343  63.2 s
+  cycle   7  E = -15106.43804194  59.1 s
+  cycle   8  E = -15106.43804358  55.6 s
+  cycle   9  E = -15106.43804380  52.2 s
+  cycle  10  E = -15106.43804385  48.5 s
+  cycle  11  E = -15106.43804385  45.0 s
+pppppp_B0004 def2-svp: E = -15106.43804385 Eh, converged True, 12 cycles, 14.6 min
+[2026-12-02 03:47:05 UTC] exit 0
+[2026-12-02 03:47:05 UTC] --sdf production_round2/analysis/basins_lowest.sdf --name pppppp_B0000 --tag pppppp_r12_B0000 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pppppp_r12_B0000_def2-svp.chk
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_r12_B0000_def2-tzvp.log
+pppppp_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pppppp_r12_B0000_def2-svp.chk
+  cycle   0  E = -15120.24506642  2572.7 s
+  cycle   1  E = -15120.27280158  958.6 s
+  cycle   2  E = -15120.29429634  799.5 s
+  cycle   3  E = -15120.29694874  751.6 s
+  cycle   4  E = -15120.29723799  693.3 s
+  cycle   5  E = -15120.29725245  602.9 s
+  cycle   6  E = -15120.29725516  565.8 s
+  cycle   7  E = -15120.29725539  488.5 s
+pppppp_B0000 def2-tzvp: E = -15120.29725539 Eh, converged True, 8 cycles, 122.1 min
+[2026-12-02 05:51:00 UTC] exit 0
+pppppp {'structures_def2-svp': ['pppppp_r12_B0000_def2-svp', 'pppppp_bh_B0004_def2-svp'], 'dE_def2-svp_kJ_mol': -44.0, 'dE_def2-svp_dispersion_kJ_mol': -24.4, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [0, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -50.7}
+mmmmmm {'structures_def2-svp': ['mmmmmm_r12_B0000_def2-svp', 'mmmmmm_bh_B0000_def2-svp'], 'dE_def2-svp_kJ_mol': -104.3, 'dE_def2-svp_dispersion_kJ_mol': -4.3, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [0, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -80.3}
+pmpmpm {'structures_def2-svp': ['pmpmpm_r12_B0000_def2-svp', 'pmpmpm_bh_B0000_def2-svp'], 'dE_def2-svp_kJ_mol': -93.7, 'dE_def2-svp_dispersion_kJ_mol': -118.0, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [None, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -109.4, 'structures_def2-tzvp': ['pmpmpm_r12_B0000_def2-tzvp', 'pmpmpm_bh_B0000_def2-tzvp'], 'dE_def2-tzvp_kJ_mol': -22.0, 'dE_def2-tzvp_dispersion_kJ_mol': -118.0, 'def2-tzvp_converged': [True, True], 'def2-tzvp_overlap_eigenvectors_removed': [1, 1]}
+[2026-12-02 05:51:00 UTC] --sdf bh/analysis/basins_lowest.sdf --name pppppp_B0004 --tag pppppp_bh_B0004 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pppppp_bh_B0004_def2-svp.chk
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_bh_B0004_def2-tzvp.log
+pppppp_B0004: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pppppp_bh_B0004_def2-svp.chk
+  cycle   0  E = -15120.24022880  2632.2 s
+  cycle   1  E = -15120.26807972  989.2 s
+  cycle   2  E = -15120.28912257  830.3 s
+  cycle   3  E = -15120.29170309  776.7 s
+  cycle   4  E = -15120.29199847  716.3 s
+  cycle   5  E = -15120.29201376  621.8 s
+  cycle   6  E = -15120.29201638  583.3 s
+  cycle   7  E = -15120.29201662  500.9 s
+pppppp_B0004 def2-tzvp: E = -15120.29201662 Eh, converged True, 8 cycles, 125.8 min
+[2026-12-02 07:58:33 UTC] exit 0
+pppppp {'structures_def2-svp': ['pppppp_r12_B0000_def2-svp', 'pppppp_bh_B0004_def2-svp'], 'dE_def2-svp_kJ_mol': -44.0, 'dE_def2-svp_dispersion_kJ_mol': -24.4, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [0, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -50.7, 'structures_def2-tzvp': ['pppppp_r12_B0000_def2-tzvp', 'pppppp_bh_B0004_def2-tzvp'], 'dE_def2-tzvp_kJ_mol': 13.8, 'dE_def2-tzvp_dispersion_kJ_mol': -24.4, 'def2-tzvp_converged': [True, True], 'def2-tzvp_overlap_eigenvectors_removed': [0, 0]}
+mmmmmm {'structures_def2-svp': ['mmmmmm_r12_B0000_def2-svp', 'mmmmmm_bh_B0000_def2-svp'], 'dE_def2-svp_kJ_mol': -104.3, 'dE_def2-svp_dispersion_kJ_mol': -4.3, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [0, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -80.3}
+pmpmpm {'structures_def2-svp': ['pmpmpm_r12_B0000_def2-svp', 'pmpmpm_bh_B0000_def2-svp'], 'dE_def2-svp_kJ_mol': -93.7, 'dE_def2-svp_dispersion_kJ_mol': -118.0, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [None, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -109.4, 'structures_def2-tzvp': ['pmpmpm_r12_B0000_def2-tzvp', 'pmpmpm_bh_B0000_def2-tzvp'], 'dE_def2-tzvp_kJ_mol': -22.0, 'dE_def2-tzvp_dispersion_kJ_mol': -118.0, 'def2-tzvp_converged': [True, True], 'def2-tzvp_overlap_eigenvectors_removed': [1, 1]}
+[2026-12-02 07:58:33 UTC] --sdf production_round2/analysis/basins_lowest.sdf --name mmmmmm_B0000 --tag mmmmmm_r12_B0000 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/mmmmmm_r12_B0000_def2-svp.chk
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_r12_B0000_def2-tzvp.log
+mmmmmm_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_r12_B0000_def2-svp.chk
+WARN: 3 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.26307812  3305.5 s
+  cycle   1  E = -15120.29086373  1272.6 s
+  cycle   2  E = -15120.31220533  1063.9 s
+  cycle   3  E = -15120.31486060  996.9 s
+  cycle   4  E = -15120.31515942  918.4 s
+  cycle   5  E = -15120.31517562  793.1 s
+  cycle   6  E = -15120.31517837  736.5 s
+  cycle   7  E = -15120.31517861  622.6 s
+mmmmmm_B0000 def2-tzvp: E = -15120.31517861 Eh, converged True, 8 cycles, 160.1 min
+[2026-12-02 10:40:24 UTC] exit 0
+pppppp {'structures_def2-svp': ['pppppp_r12_B0000_def2-svp', 'pppppp_bh_B0004_def2-svp'], 'dE_def2-svp_kJ_mol': -44.0, 'dE_def2-svp_dispersion_kJ_mol': -24.4, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [0, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -50.7, 'structures_def2-tzvp': ['pppppp_r12_B0000_def2-tzvp', 'pppppp_bh_B0004_def2-tzvp'], 'dE_def2-tzvp_kJ_mol': 13.8, 'dE_def2-tzvp_dispersion_kJ_mol': -24.4, 'def2-tzvp_converged': [True, True], 'def2-tzvp_overlap_eigenvectors_removed': [0, 0]}
+mmmmmm {'structures_def2-svp': ['mmmmmm_r12_B0000_def2-svp', 'mmmmmm_bh_B0000_def2-svp'], 'dE_def2-svp_kJ_mol': -104.3, 'dE_def2-svp_dispersion_kJ_mol': -4.3, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [0, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -80.3}
+pmpmpm {'structures_def2-svp': ['pmpmpm_r12_B0000_def2-svp', 'pmpmpm_bh_B0000_def2-svp'], 'dE_def2-svp_kJ_mol': -93.7, 'dE_def2-svp_dispersion_kJ_mol': -118.0, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [None, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -109.4, 'structures_def2-tzvp': ['pmpmpm_r12_B0000_def2-tzvp', 'pmpmpm_bh_B0000_def2-tzvp'], 'dE_def2-tzvp_kJ_mol': -22.0, 'dE_def2-tzvp_dispersion_kJ_mol': -118.0, 'def2-tzvp_converged': [True, True], 'def2-tzvp_overlap_eigenvectors_removed': [1, 1]}
+[2026-12-02 10:40:24 UTC] --sdf bh/analysis/basins_lowest.sdf --name mmmmmm_B0000 --tag mmmmmm_bh_B0000 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/mmmmmm_bh_B0000_def2-svp.chk
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bh_B0000_def2-tzvp.log
+mmmmmm_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_bh_B0000_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.29220087  3264.2 s
+  cycle   1  E = -15120.31972599  1286.0 s
+  cycle   2  E = -15120.34126938  1075.9 s
+  cycle   3  E = -15120.34393028  1005.6 s

@@ -1,0 +1,16 @@
+[2026-12-02 20:22:26 UTC] mmmmmm bh def2-TZVP, resumed from the interrupted run's checkpoint
+output file: /home/ubuntu/workspace/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bh_B0000_def2-tzvp.log
+mmmmmm_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_bh_B0000_def2-tzvp_interrupted.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.34383943  2449.8 s
+  cycle   1  E = -15120.34350678  930.7 s
+  cycle   2  E = -15120.34425725  883.9 s
+  cycle   3  E = -15120.34426002  679.2 s
+  cycle   4  E = -15120.34426012  596.6 s
+mmmmmm_B0000 def2-tzvp: E = -15120.34426012 Eh, converged True, 5 cycles, 91.7 min
+[2026-12-02 21:54:52 UTC] exit 0
+pppppp {'structures_def2-svp': ['pppppp_r12_B0000_def2-svp', 'pppppp_bh_B0004_def2-svp'], 'dE_def2-svp_kJ_mol': -44.0, 'dE_def2-svp_dispersion_kJ_mol': -24.4, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [0, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -50.7, 'structures_def2-tzvp': ['pppppp_r12_B0000_def2-tzvp', 'pppppp_bh_B0004_def2-tzvp'], 'dE_def2-tzvp_kJ_mol': 13.8, 'dE_def2-tzvp_dispersion_kJ_mol': -24.4, 'def2-tzvp_converged': [True, True], 'def2-tzvp_overlap_eigenvectors_removed': [0, 0]}
+mmmmmm {'structures_def2-svp': ['mmmmmm_r12_B0000_def2-svp', 'mmmmmm_bh_B0000_def2-svp'], 'dE_def2-svp_kJ_mol': -104.3, 'dE_def2-svp_dispersion_kJ_mol': -4.3, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [0, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -80.3, 'structures_def2-tzvp': ['mmmmmm_r12_B0000_def2-tzvp', 'mmmmmm_bh_B0000_def2-tzvp'], 'dE_def2-tzvp_kJ_mol': -76.4, 'dE_def2-tzvp_dispersion_kJ_mol': -4.3, 'def2-tzvp_converged': [True, True], 'def2-tzvp_overlap_eigenvectors_removed': [3, 1]}
+pmpmpm {'structures_def2-svp': ['pmpmpm_r12_B0000_def2-svp', 'pmpmpm_bh_B0000_def2-svp'], 'dE_def2-svp_kJ_mol': -93.7, 'dE_def2-svp_dispersion_kJ_mol': -118.0, 'def2-svp_converged': [True, True], 'def2-svp_overlap_eigenvectors_removed': [None, 0], 'dE_AIMNet2_Coulomb_D3_kJ_mol': -109.4, 'structures_def2-tzvp': ['pmpmpm_r12_B0000_def2-tzvp', 'pmpmpm_bh_B0000_def2-tzvp'], 'dE_def2-tzvp_kJ_mol': -22.0, 'dE_def2-tzvp_dispersion_kJ_mol': -118.0, 'def2-tzvp_converged': [True, True], 'def2-tzvp_overlap_eigenvectors_removed': [1, 1]}
+[2026-12-02 21:54:52 UTC] done
