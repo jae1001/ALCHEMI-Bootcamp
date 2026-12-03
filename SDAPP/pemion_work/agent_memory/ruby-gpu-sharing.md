@@ -1,0 +1,15 @@
+---
+name: ruby-gpu-sharing
+description: "On ruby, GPU 0 is used for the user's other work - put pemion jobs on GPU 1 only unless told GPU 0 is free"
+metadata:
+  node_type: memory
+  type: feedback
+  originSessionId: a006728f-932b-4f0e-82ee-474013c0a24f
+  modified: 2026-12-03T16:01:39.645Z
+---
+
+On ruby (2 x RTX A6000) the user runs other jobs on GPU 0 (2026-12-03: "I am running other stuff on GPU0 now, so be careful not to block that"). Pemion jobs, such as the TZVP re-ranking queue `SDAPP/pemion_work/run_qm_rerank.sh`, go on GPU 1 only.
+
+**Why:** the user's own GPU 0 work must not be slowed or blocked by agent-launched jobs.
+
+**How to apply:** set `CUDA_VISIBLE_DEVICES=1` for every pemion launch. Ask before using GPU 0, even if `nvidia-smi` shows it idle. Related: [[user-compute-setup]], [[pemion-run-operations]].

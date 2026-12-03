@@ -3,3 +3,4 @@
 - [Pemion AIMNet2 vs DFT](pemion-aimnet2-dft-validation.md) — AIMNet2 conformer ranking off by 4–87 kJ/mol at def2-TZVP; artefact thresholds in chemical_state()
 - [Pemion run operations](pemion-run-operations.md) — Brev watchers, brev login/stop, push creds, PID pitfalls, CPU vs gpu4pyscf
 - [User compute setup](user-compute-setup.md) — per-hour Brev + local dual-A6000 "ruby"; memory mirrored in repo SDAPP/pemion_work/agent_memory/
+- [ruby GPU sharing](ruby-gpu-sharing.md) — GPU 0 is the user's; pemion jobs on GPU 1 only unless told otherwise
