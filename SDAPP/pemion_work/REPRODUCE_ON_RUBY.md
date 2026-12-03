@@ -92,9 +92,13 @@ should not touch the ALCHEMI pins.
 ```bash
 uv venv --python 3.12.13 ~/qm-venv            # same Python as the ALCHEMI environment
 uv pip install --python ~/qm-venv/bin/python \
-  gpu4pyscf-cuda13x==1.9.3 pyscf-dispersion rdkit
+  gpu4pyscf-cuda13x==1.9.3 pyscf-dispersion rdkit "cupy-cuda13x[ctk]==14.2.0"
 # versions used on Brev: gpu4pyscf 1.9.3, pyscf 2.15.1, cupy-cuda13x 14.2.0, gpu4pyscf-libxc-cuda13x 0.9.0
 ```
+
+The `[ctk]` extra installs the CUDA libraries (cuBLAS, cuSOLVER, NVRTC, ...) as wheels. Brev had a system CUDA toolkit;
+ruby has none, so without the extra the import fails with `ImportError: libcusolver.so.12`. On ruby (3 Dec 2026) the
+extra pulled `cuda-toolkit` 13.5.0 wheels, which run under the 13.2 driver (595.99.02).
 
 `cutensor` is optional. Without it gpu4pyscf prints "using cupy as the tensor contraction engine" and still works.
 
