@@ -1,0 +1,10 @@
+[2026-12-03 16:00:11 UTC] GPU 1: --sdf bh/analysis_screened/basins_lowest.sdf --name pppppp_B0001 --tag pppppp_bhs_B0001 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_bhs_B0001_def2-svp.log
+pppppp_B0001: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.47556707  400.0 s
+  cycle   1  E = -15101.55913782  242.4 s
+  cycle   2  E = -15106.37549274  222.8 s
+  cycle   3  E = -15106.41311465  208.8 s
+  cycle   4  E = -15106.42965003  197.4 s
+  cycle   5  E = -15106.43005419  179.1 s
+1513: waiting for PID 1568245 to exit

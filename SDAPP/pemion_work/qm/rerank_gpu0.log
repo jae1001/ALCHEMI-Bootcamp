@@ -1,0 +1,3 @@
+[2026-12-03 16:00:08 UTC] GPU 0: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0001 --tag pmpmpm_bhs_B0001 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0001_def2-svp.log
+pmpmpm_B0001: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao

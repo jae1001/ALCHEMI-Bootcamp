@@ -163,6 +163,13 @@ Reference numbers from the RTX PRO 6000 (96 GB):
 | DFT def2-TZVP single point (8,502 basis functions) | 2–3 h; cycle 0 40–60 min, then 10–20 min per cycle; 5–8 cycles from an SVP start; 6–11 GB GPU |
 | CH₃SO₃H dimer DFT (185–836 basis functions) | **faster on CPU**: 30 s – 33 min per SCF on 8 cores, about 7× faster than gpu4pyscf at this size |
 
+Measured on ruby (RTX A6000, 3 Dec 2026):
+
+| Job | ruby measurement |
+|---|---|
+| `run_study.py --test` / `run_round2.py --test` / `run_bh.py --test` | 207 s / 68 s / 56 s; peak 7.1 GB GPU memory |
+| DFT def2-SVP single point (4,162 basis functions) | cycle 0 400 s, then 200–240 s per cycle: about 2.1× slower than Brev (FP64-bound) |
+
 On 48 GB cards:
 - **DFT fits easily.** The TZVP runs peaked at about 11 GB.
 - **The trimer search batches** (64 molecules × 380 atoms) have not been measured on a 48 GB card. If `run_bh.py --test`
