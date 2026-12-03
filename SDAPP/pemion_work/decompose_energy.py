@@ -2,6 +2,7 @@
 added all-pairs Coulomb term and D3(BJ); writes bh/analysis/energy_decomposition.csv.
 Run from pemion_work with environment/runtime.env sourced from /home/ubuntu/workspace."""
 import sys, gzip, glob, json
+from pathlib import Path
 sys.path.insert(0, ".")
 import numpy as np, pandas as pd
 from rdkit import Chem
@@ -24,6 +25,12 @@ ISO = ["pppppp", "mmmmmm", "pmpmpm"]
 st = json.load(open("bh/state.json")); ref = dict(zip(st["words"], st["reference_eV"]))
 df = pd.concat([pd.read_csv(f) for f in sorted(glob.glob("bh/iter_*.csv"))], ignore_index=True)
 ok = df[df.status == "minimised_provisional"]
+# --screened: skip minima that fail the current chemical_state() (bh/analysis_screened/excluded.csv, from
+# analyse_minima.py --bh --screened) and write to bh/analysis_screened/; without it, the original record
+SCREENED = "--screened" in sys.argv
+OUTDIR = Path("bh/analysis_screened" if SCREENED else "bh/analysis")
+if SCREENED:
+    ok = ok[~ok.start_id.isin(set(pd.read_csv(OUTDIR / "excluded.csv").start_id))]
 want = {ok[ok.word == w].sort_values("energy_eV").start_id.iloc[0]: w for w in ISO}
 pos = {}
 for f in sorted(glob.glob("bh/iter_*.sdf.gz")):
@@ -47,4 +54,5 @@ for w in ISO:
 out = pd.DataFrame(rows)
 print("E(BH best) - E(rounds 1+2 best), kJ/mol; sPPB_type_research_trimer; AIMNet2+Coulomb+D3, provisional (no quantum reference)")
 print(out.round(1).to_string(index=False))
-out.to_csv("bh/analysis/energy_decomposition.csv", index=False)
+out.insert(1, "bh_structure", [k for w in ISO for k, v in want.items() if v == w])
+out.to_csv(OUTDIR / "energy_decomposition.csv", index=False)

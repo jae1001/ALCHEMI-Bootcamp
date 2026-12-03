@@ -1,0 +1,5 @@
+- [Jupyter MCP saving](jupyter-mcp-saving.md) — save-all after MCP edits; one editing route per session (MCP or disk, not both); never "Revert to Checkpoint"
+- [AIMNet2 wrapper precision](aimnet2-wrapper-precision.md) — wrapper casts float64 energy shifts to float32; fix + all-pairs Coulomb for big molecules
+- [Pemion AIMNet2 vs DFT](pemion-aimnet2-dft-validation.md) — AIMNet2 conformer ranking off by 4–87 kJ/mol at def2-TZVP; artefact thresholds in chemical_state()
+- [Pemion run operations](pemion-run-operations.md) — Brev watchers, brev login/stop, push creds, PID pitfalls, CPU vs gpu4pyscf
+- [User compute setup](user-compute-setup.md) — per-hour Brev + local dual-A6000 "ruby"; memory mirrored in repo SDAPP/pemion_work/agent_memory/

@@ -25,6 +25,11 @@ Usage: python analyse_minima.py              round 1 only -> production/analysis
                                              so basins also report independent_finds = distinct non-BH starts + distinct
                                              BH chains, and the >=3-seed test uses it; best_by_iteration.csv gives the
                                              lowest energy so far after each BH iteration.
+       add --screened to any mode: re-check every accepted minimum with the current pemion_lib.chemical_state()
+                                             (which since 2 Dec 2026 also rejects fused H and stretched C-H / O-H,
+                                             the AIMNet2 holes found by basin hopping), drop the ones that fail, list
+                                             them in excluded.csv, and write to analysis_screened/ next to analysis/
+                                             (analysis/ stays as it was: the DFT single points name files in it).
 """
 from __future__ import annotations
 
@@ -39,6 +44,8 @@ import pandas as pd
 from rdkit import Chem
 
 WORK = Path(__file__).resolve().parent
+sys.path.insert(0, str(WORK))
+import pemion_lib as L  # noqa: E402
 PROD = WORK / "production"
 OUT = PROD / "analysis"
 EV = 96.48533212                       # kJ/mol per eV
@@ -121,6 +128,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--round2", action="store_true")
     ap.add_argument("--bh", action="store_true")
+    ap.add_argument("--screened", action="store_true")
     args = ap.parse_args()
     sources = [(1, PROD / "minima_all.csv", PROD / "minima_all.sdf")]
     out_dir = OUT
@@ -133,6 +141,8 @@ def main():
         sources.append((2, r2 / "minima_round2.csv", r2 / "minima_round2.sdf"))
         sources += [(3, f, f.with_suffix("").with_suffix(".sdf.gz")) for f in sorted(bh.glob("iter_*.csv"))]
         out_dir = bh / "analysis"
+    if args.screened:
+        out_dir = out_dir.with_name("analysis_screened")
     out_dir.mkdir(exist_ok=True)
     parts = []
     for rnd, csv, _ in sources:
@@ -142,8 +152,8 @@ def main():
     table = pd.concat(parts, ignore_index=True)
     acc = table[table.status == "minimised_provisional"].copy()
     # independent seed: a non-BH start is its own seed; all minima of one BH chain share one seed
-    acc["seed"] = np.where(acc["round"] == 3, "bh_chain_" + acc.get("chain", pd.Series(dtype=float)).fillna(-1)
-                           .astype(int).astype(str), acc.start_id)
+    chain = acc["chain"] if "chain" in acc else pd.Series(-1, index=acc.index)   # only basin-hopping rows have one
+    acc["seed"] = np.where(acc["round"] == 3, "bh_chain_" + chain.fillna(-1).astype(int).astype(str), acc.start_id)
     names = set(acc.start_id)
     sdf = {}
     for _, _, sdf_path in sources:
@@ -151,6 +161,18 @@ def main():
                     else Chem.SDMolSupplier(str(sdf_path), removeHs=False))
         sdf.update({m.GetProp("_Name"): m for m in supplier if m is not None and m.GetProp("_Name") in names})
     assert len(sdf) == len(acc) == len(names), (len(sdf), len(acc), len(names))
+    excluded = []
+    if args.screened:
+        for r in acc.itertuples():
+            m = sdf[r.start_id]
+            state = L.chemical_state(m, m.GetConformer().GetPositions())
+            if state != "intact":
+                excluded.append({"start_id": r.start_id, "word": r.word, "round": r.round, "energy_eV": r.energy_eV,
+                                 "state_now": state})
+        acc = acc[~acc.start_id.isin({e["start_id"] for e in excluded})].copy()
+        pd.DataFrame(excluded, columns=["start_id", "word", "round", "energy_eV", "state_now"]).to_csv(
+            out_dir / "excluded.csv", index=False)
+        print(f"screened: {len(excluded)} accepted minima fail the current chemical_state() and are excluded")
 
     basin_rows, assign_rows, sens_rows, conv, lowest, best_rows = [], [], [], {}, [], []
     for word, g in acc.groupby("word"):
@@ -278,6 +300,9 @@ def main():
                          "energy_prefilter_kJ": E_PREFILTER, "window_kJ": WINDOW,
                          "label": "sPPB_type_research_trimer; AIMNet2+Coulomb+D3, provisional (no quantum reference)"}
     conv["_settings"]["rounds"] = sorted({s[0] for s in sources})
+    conv["_settings"]["screened"] = bool(args.screened)
+    if args.screened:
+        conv["_settings"]["excluded_minima"] = {w: sum(e["word"] == w for e in excluded) for w in sorted(acc.word.unique())}
     (out_dir / "convergence.json").write_text(json.dumps(conv, indent=2))
     print(json.dumps(conv, indent=2))
     print(pd.DataFrame(sens_rows).to_string(index=False))

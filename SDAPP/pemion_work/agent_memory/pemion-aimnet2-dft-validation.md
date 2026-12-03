@@ -1,0 +1,28 @@
+---
+name: pemion-aimnet2-dft-validation
+description: Pemion trimer study (Dec 2026) - AIMNet2+Coulomb+D3 conformer rankings fail against wB97M-D3(BJ)/def2-TZVP; basin hopping finds AIMNet2 holes; chemical_state() thresholds
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: a459f86e-d04d-40e0-9de3-3fb61efcadaf
+  modified: 2026-12-03T00:05:00.460Z
+---
+
+State as of 2026-12-03 (`SDAPP/pemion-trimer.ipynb` steps 8–9, `SDAPP/pemion_work/`; all pushed to the fork branch `coffee-tutorial-run`):
+
+- **Lowest pairs**, E(basin-hopping lowest) − E(rounds 1+2 lowest), kJ/mol:
+
+  | | AIMNet2 | def2-TZVP |
+  |---|---|---|
+  | pmpmpm | −109.4 | −22.0 |
+  | pppppp (sound basin B0004) | −50.7 | +13.8 |
+  | mmmmmm | −80.3 | −76.4 |
+
+  AIMNet2's error is 4–87 kJ/mol, with variable sign. The D3 part is identical in both methods, so the error is in the non-dispersion part.
+- **def2-SVP is misleading.** It lands within 7–16 kJ/mol of AIMNet2 but 58–72 kJ/mol from TZVP, because its BSSE favours H-bonds. Use def2-TZVP or better.
+- **CH₃SO₃H dimers:** AIMNet2 overbinds by 3.7 / 6.8 / 11.0 kJ/mol (0, 1, 2 H-bonds) against QZVPP with counterpoise. That explains the mmmmmm pair, not the 64–87 kJ/mol pppppp and pmpmpm gaps. Open hypotheses: many-body acid clusters, backbone strain.
+- **Basin hopping finds AIMNet2 holes.** One geometry with two H 0.29 Å apart ranked lowest yet is 2,231 kJ/mol higher at DFT. `pemion_lib.chemical_state()` now rejects non-bonded H···H < 1.4 Å, C–H > 1.12 Å and O–H > 1.05 Å. Each threshold sits in an empty gap of the 7,096 accepted minima, and 35 artefacts are removed. Screened analyses live in `*/analysis_screened/`. The original `analysis/` dirs stay, because the qm/*.json files name structures in them.
+- **Open next steps:** acid trimer/tetramer and backbone-strain diagnostics; TZVP re-ranking of more basins (dual A6000 "ruby", see `pemion_work/REPRODUCE_ON_RUBY.md`); a DFT-fine-tuned potential before more searching.
+
+**Why:** the user's goal is a trustworthy conformer ranking. Every AIMNet2 "improvement" now needs a DFT check, and every energy stays labelled provisional.
+**How to apply:** label AIMNet2 energies "sPPB_type_research_trimer; AIMNet2+Coulomb+D3, provisional (no quantum reference)". Never trust a new lowest structure without (a) the current `chemical_state()` and (b) a def2-TZVP single point. Related: [[aimnet2-wrapper-precision]], [[pemion-run-operations]].

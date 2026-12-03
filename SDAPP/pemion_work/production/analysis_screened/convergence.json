@@ -1,0 +1,67 @@
+{
+  "mmmmmm": {
+    "accepted_minima": 594,
+    "basins": 588,
+    "basins_within_20kJ": 4,
+    "lowest_energy_eV": -411449.7959687036,
+    "lowest_basin_times_found": 1,
+    "lowest_basin_families": "grid",
+    "lowest_basin_independent_finds": 1,
+    "lowest_basin_acid_hbonds": 4,
+    "leading_basins_found_>=3_seeds_and_>=2_families": 0,
+    "p_new_low_basin_per_start": 0.006734006734006734,
+    "distinct_hbond_patterns_in_window": 4,
+    "spectator_bridge_2_spread_deg_in_window": 130.86,
+    "fresh_rounds_without_new_low_basin": 0,
+    "verdict": "search_incomplete"
+  },
+  "pmpmpm": {
+    "accepted_minima": 676,
+    "basins": 666,
+    "basins_within_20kJ": 3,
+    "lowest_energy_eV": -411449.5805570081,
+    "lowest_basin_times_found": 1,
+    "lowest_basin_families": "etkdg",
+    "lowest_basin_independent_finds": 1,
+    "lowest_basin_acid_hbonds": 2,
+    "leading_basins_found_>=3_seeds_and_>=2_families": 0,
+    "p_new_low_basin_per_start": 0.004437869822485207,
+    "distinct_hbond_patterns_in_window": 3,
+    "spectator_bridge_2_spread_deg_in_window": 261.62,
+    "fresh_rounds_without_new_low_basin": 0,
+    "verdict": "search_incomplete"
+  },
+  "pppppp": {
+    "accepted_minima": 696,
+    "basins": 665,
+    "basins_within_20kJ": 6,
+    "lowest_energy_eV": -411449.6503902321,
+    "lowest_basin_times_found": 1,
+    "lowest_basin_families": "grid",
+    "lowest_basin_independent_finds": 1,
+    "lowest_basin_acid_hbonds": 5,
+    "leading_basins_found_>=3_seeds_and_>=2_families": 0,
+    "p_new_low_basin_per_start": 0.008620689655172414,
+    "distinct_hbond_patterns_in_window": 5,
+    "spectator_bridge_2_spread_deg_in_window": 26.96,
+    "fresh_rounds_without_new_low_basin": 0,
+    "verdict": "search_incomplete"
+  },
+  "_settings": {
+    "rmsd_tol_A": 0.35,
+    "torsion_tol_deg": 15.0,
+    "hbond_cut_A": 2.2,
+    "energy_prefilter_kJ": 2.0,
+    "window_kJ": 20.0,
+    "label": "sPPB_type_research_trimer; AIMNet2+Coulomb+D3, provisional (no quantum reference)",
+    "rounds": [
+      1
+    ],
+    "screened": true,
+    "excluded_minima": {
+      "mmmmmm": 1,
+      "pmpmpm": 4,
+      "pppppp": 3
+    }
+  }
+}

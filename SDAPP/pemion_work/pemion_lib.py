@@ -6,6 +6,7 @@ check), gathered so that an unattended run uses exactly the tested code. Model: 
 from __future__ import annotations
 
 import json
+import os
 import sys
 from collections import deque
 from pathlib import Path
@@ -30,7 +31,9 @@ from helpers import agent04 as course04  # noqa: E402
 
 MODEL_ID = "sPPB_type_research_trimer"
 CHECKPOINT_NAME = "aimnet2-wb97m-d3_0"
-CHECKPOINT_PATH = Path("/home/ubuntu/workspace/.alchemi-runtime/aimnet/aimnet2_wb97m_d3_0.pt")
+# float64 shift weights are read straight from the cached checkpoint: AIMNET_CACHE_DIR (set by environment/runtime.env),
+# falling back to the Brev layout used for the runs recorded here
+CHECKPOINT_PATH = Path(os.environ.get("AIMNET_CACHE_DIR", "/home/ubuntu/workspace/.alchemi-runtime/aimnet")) / "aimnet2_wb97m_d3_0.pt"
 COULOMB_CUTOFF = 100.0
 EV_TO_KJ = 96.48533212
 
@@ -147,6 +150,20 @@ def chemical_state(mol, pos):
             i, o = a.GetIdx(), a.GetNeighbors()[0].GetIdx()
             if d[i, o] > 1.2 or min(oxy, key=lambda k: d[i, k]) != o:
                 issues.append(f"acid H {a.GetAtomMapNum()} off its oxygen")
+    # Added 2 Dec 2026: AIMNet2 holes that basin hopping found and the tests above let through (two H fused, C-H or O-H
+    # stretched towards another atom). wB97M-D3(BJ)/def2-SVP put one of them 2,231 kJ/mol above its partner. Every
+    # threshold sits in an empty gap of the 7,096 accepted minima of rounds 1, 2 and basin hopping (screen_contacts.py):
+    # sound minima have C-H <= 1.10 A, O-H <= 1.03 A and non-bonded H..H >= 1.5 A.
+    sym = np.array([a.GetSymbol() for a in mol.GetAtoms()])
+    for pair, lim in ((("C", "H"), 1.12), (("O", "H"), 1.05)):
+        sel = [k for k, (i, j) in enumerate(b) if sorted((sym[i], sym[j])) == sorted(pair)]
+        if sel and length[sel].max() > lim:
+            issues.append(f"{pair[0]}-H bond {length[sel].max():.2f} A > {lim} A")
+    hyd = sym == "H"
+    far = Chem.GetDistanceMatrix(mol) >= 3                    # not bonded, not geminal (other fragments: 1e8)
+    hh = np.triu(far & hyd[:, None] & hyd[None] & (d < 1.4), 1)
+    if hh.any():
+        issues.append(f"{int(hh.sum())} non-bonded H..H contacts < 1.4 A (min {d[hh].min():.2f} A)")
     return "intact" if not issues else "; ".join(issues)
 
 

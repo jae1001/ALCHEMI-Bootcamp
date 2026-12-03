@@ -1,0 +1,16 @@
+word,rmsd_tol_A,torsion_tol_deg,basins,basins_within_20kJ
+mmmmmm,0.25,10.0,1990,5
+mmmmmm,0.35,15.0,1935,5
+mmmmmm,0.5,15.0,1885,5
+mmmmmm,0.35,25.0,1931,5
+mmmmmm,0.5,25.0,1876,5
+pmpmpm,0.25,10.0,2054,6
+pmpmpm,0.35,15.0,1976,5
+pmpmpm,0.5,15.0,1875,5
+pmpmpm,0.35,25.0,1976,5
+pmpmpm,0.5,25.0,1871,5
+pppppp,0.25,10.0,2057,27
+pppppp,0.35,15.0,1904,25
+pppppp,0.5,15.0,1749,20
+pppppp,0.35,25.0,1903,25
+pppppp,0.5,25.0,1743,20
