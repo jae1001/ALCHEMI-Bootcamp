@@ -8,8 +8,8 @@ metadata:
   modified: 2026-12-03T16:01:39.645Z
 ---
 
-On ruby (2 x RTX A6000) the user runs other jobs on GPU 0 (2026-12-03: "I am running other stuff on GPU0 now, so be careful not to block that"). Pemion jobs, such as the TZVP re-ranking queue `SDAPP/pemion_work/run_qm_rerank.sh`, go on GPU 1 only.
+On ruby (2 x RTX A6000) the user runs other jobs on GPU 0 (2026-12-03: "I am running other stuff on GPU0 now, so be careful not to block that"). Pemion jobs, such as the TZVP re-ranking queue `SDAPP/pemion_work/run_qm_rerank.sh`, go on GPU 1 only. Exception: on 2026-12-04 the user approved a second re-ranking worker on GPU 0 (GPU 0 was idle); that approval covers this queue only.
 
 **Why:** the user's own GPU 0 work must not be slowed or blocked by agent-launched jobs.
 
-**How to apply:** set `CUDA_VISIBLE_DEVICES=1` for every pemion launch. Ask before using GPU 0, even if `nvidia-smi` shows it idle. Related: [[user-compute-setup]], [[pemion-run-operations]].
+**How to apply:** set `CUDA_VISIBLE_DEVICES=1` for every pemion launch. Ask before using GPU 0 for anything new, even if `nvidia-smi` shows it idle. If the user needs GPU 0 back, kill the GPU 0 worker and its qm_single_point.py child by PID; the job returns to the queue. Related: [[user-compute-setup]], [[pemion-run-operations]].
