@@ -46,3 +46,19 @@ The support for low-rank overlap matrix is not fully tested. Please report any b
   cycle   7  E = -15120.30667337  1766.1 s
 pmpmpm_B0001 def2-tzvp: E = -15120.30667337 Eh, converged True, 8 cycles, 464.2 min
 [2026-12-04 01:14:23 UTC] GPU 1 worker 1571513: exit 0
+[2026-12-04 01:14:23 UTC] GPU 1 worker 1571513: committed: pmpmpm_bhs_B0001 def2-tzvp
+[2026-12-04 01:14:25 UTC] GPU 1 worker 1571513: pushed
+[2026-12-04 01:14:25 UTC] GPU 1 worker 1571513: taking over pppppp_bhs_B0001 (previous worker unknown is gone)
+[2026-12-04 01:14:25 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name pppppp_B0001 --tag pppppp_bhs_B0001 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pppppp_bhs_B0001_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_bhs_B0001_def2-tzvp.log
+pppppp_B0001: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pppppp_bhs_B0001_def2-svp.chk
+  cycle   0  E = -15120.23604256  6642.9 s
+  cycle   1  E = -15120.26397643  2534.2 s
+  cycle   2  E = -15120.28498554  2117.1 s
+  cycle   3  E = -15120.28756819  1985.2 s
+  cycle   4  E = -15120.28786353  1822.1 s
+  cycle   5  E = -15120.28787883  1584.9 s
+  cycle   6  E = -15120.28788143  1481.3 s
+  cycle   7  E = -15120.28788165  1267.9 s
+pppppp_B0001 def2-tzvp: E = -15120.28788165 Eh, converged True, 8 cycles, 322.4 min
+[2026-12-04 06:38:22 UTC] GPU 1 worker 1571513: exit 0

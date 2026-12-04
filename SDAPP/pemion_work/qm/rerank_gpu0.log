@@ -1,3 +1,27 @@
 [2026-12-03 16:00:08 UTC] GPU 0: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0001 --tag pmpmpm_bhs_B0001 --basis def2-svp
 output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0001_def2-svp.log
 pmpmpm_B0001: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+[2026-12-04 01:57:31 UTC] GPU 0 worker 1587411: --sdf bh/analysis_screened/basins_lowest.sdf --name mmmmmm_B0001 --tag mmmmmm_bhs_B0001 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bhs_B0001_def2-svp.log
+mmmmmm_B0001: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.54226863  491.3 s
+  cycle   1  E = -15101.57142237  307.2 s
+  cycle   2  E = -15106.43965570  286.3 s
+  cycle   3  E = -15106.47721117  262.8 s
+  cycle   4  E = -15106.49473704  249.4 s
+  cycle   5  E = -15106.49518295  223.9 s
+  cycle   6  E = -15106.49527291  204.7 s
+  cycle   7  E = -15106.49528165  187.5 s
+  cycle   8  E = -15106.49528342  174.7 s
+  cycle   9  E = -15106.49528366  161.9 s
+  cycle  10  E = -15106.49528372  150.4 s
+  cycle  11  E = -15106.49528373  138.0 s
+mmmmmm_B0001 def2-svp: E = -15106.49528373 Eh, converged True, 12 cycles, 47.3 min
+[2026-12-04 02:44:51 UTC] GPU 0 worker 1587411: exit 0
+[2026-12-04 02:44:51 UTC] GPU 0 worker 1587411: --sdf bh/analysis_screened/basins_lowest.sdf --name mmmmmm_B0001 --tag mmmmmm_bhs_B0001 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/mmmmmm_bhs_B0001_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bhs_B0001_def2-tzvp.log
+mmmmmm_B0001: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_bhs_B0001_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.29120648  8819.4 s
+  cycle   1  E = -15120.31868363  3462.1 s
