@@ -65,3 +65,31 @@ pppppp_B0002: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m
   cycle   7  E = -15120.31537409  1292.4 s
 pppppp_B0002 def2-tzvp: E = -15120.31537409 Eh, converged True, 8 cycles, 326.6 min
 [2026-12-04 16:07:06 UTC] GPU 0 worker 1587411: exit 0
+[2026-12-04 16:07:06 UTC] GPU 0 worker 1587411: committed: pppppp_bhs_B0002 def2-tzvp
+[2026-12-04 16:07:08 UTC] GPU 0 worker 1587411: pushed
+[2026-12-04 16:07:08 UTC] GPU 0 worker 1587411: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0003 --tag pmpmpm_bhs_B0003 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0003_def2-svp.log
+pmpmpm_B0003: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.53221785  530.8 s
+  cycle   1  E = -15101.62396100  340.4 s
+  cycle   2  E = -15106.41438282  316.3 s
+  cycle   3  E = -15106.45088310  287.8 s
+  cycle   4  E = -15106.46806301  271.3 s
+  cycle   5  E = -15106.46848974  243.2 s
+  cycle   6  E = -15106.46857225  222.1 s
+  cycle   7  E = -15106.46858077  205.7 s
+  cycle   8  E = -15106.46858252  191.8 s
+  cycle   9  E = -15106.46858278  177.3 s
+  cycle  10  E = -15106.46858283  162.5 s
+  cycle  11  E = -15106.46858283  149.3 s
+pmpmpm_B0003 def2-svp: E = -15106.46858283 Eh, converged True, 12 cycles, 51.6 min
+[2026-12-04 16:58:48 UTC] GPU 0 worker 1587411: exit 0
+[2026-12-04 16:58:48 UTC] GPU 0 worker 1587411: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0003 --tag pmpmpm_bhs_B0003 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pmpmpm_bhs_B0003_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0003_def2-tzvp.log
+pmpmpm_B0003: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_bhs_B0003_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.25225340  9727.2 s
+  cycle   1  E = -15120.27997821  3802.5 s
+  cycle   2  E = -15120.30135198  3157.4 s
+  cycle   3  E = -15120.30396845  2946.5 s

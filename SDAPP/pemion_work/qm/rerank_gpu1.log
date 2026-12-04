@@ -118,3 +118,15 @@ mmmmmm_B0002 def2-svp: E = -15106.48686504 Eh, converged True, 12 cycles, 46.7 m
 [2026-12-04 15:51:09 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name mmmmmm_B0002 --tag mmmmmm_bhs_B0002 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/mmmmmm_bhs_B0002_def2-svp.chk
 output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bhs_B0002_def2-tzvp.log
 mmmmmm_B0002: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_bhs_B0002_def2-svp.chk
+WARN: 2 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.28066476  8817.0 s
+  cycle   1  E = -15120.30797229  3436.5 s
+  cycle   2  E = -15120.32986236  2859.3 s
+  cycle   3  E = -15120.33254913  2656.9 s
+  cycle   4  E = -15120.33285710  2463.4 s
+  cycle   5  E = -15120.33287454  2114.5 s
+  cycle   6  E = -15120.33287740  1960.1 s
+  cycle   7  E = -15120.33287769  1653.2 s
+mmmmmm_B0002 def2-tzvp: E = -15120.33287769 Eh, converged True, 8 cycles, 431.1 min
+[2026-12-04 23:03:52 UTC] GPU 1 worker 1571513: exit 0

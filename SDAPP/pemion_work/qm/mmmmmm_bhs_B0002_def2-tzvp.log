@@ -568,3 +568,27 @@ atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x13be35
 small_rho_cutoff = 0
 Set gradient conv threshold to 0.001
 tot grids = 4843264
+Calc dispersion correction with DFTD3.
+Parameters: xc=wb97m, version=d3bj, atm=False
+init E= -15113.9456438269
+
+WARN: 2 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+
+  HOMO = -0.313580835089673  LUMO = -0.0273014437392697  gap/eV = 7.79006
+cycle= 1 E= -15120.280664764  delta_E= -6.34  |g|= 0.52  |ddm|=  195
+  HOMO = -0.307549575770033  LUMO = -0.0185399096940166  gap/eV = 7.86435
+cycle= 2 E= -15120.3079722854  delta_E= -0.0273  |g|= 0.377  |ddm|= 5.52
+  HOMO = -0.311331202188638  LUMO = -0.0239937651040892  gap/eV = 7.81885
+cycle= 3 E= -15120.3298623608  delta_E= -0.0219  |g|= 0.13  |ddm|= 0.821
+  HOMO = -0.312780461156569  LUMO = -0.0251248224515383  gap/eV = 7.82751
+cycle= 4 E= -15120.332549131  delta_E= -0.00269  |g|= 0.0402  |ddm|= 0.397
+  HOMO = -0.312172490949174  LUMO = -0.0247675644947375  gap/eV = 7.82069
+cycle= 5 E= -15120.3328571014  delta_E= -0.000308  |g|= 0.00909  |ddm|= 0.184
+  HOMO = -0.312260400579169  LUMO = -0.0247548339874992  gap/eV = 7.82342
+cycle= 6 E= -15120.3328745366  delta_E= -1.74e-05  |g|= 0.00332  |ddm|= 0.0423
+  HOMO = -0.312257346063175  LUMO = -0.0247650843390883  gap/eV = 7.82306
+cycle= 7 E= -15120.3328773974  delta_E= -2.86e-06  |g|= 0.00106  |ddm|= 0.0221
+  HOMO = -0.312273336777868  LUMO = -0.0247883712168178  gap/eV = 7.82286
+cycle= 8 E= -15120.3328776916  delta_E= -2.94e-07  |g|= 0.000425  |ddm|= 0.0049
+converged SCF energy = -15120.3328776916
