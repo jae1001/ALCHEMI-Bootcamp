@@ -62,3 +62,27 @@ pppppp_B0001: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m
   cycle   7  E = -15120.28788165  1267.9 s
 pppppp_B0001 def2-tzvp: E = -15120.28788165 Eh, converged True, 8 cycles, 322.4 min
 [2026-12-04 06:38:22 UTC] GPU 1 worker 1571513: exit 0
+[2026-12-04 06:38:23 UTC] GPU 1 worker 1571513: committed: pppppp_bhs_B0001 def2-tzvp
+[2026-12-04 06:38:24 UTC] GPU 1 worker 1571513: pushed
+[2026-12-04 06:38:24 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0002 --tag pmpmpm_bhs_B0002 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0002_def2-svp.log
+pmpmpm_B0002: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.53461511  514.3 s
+  cycle   1  E = -15101.61695669  324.3 s
+  cycle   2  E = -15106.41407596  300.4 s
+  cycle   3  E = -15106.45108888  275.7 s
+  cycle   4  E = -15106.46858902  259.5 s
+  cycle   5  E = -15106.46902824  232.1 s
+  cycle   6  E = -15106.46911538  211.4 s
+  cycle   7  E = -15106.46912423  196.4 s
+  cycle   8  E = -15106.46912603  182.6 s
+  cycle   9  E = -15106.46912628  169.1 s
+  cycle  10  E = -15106.46912633  156.2 s
+  cycle  11  E = -15106.46912634  144.2 s
+pmpmpm_B0002 def2-svp: E = -15106.46912634 Eh, converged True, 12 cycles, 49.4 min
+[2026-12-04 07:27:52 UTC] GPU 1 worker 1571513: exit 0
+[2026-12-04 07:27:52 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0002 --tag pmpmpm_bhs_B0002 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pmpmpm_bhs_B0002_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0002_def2-tzvp.log
+pmpmpm_B0002: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_bhs_B0002_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.

@@ -25,3 +25,11 @@ WARN: 1 small eigenvectors of overlap matrix removed because of linear dependenc
 The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
   cycle   0  E = -15120.29120648  8819.4 s
   cycle   1  E = -15120.31868363  3462.1 s
+  cycle   2  E = -15120.34030218  2882.1 s
+  cycle   3  E = -15120.34296726  2690.8 s
+  cycle   4  E = -15120.34327593  2485.8 s
+  cycle   5  E = -15120.34329332  2137.2 s
+  cycle   6  E = -15120.34329608  1990.2 s
+  cycle   7  E = -15120.34329634  1675.1 s
+mmmmmm_B0001 def2-tzvp: E = -15120.34329634 Eh, converged True, 8 cycles, 434.2 min
+[2026-12-04 10:00:35 UTC] GPU 0 worker 1587411: exit 0
