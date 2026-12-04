@@ -33,3 +33,30 @@ The support for low-rank overlap matrix is not fully tested. Please report any b
   cycle   7  E = -15120.34329634  1675.1 s
 mmmmmm_B0001 def2-tzvp: E = -15120.34329634 Eh, converged True, 8 cycles, 434.2 min
 [2026-12-04 10:00:35 UTC] GPU 0 worker 1587411: exit 0
+[2026-12-04 10:00:35 UTC] GPU 0 worker 1587411: committed: mmmmmm_bhs_B0001 def2-tzvp
+[2026-12-04 10:00:37 UTC] GPU 0 worker 1587411: pushed
+[2026-12-04 10:00:37 UTC] GPU 0 worker 1587411: --sdf bh/analysis_screened/basins_lowest.sdf --name pppppp_B0002 --tag pppppp_bhs_B0002 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_bhs_B0002_def2-svp.log
+pppppp_B0002: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.45701047  399.2 s
+  cycle   1  E = -15101.47414756  240.7 s
+  cycle   2  E = -15106.39264337  221.3 s
+  cycle   3  E = -15106.42877862  209.3 s
+  cycle   4  E = -15106.44534695  198.0 s
+  cycle   5  E = -15106.44576198  179.8 s
+  cycle   6  E = -15106.44584765  165.1 s
+  cycle   7  E = -15106.44585660  154.6 s
+  cycle   8  E = -15106.44585841  145.8 s
+  cycle   9  E = -15106.44585866  137.0 s
+  cycle  10  E = -15106.44585870  126.3 s
+  cycle  11  E = -15106.44585871  116.9 s
+pppppp_B0002 def2-svp: E = -15106.44585871 Eh, converged True, 12 cycles, 38.2 min
+[2026-12-04 10:38:53 UTC] GPU 0 worker 1587411: exit 0
+[2026-12-04 10:38:53 UTC] GPU 0 worker 1587411: --sdf bh/analysis_screened/basins_lowest.sdf --name pppppp_B0002 --tag pppppp_bhs_B0002 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pppppp_bhs_B0002_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_bhs_B0002_def2-tzvp.log
+pppppp_B0002: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pppppp_bhs_B0002_def2-svp.chk
+  cycle   0  E = -15120.26314739  6731.6 s
+  cycle   1  E = -15120.29084392  2558.3 s
+  cycle   2  E = -15120.31241820  2142.9 s
+  cycle   3  E = -15120.31506628  2004.4 s
+  cycle   4  E = -15120.31535610  1848.9 s

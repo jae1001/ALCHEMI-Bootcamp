@@ -576,3 +576,19 @@ WARN: 1 small eigenvectors of overlap matrix removed because of linear dependenc
 The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
 
   HOMO = -0.303473130466889  LUMO = -0.0147681755994714  gap/eV = 7.85606
+cycle= 1 E= -15120.2544599843  delta_E= -6.33  |g|= 0.519  |ddm|=  196
+  HOMO = -0.297691840389973  LUMO = -0.00732549609608172  gap/eV = 7.90127
+cycle= 2 E= -15120.2821368899  delta_E= -0.0277  |g|= 0.373  |ddm|= 5.56
+  HOMO = -0.301227954508506  LUMO = -0.0123073460201359  gap/eV = 7.86193
+cycle= 3 E= -15120.3035212058  delta_E= -0.0214  |g|= 0.129  |ddm|= 0.816
+  HOMO = -0.302591710748042  LUMO = -0.0133008488851504  gap/eV = 7.87201
+cycle= 4 E= -15120.3061445582  delta_E= -0.00262  |g|= 0.0403  |ddm|= 0.394
+  HOMO = -0.302088713868345  LUMO = -0.0130337887094501  gap/eV = 7.86559
+cycle= 5 E= -15120.3064498527  delta_E= -0.000305  |g|= 0.00916  |ddm|= 0.178
+  HOMO = -0.302141996721603  LUMO = -0.0130158878504851  gap/eV = 7.86752
+cycle= 6 E= -15120.3064670926  delta_E= -1.72e-05  |g|= 0.00322  |ddm|= 0.0407
+  HOMO = -0.302146867185236  LUMO = -0.0130247080515255  gap/eV = 7.86741
+cycle= 7 E= -15120.3064697743  delta_E= -2.68e-06  |g|= 0.000947  |ddm|= 0.0215
+  HOMO = -0.302159281942301  LUMO = -0.0130506172066623  gap/eV = 7.86705
+cycle= 8 E= -15120.3064700147  delta_E= -2.4e-07  |g|= 0.000396  |ddm|= 0.00464
+converged SCF energy = -15120.3064700147
