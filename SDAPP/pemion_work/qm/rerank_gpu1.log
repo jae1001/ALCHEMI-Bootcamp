@@ -7,4 +7,42 @@ pppppp_B0001: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-
   cycle   3  E = -15106.41311465  208.8 s
   cycle   4  E = -15106.42965003  197.4 s
   cycle   5  E = -15106.43005419  179.1 s
-1513: waiting for PID 1568245 to exit
+  cycle   6  E = -15106.43013420  164.8 s
+  cycle   7  E = -15106.43014291  154.4 s
+  cycle   8  E = -15106.43014462  145.2 s
+  cycle   9  E = -15106.43014486  136.2 s
+  cycle  10  E = -15106.43014490  125.5 s
+  cycle  11  E = -15106.43014491  116.4 s
+pppppp_B0001 def2-svp: E = -15106.43014491 Eh, converged True, 12 cycles, 38.2 min
+[2026-12-03 16:38:39 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0001 --tag pmpmpm_bhs_B0001 --basis def2-svp
+overwrite output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0001_def2-svp.log
+pmpmpm_B0001: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.53731295  521.0 s
+  cycle   1  E = -15101.61443915  330.2 s
+  cycle   2  E = -15106.41555723  307.6 s
+  cycle   3  E = -15106.45232408  281.3 s
+  cycle   4  E = -15106.46981343  264.9 s
+  cycle   5  E = -15106.47025575  237.3 s
+  cycle   6  E = -15106.47034502  216.5 s
+  cycle   7  E = -15106.47035397  200.5 s
+  cycle   8  E = -15106.47035580  186.9 s
+  cycle   9  E = -15106.47035604  173.4 s
+  cycle  10  E = -15106.47035609  159.4 s
+  cycle  11  E = -15106.47035610  146.5 s
+pmpmpm_B0001 def2-svp: E = -15106.47035610 Eh, converged True, 12 cycles, 50.4 min
+[2026-12-03 17:29:07 UTC] GPU 1 worker 1571513: exit 0
+[2026-12-03 17:29:07 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0001 --tag pmpmpm_bhs_B0001 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pmpmpm_bhs_B0001_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0001_def2-tzvp.log
+pmpmpm_B0001: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_bhs_B0001_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.25467509  9475.4 s
+  cycle   1  E = -15120.28231151  3712.6 s
+  cycle   2  E = -15120.30372455  3078.9 s
+  cycle   3  E = -15120.30634837  2869.6 s
+  cycle   4  E = -15120.30665321  2645.1 s
+  cycle   5  E = -15120.30667042  2257.7 s
+  cycle   6  E = -15120.30667312  2108.8 s
+  cycle   7  E = -15120.30667337  1766.1 s
+pmpmpm_B0001 def2-tzvp: E = -15120.30667337 Eh, converged True, 8 cycles, 464.2 min
+[2026-12-04 01:14:23 UTC] GPU 1 worker 1571513: exit 0

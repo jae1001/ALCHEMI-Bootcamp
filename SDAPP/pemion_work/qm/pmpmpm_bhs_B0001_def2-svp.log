@@ -119,7 +119,7 @@ if __name__ == "__main__":
 System: uname_result(system='Linux', node='ruby', release='6.8.0-147-generic', version='#147-Ubuntu SMP PREEMPT_DYNAMIC Thu Sep 24 11:33:16 UTC 2026', machine='x86_64')  Threads 8
 Python 3.12.13 (main, Aug  7 2026, 02:25:39) [Clang 22.1.3 ]
 numpy 2.5.5  scipy 1.18.1  h5py 3.16.0
-Date: Thu Dec  3 16:00:09 2026
+Date: Thu Dec  3 16:38:41 2026
 PySCF version 2.15.1
 PySCF path  /home/jae1001/qm-venv/lib/python3.12/site-packages/pyscf/__init__.py
 CUDA Environment
@@ -536,7 +536,7 @@ number of NR pGTOs = 6986
 number of NR cGTOs = 4162
 basis = def2-svp
 ecp = {}
-CPU time:         9.23
+CPU time:         8.95
 
 
 ******** <class 'gpu4pyscf.dft.rks.RKS'> ********
@@ -561,11 +561,39 @@ radial grids:
     Treutler-Ahlrichs [JCP 102, 346 (1995); DOI:10.1063/1.469408] (M4) radial grids
     
 becke partition: Becke, JCP 88, 2547 (1988); DOI:10.1063/1.454033
-pruning grids: <function nwchem_prune at 0x133d247c5800>
+pruning grids: <function nwchem_prune at 0x7f2c6dcd800>
 grids dens level: 3
 symmetrized grids: False
-atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x133d247c58a0>
+atomic radii adjust function: <function treutler_atomic_radii_adjust at 0x7f2c6dcd8a0>
 small_rho_cutoff = 0
 Set gradient conv threshold to 0.0001
 Initial guess from minao
 tot grids = 4843264
+Calc dispersion correction with DFTD3.
+Parameters: xc=wb97m, version=d3bj, atm=False
+init E= -15180.7102412297
+  HOMO = -0.289811135792413  LUMO = -0.157067511631351  gap/eV = 3.61214
+cycle= 1 E= -15102.5373129536  delta_E= 78.2  |g|= 4.33  |ddm|= 29.3
+  HOMO = -0.264863913745113  LUMO = -0.05396571642073  gap/eV = 5.73883
+cycle= 2 E= -15101.6144391495  delta_E= 0.923  |g|=  5.2  |ddm|= 10.1
+  HOMO = -0.297146924949527  LUMO = -0.00723280266421992  gap/eV = 7.88897
+cycle= 3 E= -15106.4155572255  delta_E= -4.8  |g|= 0.478  |ddm|= 5.25
+  HOMO = -0.299090889147451  LUMO = -0.010762785616832  gap/eV = 7.84581
+cycle= 4 E= -15106.4523240783  delta_E= -0.0368  |g|= 0.286  |ddm|= 0.941
+  HOMO = -0.302123987610651  LUMO = -0.0102280078021202  gap/eV = 7.94289
+cycle= 5 E= -15106.469813426  delta_E= -0.0175  |g|= 0.0449  |ddm|= 0.417
+  HOMO = -0.301150305801312  LUMO = -0.00852356402700152  gap/eV = 7.96278
+cycle= 6 E= -15106.4702557543  delta_E= -0.000442  |g|= 0.019  |ddm|= 0.103
+  HOMO = -0.301329062852304  LUMO = -0.00872269353735678  gap/eV = 7.96222
+cycle= 7 E= -15106.4703450236  delta_E= -8.93e-05  |g|= 0.00557  |ddm|= 0.0291
+  HOMO = -0.301513107439067  LUMO = -0.00879371811009683  gap/eV = 7.96530
+cycle= 8 E= -15106.4703539746  delta_E= -8.95e-06  |g|= 0.00224  |ddm|= 0.0107
+  HOMO = -0.301534441609797  LUMO = -0.00874834156742561  gap/eV = 7.96712
+cycle= 9 E= -15106.470355795  delta_E= -1.82e-06  |g|= 0.000665  |ddm|= 0.00473
+  HOMO = -0.301540343658245  LUMO = -0.00873169131718202  gap/eV = 7.96773
+cycle= 10 E= -15106.4703560415  delta_E= -2.47e-07  |g|= 0.000347  |ddm|= 0.002
+  HOMO = -0.301554273420843  LUMO = -0.00873182728065884  gap/eV = 7.96810
+cycle= 11 E= -15106.4703560927  delta_E= -5.12e-08  |g|= 0.00013  |ddm|= 0.000818
+  HOMO = -0.301557804341367  LUMO = -0.00873320975493436  gap/eV = 7.96816
+cycle= 12 E= -15106.4703561005  delta_E= -7.81e-09  |g|= 6.28e-05  |ddm|= 0.000318
+converged SCF energy = -15106.4703561005
