@@ -186,3 +186,13 @@ output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B000
 pmpmpm_B0004: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_bhs_B0004_def2-svp.chk
 WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
 The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.24602274  9762.2 s
+  cycle   1  E = -15120.27365151  3826.9 s
+  cycle   2  E = -15120.29504998  3151.4 s
+  cycle   3  E = -15120.29768792  2954.1 s
+  cycle   4  E = -15120.29799508  2717.0 s
+  cycle   5  E = -15120.29801237  2322.0 s
+  cycle   6  E = -15120.29801507  2170.5 s
+  cycle   7  E = -15120.29801532  1812.8 s
+pmpmpm_B0004 def2-tzvp: E = -15120.29801532 Eh, converged True, 8 cycles, 477.1 min
+[2026-12-05 13:56:52 UTC] GPU 1 worker 1571513: exit 0
