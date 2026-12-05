@@ -162,3 +162,27 @@ pppppp_B0003: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m
   cycle   7  E = -15120.28988074  1276.3 s
 pppppp_B0003 def2-tzvp: E = -15120.28988074 Eh, converged True, 8 cycles, 323.4 min
 [2026-12-05 05:06:21 UTC] GPU 1 worker 1571513: exit 0
+[2026-12-05 05:06:21 UTC] GPU 1 worker 1571513: committed: pppppp_bhs_B0003 def2-tzvp
+[2026-12-05 05:06:23 UTC] GPU 1 worker 1571513: pushed
+[2026-12-05 05:06:23 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0004 --tag pmpmpm_bhs_B0004 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0004_def2-svp.log
+pmpmpm_B0004: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.52340047  535.6 s
+  cycle   1  E = -15101.58221716  338.8 s
+  cycle   2  E = -15106.40959173  313.2 s
+  cycle   3  E = -15106.44716966  287.5 s
+  cycle   4  E = -15106.46480310  270.8 s
+  cycle   5  E = -15106.46525630  244.8 s
+  cycle   6  E = -15106.46534940  223.1 s
+  cycle   7  E = -15106.46535922  206.8 s
+  cycle   8  E = -15106.46536125  191.7 s
+  cycle   9  E = -15106.46536152  178.9 s
+  cycle  10  E = -15106.46536158  165.2 s
+  cycle  11  E = -15106.46536158  151.5 s
+pmpmpm_B0004 def2-svp: E = -15106.46536158 Eh, converged True, 12 cycles, 51.8 min
+[2026-12-05 05:58:13 UTC] GPU 1 worker 1571513: exit 0
+[2026-12-05 05:58:13 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name pmpmpm_B0004 --tag pmpmpm_bhs_B0004 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pmpmpm_bhs_B0004_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_bhs_B0004_def2-tzvp.log
+pmpmpm_B0004: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_bhs_B0004_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.

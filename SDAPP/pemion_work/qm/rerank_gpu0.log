@@ -123,3 +123,11 @@ output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bhs_B000
 mmmmmm_B0003: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_bhs_B0003_def2-svp.chk
   cycle   0  E = -15120.27845583  8212.0 s
   cycle   1  E = -15120.30621457  3245.3 s
+  cycle   2  E = -15120.32752766  2703.0 s
+  cycle   3  E = -15120.33011946  2540.5 s
+  cycle   4  E = -15120.33041476  2339.4 s
+  cycle   5  E = -15120.33043017  2012.6 s
+  cycle   6  E = -15120.33043274  1871.1 s
+  cycle   7  E = -15120.33043296  1580.7 s
+mmmmmm_B0003 def2-tzvp: E = -15120.33043296 Eh, converged True, 8 cycles, 406.9 min
+[2026-12-05 08:29:25 UTC] GPU 0 worker 1587411: exit 0
