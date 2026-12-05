@@ -196,3 +196,25 @@ The support for low-rank overlap matrix is not fully tested. Please report any b
   cycle   7  E = -15120.29801532  1812.8 s
 pmpmpm_B0004 def2-tzvp: E = -15120.29801532 Eh, converged True, 8 cycles, 477.1 min
 [2026-12-05 13:56:52 UTC] GPU 1 worker 1571513: exit 0
+[2026-12-05 13:56:52 UTC] GPU 1 worker 1571513: committed: pmpmpm_bhs_B0004 def2-tzvp
+[2026-12-05 13:56:54 UTC] GPU 1 worker 1571513: pushed
+[2026-12-05 13:56:54 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name mmmmmm_B0004 --tag mmmmmm_bhs_B0004 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bhs_B0004_def2-svp.log
+mmmmmm_B0004: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.50121742  484.1 s
+  cycle   1  E = -15101.47573122  303.0 s
+  cycle   2  E = -15106.42561483  285.8 s
+  cycle   3  E = -15106.46393373  260.3 s
+  cycle   4  E = -15106.48140162  243.1 s
+  cycle   5  E = -15106.48185231  217.4 s
+  cycle   6  E = -15106.48194510  197.9 s
+  cycle   7  E = -15106.48195367  183.7 s
+  cycle   8  E = -15106.48195534  172.6 s
+  cycle   9  E = -15106.48195557  158.5 s
+  cycle  10  E = -15106.48195562  146.3 s
+  cycle  11  E = -15106.48195563  135.0 s
+mmmmmm_B0004 def2-svp: E = -15106.48195563 Eh, converged True, 12 cycles, 46.5 min
+[2026-12-05 14:43:24 UTC] GPU 1 worker 1571513: exit 0
+[2026-12-05 14:43:24 UTC] GPU 1 worker 1571513: --sdf bh/analysis_screened/basins_lowest.sdf --name mmmmmm_B0004 --tag mmmmmm_bhs_B0004 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/mmmmmm_bhs_B0004_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_bhs_B0004_def2-tzvp.log
+mmmmmm_B0004: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_bhs_B0004_def2-svp.chk
