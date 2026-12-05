@@ -163,3 +163,6 @@ pppppp_B0004: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m
   cycle   7  E = -15120.28672459  1592.2 s
 pppppp_B0004 def2-tzvp: E = -15120.28672459 Eh, converged True, 8 cycles, 376.0 min
 [2026-12-05 15:26:17 UTC] GPU 0 worker 1587411: exit 0
+[2026-12-05 15:26:17 UTC] GPU 0 worker 1587411: committed: pppppp_bhs_B0004 def2-tzvp
+[2026-12-05 15:26:19 UTC] GPU 0 worker 1587411: pushed
+[2026-12-05 15:26:19 UTC] GPU 0 worker 1587411: no jobs left
