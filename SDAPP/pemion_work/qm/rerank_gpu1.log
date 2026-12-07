@@ -291,3 +291,9 @@ mmmmmm_B0049: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m
   cycle   1  E = -15120.28084737  3728.3 s
   cycle   2  E = -15120.30271879  3116.6 s
   cycle   3  E = -15120.30537351  2895.8 s
+  cycle   4  E = -15120.30567654  2675.2 s
+  cycle   5  E = -15120.30569311  2285.5 s
+  cycle   6  E = -15120.30569609  2352.2 s
+  cycle   7  E = -15120.30569639  2130.1 s
+mmmmmm_B0049 def2-tzvp: E = -15120.30569639 Eh, converged True, 8 cycles, 486.1 min
+[2026-12-07 23:48:42 UTC] GPU 1 worker 1618536: exit 0
