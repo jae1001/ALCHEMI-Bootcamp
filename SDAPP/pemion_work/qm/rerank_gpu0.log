@@ -166,3 +166,31 @@ pppppp_B0004 def2-tzvp: E = -15120.28672459 Eh, converged True, 8 cycles, 376.0 
 [2026-12-05 15:26:17 UTC] GPU 0 worker 1587411: committed: pppppp_bhs_B0004 def2-tzvp
 [2026-12-05 15:26:19 UTC] GPU 0 worker 1587411: pushed
 [2026-12-05 15:26:19 UTC] GPU 0 worker 1587411: no jobs left
+[2026-12-07 08:29:33 UTC] GPU 0 worker 1618978: --sdf qm/batch2.sdf --name pmpmpm_B0007 --tag pmpmpm_b2_B0007 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_b2_B0007_def2-svp.log
+pmpmpm_B0007: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.54440298  440.7 s
+  cycle   1  E = -15101.62485107  269.7 s
+  cycle   2  E = -15106.43304153  251.1 s
+  cycle   3  E = -15106.46938300  232.4 s
+  cycle   4  E = -15106.48693500  220.8 s
+  cycle   5  E = -15106.48741193  200.3 s
+  cycle   6  E = -15106.48751920  184.5 s
+  cycle   7  E = -15106.48752847  169.9 s
+  cycle   8  E = -15106.48753026  158.8 s
+  cycle   9  E = -15106.48753048  147.3 s
+  cycle  10  E = -15106.48753053  136.7 s
+  cycle  11  E = -15106.48753054  125.5 s
+pmpmpm_B0007 def2-svp: E = -15106.48753054 Eh, converged True, 12 cycles, 42.3 min
+[2026-12-07 09:11:52 UTC] GPU 0 worker 1618978: exit 0
+[2026-12-07 09:11:52 UTC] GPU 0 worker 1618978: --sdf qm/batch2.sdf --name pmpmpm_B0007 --tag pmpmpm_b2_B0007 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pmpmpm_b2_B0007_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_b2_B0007_def2-tzvp.log
+pmpmpm_B0007: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_b2_B0007_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.28474437  7638.9 s
+  cycle   1  E = -15120.31234100  2990.6 s
+  cycle   2  E = -15120.33364559  2516.4 s
+  cycle   3  E = -15120.33627103  2340.2 s
+  cycle   4  E = -15120.33657985  2168.6 s
+  cycle   5  E = -15120.33659795  1865.1 s

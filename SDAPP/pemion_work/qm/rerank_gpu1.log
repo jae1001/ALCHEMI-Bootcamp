@@ -233,3 +233,35 @@ mmmmmm_B0004 def2-tzvp: E = -15120.32930329 Eh, converged True, 8 cycles, 431.1 
 [2026-12-05 21:56:05 UTC] GPU 1 worker 1571513: committed: mmmmmm_bhs_B0004 def2-tzvp
 [2026-12-05 21:56:07 UTC] GPU 1 worker 1571513: pushed
 [2026-12-05 21:56:07 UTC] GPU 1 worker 1571513: no jobs left
+[2026-12-07 08:13:36 UTC] GPU 1 worker 1618536: --sdf qm/batch2.sdf --name pppppp_B0005 --tag pppppp_b2_B0005 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_b2_B0005_def2-svp.log
+pppppp_B0005: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.43629596  389.5 s
+  cycle   1  E = -15101.40845895  235.5 s
+  cycle   2  E = -15106.38393124  217.4 s
+  cycle   3  E = -15106.41984065  203.5 s
+  cycle   4  E = -15106.43673472  192.8 s
+  cycle   5  E = -15106.43713999  174.6 s
+  cycle   6  E = -15106.43722380  160.1 s
+  cycle   7  E = -15106.43723181  149.8 s
+  cycle   8  E = -15106.43723345  141.0 s
+  cycle   9  E = -15106.43723367  132.3 s
+  cycle  10  E = -15106.43723371  122.4 s
+  cycle  11  E = -15106.43723372  113.2 s
+pppppp_B0005 def2-svp: E = -15106.43723372 Eh, converged True, 12 cycles, 37.2 min
+[2026-12-07 08:50:49 UTC] GPU 1 worker 1618536: exit 0
+[2026-12-07 08:50:49 UTC] GPU 1 worker 1618536: --sdf qm/batch2.sdf --name pppppp_B0005 --tag pppppp_b2_B0005 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pppppp_b2_B0005_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_b2_B0005_def2-tzvp.log
+pppppp_B0005: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pppppp_b2_B0005_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.25159383  6538.3 s
+  cycle   1  E = -15120.27901684  2484.0 s
+  cycle   2  E = -15120.30088244  2352.8 s
+  cycle   3  E = -15120.30355830  2341.4 s
+  cycle   4  E = -15120.30385093  2146.2 s
+  cycle   5  E = -15120.30386626  1860.5 s
+  cycle   6  E = -15120.30386899  1743.6 s
+  cycle   7  E = -15120.30386923  1499.6 s
+pppppp_B0005 def2-tzvp: E = -15120.30386923 Eh, converged True, 8 cycles, 348.0 min
+[2026-12-07 14:40:18 UTC] GPU 1 worker 1618536: exit 0
