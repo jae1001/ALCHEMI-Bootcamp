@@ -70,9 +70,14 @@ torch 2.12.0, CUDA index `cu130`.
 `pemion-trimer.ipynb` asks for a kernel named `alchemi-core`. Register the project interpreter under that name once:
 
 ```bash
-uv run --locked --no-sync python -m ipykernel install --user \
+uv run --locked --no-sync --env-file environment/runtime.env python -m ipykernel install --user \
   --name alchemi-core --display-name "Python 3 (ALCHEMI Core)"
 ```
+
+Load `runtime.env` for this step too. It sets `JUPYTER_DATA_DIR` to `.alchemi-runtime/jupyter-data`, so a kernel
+registered without it lands in `~/.local/share/jupyter` and is invisible to JupyterLab or `nbclient` started through
+`runtime.env` (`NoSuchKernel: alchemi-core`; found on ruby, 7 Dec 2026). Check with
+`uv run --locked --no-sync --env-file environment/runtime.env jupyter kernelspec list`.
 
 Then start JupyterLab **through `runtime.env`**, so the kernels inherit `AIMNET_CACHE_DIR`, `ALCHEMI_D3_PARAM_FILE` and
 the other cache paths:
