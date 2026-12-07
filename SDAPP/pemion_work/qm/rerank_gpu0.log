@@ -194,3 +194,7 @@ The support for low-rank overlap matrix is not fully tested. Please report any b
   cycle   3  E = -15120.33627103  2340.2 s
   cycle   4  E = -15120.33657985  2168.6 s
   cycle   5  E = -15120.33659795  1865.1 s
+  cycle   6  E = -15120.33660081  1749.9 s
+  cycle   7  E = -15120.33660112  1473.1 s
+pmpmpm_B0007 def2-tzvp: E = -15120.33660112 Eh, converged True, 8 cycles, 377.5 min
+[2026-12-07 15:30:57 UTC] GPU 0 worker 1618978: exit 0
