@@ -1,0 +1,203 @@
+{
+  "label": "sPPB_type_research_trimer; energies relative to the screened lowest basin (B0000) per isomer, kJ/mol; wB97M-D3(BJ)/def2-TZVP single points (gas phase) at the AIMNet2+Coulomb+D3 minimum geometries",
+  "isomers": {
+    "pmpmpm": {
+      "basins": [
+        {
+          "basin": "pmpmpm_B0000",
+          "qm_tag": "pmpmpm_bh_B0000",
+          "dE_tzvp_kJ_mol": 0.0,
+          "dE_aimnet_kJ_mol": 0.0,
+          "aimnet_minus_tzvp_kJ_mol": 0.0,
+          "dE_dispersion_kJ_mol": 0.0,
+          "converged": true,
+          "overlap_eigenvectors_removed": 1,
+          "n_OH_O_hbonds_lt_2p2A": 8,
+          "radius_of_gyration_A": 10.1
+        },
+        {
+          "basin": "pmpmpm_B0001",
+          "qm_tag": "pmpmpm_bhs_B0001",
+          "dE_tzvp_kJ_mol": 3.7,
+          "dE_aimnet_kJ_mol": 4.0,
+          "aimnet_minus_tzvp_kJ_mol": 0.3,
+          "dE_dispersion_kJ_mol": -7.4,
+          "converged": true,
+          "overlap_eigenvectors_removed": 1,
+          "n_OH_O_hbonds_lt_2p2A": 8,
+          "radius_of_gyration_A": 10.08
+        },
+        {
+          "basin": "pmpmpm_B0002",
+          "qm_tag": "pmpmpm_bhs_B0002",
+          "dE_tzvp_kJ_mol": 4.2,
+          "dE_aimnet_kJ_mol": 6.2,
+          "aimnet_minus_tzvp_kJ_mol": 2.0,
+          "dE_dispersion_kJ_mol": 0.2,
+          "converged": true,
+          "overlap_eigenvectors_removed": 1,
+          "n_OH_O_hbonds_lt_2p2A": 8,
+          "radius_of_gyration_A": 10.09
+        },
+        {
+          "basin": "pmpmpm_B0003",
+          "qm_tag": "pmpmpm_bhs_B0003",
+          "dE_tzvp_kJ_mol": 9.9,
+          "dE_aimnet_kJ_mol": 13.8,
+          "aimnet_minus_tzvp_kJ_mol": 3.9,
+          "dE_dispersion_kJ_mol": -6.5,
+          "converged": true,
+          "overlap_eigenvectors_removed": 1,
+          "n_OH_O_hbonds_lt_2p2A": 8,
+          "radius_of_gyration_A": 10.09
+        },
+        {
+          "basin": "pmpmpm_B0004",
+          "qm_tag": "pmpmpm_bhs_B0004",
+          "dE_tzvp_kJ_mol": 26.4,
+          "dE_aimnet_kJ_mol": 14.7,
+          "aimnet_minus_tzvp_kJ_mol": -11.7,
+          "dE_dispersion_kJ_mol": -39.4,
+          "converged": true,
+          "overlap_eigenvectors_removed": 1,
+          "n_OH_O_hbonds_lt_2p2A": 8,
+          "radius_of_gyration_A": 10.11
+        }
+      ],
+      "spearman_aimnet_vs_tzvp": 1.0,
+      "tzvp_lowest_of_these": "pmpmpm_B0000"
+    },
+    "pppppp": {
+      "basins": [
+        {
+          "basin": "pppppp_B0000",
+          "qm_tag": "pppppp_bh_B0004",
+          "dE_tzvp_kJ_mol": 0.0,
+          "dE_aimnet_kJ_mol": 0.0,
+          "aimnet_minus_tzvp_kJ_mol": 0.0,
+          "dE_dispersion_kJ_mol": 0.0,
+          "converged": true,
+          "overlap_eigenvectors_removed": 0,
+          "n_OH_O_hbonds_lt_2p2A": 6,
+          "radius_of_gyration_A": 17.05
+        },
+        {
+          "basin": "pppppp_B0001",
+          "qm_tag": "pppppp_bhs_B0001",
+          "dE_tzvp_kJ_mol": 10.9,
+          "dE_aimnet_kJ_mol": 0.6,
+          "aimnet_minus_tzvp_kJ_mol": -10.2,
+          "dE_dispersion_kJ_mol": 4.6,
+          "converged": true,
+          "overlap_eigenvectors_removed": 0,
+          "n_OH_O_hbonds_lt_2p2A": 6,
+          "radius_of_gyration_A": 16.44
+        },
+        {
+          "basin": "pppppp_B0002",
+          "qm_tag": "pppppp_bhs_B0002",
+          "dE_tzvp_kJ_mol": -61.3,
+          "dE_aimnet_kJ_mol": 5.3,
+          "aimnet_minus_tzvp_kJ_mol": 66.6,
+          "dE_dispersion_kJ_mol": 13.7,
+          "converged": true,
+          "overlap_eigenvectors_removed": 0,
+          "n_OH_O_hbonds_lt_2p2A": 5,
+          "radius_of_gyration_A": 18.21
+        },
+        {
+          "basin": "pppppp_B0003",
+          "qm_tag": "pppppp_bhs_B0003",
+          "dE_tzvp_kJ_mol": 5.6,
+          "dE_aimnet_kJ_mol": 5.4,
+          "aimnet_minus_tzvp_kJ_mol": -0.3,
+          "dE_dispersion_kJ_mol": -0.1,
+          "converged": true,
+          "overlap_eigenvectors_removed": 0,
+          "n_OH_O_hbonds_lt_2p2A": 6,
+          "radius_of_gyration_A": 17.1
+        },
+        {
+          "basin": "pppppp_B0004",
+          "qm_tag": "pppppp_bhs_B0004",
+          "dE_tzvp_kJ_mol": 13.9,
+          "dE_aimnet_kJ_mol": 5.5,
+          "aimnet_minus_tzvp_kJ_mol": -8.4,
+          "dE_dispersion_kJ_mol": 4.1,
+          "converged": true,
+          "overlap_eigenvectors_removed": 0,
+          "n_OH_O_hbonds_lt_2p2A": 6,
+          "radius_of_gyration_A": 16.43
+        }
+      ],
+      "spearman_aimnet_vs_tzvp": 0.5,
+      "tzvp_lowest_of_these": "pppppp_B0002"
+    },
+    "mmmmmm": {
+      "basins": [
+        {
+          "basin": "mmmmmm_B0000",
+          "qm_tag": "mmmmmm_bh_B0000",
+          "dE_tzvp_kJ_mol": 0.0,
+          "dE_aimnet_kJ_mol": 0.0,
+          "aimnet_minus_tzvp_kJ_mol": 0.0,
+          "dE_dispersion_kJ_mol": 0.0,
+          "converged": true,
+          "overlap_eigenvectors_removed": 1,
+          "n_OH_O_hbonds_lt_2p2A": 7,
+          "radius_of_gyration_A": 10.28
+        },
+        {
+          "basin": "mmmmmm_B0001",
+          "qm_tag": "mmmmmm_bhs_B0001",
+          "dE_tzvp_kJ_mol": 2.5,
+          "dE_aimnet_kJ_mol": 5.0,
+          "aimnet_minus_tzvp_kJ_mol": 2.5,
+          "dE_dispersion_kJ_mol": 0.5,
+          "converged": true,
+          "overlap_eigenvectors_removed": 1,
+          "n_OH_O_hbonds_lt_2p2A": 7,
+          "radius_of_gyration_A": 10.28
+        },
+        {
+          "basin": "mmmmmm_B0002",
+          "qm_tag": "mmmmmm_bhs_B0002",
+          "dE_tzvp_kJ_mol": 29.9,
+          "dE_aimnet_kJ_mol": 8.2,
+          "aimnet_minus_tzvp_kJ_mol": -21.7,
+          "dE_dispersion_kJ_mol": -10.7,
+          "converged": true,
+          "overlap_eigenvectors_removed": 2,
+          "n_OH_O_hbonds_lt_2p2A": 6,
+          "radius_of_gyration_A": 10.23
+        },
+        {
+          "basin": "mmmmmm_B0003",
+          "qm_tag": "mmmmmm_bhs_B0003",
+          "dE_tzvp_kJ_mol": 36.3,
+          "dE_aimnet_kJ_mol": 11.2,
+          "aimnet_minus_tzvp_kJ_mol": -25.1,
+          "dE_dispersion_kJ_mol": 35.3,
+          "converged": true,
+          "overlap_eigenvectors_removed": 0,
+          "n_OH_O_hbonds_lt_2p2A": 7,
+          "radius_of_gyration_A": 11.02
+        },
+        {
+          "basin": "mmmmmm_B0004",
+          "qm_tag": "mmmmmm_bhs_B0004",
+          "dE_tzvp_kJ_mol": 39.3,
+          "dE_aimnet_kJ_mol": 13.7,
+          "aimnet_minus_tzvp_kJ_mol": -25.5,
+          "dE_dispersion_kJ_mol": -2.2,
+          "converged": true,
+          "overlap_eigenvectors_removed": 2,
+          "n_OH_O_hbonds_lt_2p2A": 6,
+          "radius_of_gyration_A": 10.25
+        }
+      ],
+      "spearman_aimnet_vs_tzvp": 1.0,
+      "tzvp_lowest_of_these": "mmmmmm_B0000"
+    }
+  }
+}
