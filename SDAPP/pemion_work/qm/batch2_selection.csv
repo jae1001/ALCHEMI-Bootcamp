@@ -1,0 +1,13 @@
+basin_id,qm_tag,rel_kJ_mol_aimnet,n_acid_hbonds,radius_of_gyration_A,lineage,representative,reason
+pppppp_B0005,pppppp_b2_B0005,6.7,4,18.5,bh:c12,pppppp_bh_c12_i022,lowest with 4 acid H-bonds (count not yet covered)
+pppppp_B0334,pppppp_b2_B0334,60.9,2,17.04,bh:c46,pppppp_bh_c46_i004,lowest with 2 acid H-bonds (count not yet covered)
+pppppp_B0435,pppppp_b2_B0435,66.3,3,18.64,bh:c45,pppppp_bh_c45_i022,most extended candidate (Rg 18.6 A)
+pppppp_B0219,pppppp_b2_B0219,50.8,5,17.33,r12:grid,pppppp_grid_bg0_00106,lowest candidate from a round-1/2 lineage
+pppppp_B0010,pppppp_b2_B0010,10.7,5,17.34,bh:c02,pppppp_bh_c02_i022,lowest candidate of an unused lineage
+pppppp_B0017,pppppp_b2_B0017,17.2,5,16.82,bh:c36,pppppp_bh_c36_i021,lowest candidate of an unused lineage
+pmpmpm_B0007,pmpmpm_b2_B0007,40.1,7,12.83,bh:c22,pmpmpm_bh_c22_i017,lowest with 7 acid H-bonds (count not yet covered)
+pmpmpm_B0015,pmpmpm_b2_B0015,59.7,5,11.55,bh:c00,pmpmpm_bh_c00_i023,lowest with 5 acid H-bonds (count not yet covered)
+pmpmpm_B0017,pmpmpm_b2_B0017,62.3,4,11.73,bh:c39,pmpmpm_bh_c39_i023,lowest with 4 acid H-bonds (count not yet covered)
+mmmmmm_B0049,mmmmmm_b2_B0049,56.3,4,10.08,bh:c32,mmmmmm_bh_c32_i021,lowest with 4 acid H-bonds (count not yet covered)
+mmmmmm_B0062,mmmmmm_b2_B0062,60.1,8,10.37,bh:c46,mmmmmm_bh_c46_i021,lowest with 8 acid H-bonds (count not yet covered)
+mmmmmm_B0140,mmmmmm_b2_B0140,80.0,2,9.59,bh:c07,mmmmmm_bh_c07_i020,lowest with 2 acid H-bonds (count not yet covered)

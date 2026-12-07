@@ -12,7 +12,9 @@
 #
 # Start or resume (from SDAPP/pemion_work; detached, survives logout and closing the terminal):
 #   CUDA_VISIBLE_DEVICES=1 setsid nohup ./run_qm_rerank.sh >> qm/rerank_gpu1.log 2>&1 < /dev/null &
-# Options: --after PID  wait for PID (e.g. an orphaned qm_single_point.py) to exit before taking jobs.
+# Options: --after PID     wait for PID (e.g. an orphaned qm_single_point.py) to exit before taking jobs.
+#          --batch FILE    take jobs from FILE (lines: <name in sdf> <tag> <sdf>) instead of batch 1.
+#                          Batch 2 (7 Dec 2026, chosen by select_batch2.py): --batch qm/batch2_jobs.txt
 # Stop: kill the worker (bash) PID and its qm_single_point.py child; then just start again.
 #
 # Loss-free restarts:
@@ -30,8 +32,21 @@ say() { echo "[$(date -u '+%Y-%m-%d %H:%M:%S') UTC] GPU ${CUDA_VISIBLE_DEVICES:-
 run() { say "$*"; $QM "$@"; local rc=$?; say "exit $rc"; return $rc; }
 mkdir -p qm/claims
 
-if [ "$1" = "--after" ] && [ -n "$2" ]; then
-    say "waiting for PID $2 to exit"; while kill -0 "$2" 2>/dev/null; do sleep 30; done
+BATCH=
+while [ $# -gt 0 ]; do
+    case $1 in
+        --after) say "waiting for PID $2 to exit"; while kill -0 "$2" 2>/dev/null; do sleep 30; done; shift 2;;
+        --batch) BATCH=$2; shift 2;;
+        *) say "unknown option $1"; exit 2;;
+    esac
+done
+if [ -n "$BATCH" ]; then
+    mapfile -t JOBS < <(grep -v '^\s*#' "$BATCH" | grep -v '^\s*$')
+else   # batch 1, ordered by rank, so every isomer gets its next basin before any isomer gets two
+    JOBS=()
+    for n in 1 2 3 4; do for word in pmpmpm pppppp mmmmmm; do
+        JOBS+=("${word}_B000$n ${word}_bhs_B000$n $SDF")
+    done; done
 fi
 
 claim() {   # claim qm/claims/$1 for this worker; take it over if its worker is gone
@@ -47,7 +62,7 @@ claim() {   # claim qm/claims/$1 for this worker; take it over if its worker is 
     ) 9> qm/claims/.lock
 }
 
-stage() {   # stage <tag> <name> <basis> [extra args]: run, resuming from the stage's own .chk if present
+stage() {   # stage <tag> <name> <basis> [extra args]: run, resuming from the stage's own .chk if present (uses $SDF)
     local tag=$1 name=$2 basis=$3; shift 3
     local own=qm/${tag}_${basis}.chk
     if [ -f "$own" ]; then
@@ -75,7 +90,8 @@ publish() {   # commit (and push) every finished re-ranking result
         cd ../.. || exit 0
         shopt -s nullglob
         [ "$(git rev-parse --abbrev-ref HEAD)" = "$BRANCH" ] || { say "not on $BRANCH: commit skipped"; exit 0; }
-        git add -- SDAPP/pemion_work/qm/*_bhs_*.json SDAPP/pemion_work/qm/*_bhs_*.log SDAPP/pemion_work/qm/rerank_gpu*.log
+        git add -- SDAPP/pemion_work/qm/*_bhs_*.json SDAPP/pemion_work/qm/*_bhs_*.log SDAPP/pemion_work/qm/*_b2_*.json \
+            SDAPP/pemion_work/qm/*_b2_*.log SDAPP/pemion_work/qm/rerank_gpu*.log
         if ! git diff --cached --quiet -- SDAPP/pemion_work/qm; then
             git commit -q -m "Pemion TZVP re-ranking on ruby: $1
 
@@ -87,14 +103,13 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- SDAPP/pemion_work/qm
     ) 9> qm/claims/.gitlock
 }
 
-# ordered by rank, so every isomer gets its next basin before any isomer gets two
-for n in 1 2 3 4; do for word in pmpmpm pppppp mmmmmm; do
-    name=${word}_B000$n; tag=${word}_bhs_B000$n
+for job in "${JOBS[@]}"; do
+    read -r name tag SDF <<< "$job"
     [ -f qm/${tag}_def2-tzvp.json ] && continue
     claim $tag || continue                                  # a live worker has it
     if [ ! -f qm/${tag}_def2-svp.json ]; then
         stage $tag $name def2-svp || continue
     fi
     stage $tag $name def2-tzvp --conv-tol 1e-6 --guess-chk qm/${tag}_def2-svp.chk && publish "$tag def2-tzvp"
-done; done
+done
 say "no jobs left"

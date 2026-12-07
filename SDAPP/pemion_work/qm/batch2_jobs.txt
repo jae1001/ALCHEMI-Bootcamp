@@ -1,0 +1,14 @@
+# TZVP batch 2 (7 Dec 2026): chosen for structural variety by select_batch2.py; see qm/batch2_selection.csv.
+# <name in sdf> <tag> <sdf>; interleaved so each isomer starts early, pppppp weighted
+pppppp_B0005 pppppp_b2_B0005 qm/batch2.sdf
+pmpmpm_B0007 pmpmpm_b2_B0007 qm/batch2.sdf
+mmmmmm_B0049 mmmmmm_b2_B0049 qm/batch2.sdf
+pppppp_B0435 pppppp_b2_B0435 qm/batch2.sdf
+pppppp_B0219 pppppp_b2_B0219 qm/batch2.sdf
+pmpmpm_B0015 pmpmpm_b2_B0015 qm/batch2.sdf
+mmmmmm_B0062 mmmmmm_b2_B0062 qm/batch2.sdf
+pppppp_B0334 pppppp_b2_B0334 qm/batch2.sdf
+pppppp_B0010 pppppp_b2_B0010 qm/batch2.sdf
+pmpmpm_B0017 pmpmpm_b2_B0017 qm/batch2.sdf
+mmmmmm_B0140 mmmmmm_b2_B0140 qm/batch2.sdf
+pppppp_B0017 pppppp_b2_B0017 qm/batch2.sdf
