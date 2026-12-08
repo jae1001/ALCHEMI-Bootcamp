@@ -287,3 +287,12 @@ mmmmmm_B0062 def2-svp: E = -15106.44513973 Eh, converged True, 12 cycles, 47.7 m
 output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_b2_B0062_def2-tzvp.log
 mmmmmm_B0062: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_b2_B0062_def2-svp.chk
   cycle   0  E = -15120.24496685  8745.1 s
+  cycle   1  E = -15120.27261986  3434.3 s
+  cycle   2  E = -15120.29412803  2870.1 s
+  cycle   3  E = -15120.29680222  2694.9 s
+  cycle   4  E = -15120.29710660  2485.5 s
+  cycle   5  E = -15120.29712265  2132.0 s
+  cycle   6  E = -15120.29712532  1988.5 s
+  cycle   7  E = -15120.29712555  1668.4 s
+mmmmmm_B0062 def2-tzvp: E = -15120.29712555 Eh, converged True, 8 cycles, 432.2 min
+[2026-12-08 11:48:53 UTC] GPU 0 worker 1618978: exit 0
