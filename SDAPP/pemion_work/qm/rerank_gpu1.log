@@ -385,3 +385,11 @@ output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_b2_B0017
 pmpmpm_B0017: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_b2_B0017_def2-svp.chk
   cycle   0  E = -15120.24734249  9094.9 s
   cycle   1  E = -15120.27502250  3089.5 s
+  cycle   2  E = -15120.29651182  2498.7 s
+  cycle   3  E = -15120.29915475  2358.1 s
+  cycle   4  E = -15120.29945339  2157.2 s
+  cycle   5  E = -15120.29946951  1848.0 s
+  cycle   6  E = -15120.29947235  1729.5 s
+  cycle   7  E = -15120.29947261  1462.0 s
+pmpmpm_B0017 def2-tzvp: E = -15120.29947261 Eh, converged True, 8 cycles, 402.3 min
+[2026-12-08 21:07:23 UTC] GPU 1 worker 1618536: exit 0
