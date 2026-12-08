@@ -320,3 +320,12 @@ pmpmpm_B0015 def2-svp: E = -15106.45040761 Eh, converged True, 12 cycles, 49.3 m
 output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_b2_B0015_def2-tzvp.log
 pmpmpm_B0015: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_b2_B0015_def2-svp.chk
   cycle   0  E = -15120.25993231  8928.5 s
+  cycle   1  E = -15120.28739325  3313.2 s
+  cycle   2  E = -15120.30928991  2480.2 s
+  cycle   3  E = -15120.31197667  2293.6 s
+  cycle   4  E = -15120.31228105  2125.3 s
+  cycle   5  E = -15120.31229746  1823.2 s
+  cycle   6  E = -15120.31230024  1695.0 s
+  cycle   7  E = -15120.31230049  1438.0 s
+pmpmpm_B0015 def2-tzvp: E = -15120.31230049 Eh, converged True, 8 cycles, 400.0 min
+[2026-12-08 07:19:45 UTC] GPU 1 worker 1618536: exit 0

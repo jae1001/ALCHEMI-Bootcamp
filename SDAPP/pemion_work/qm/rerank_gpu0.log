@@ -264,3 +264,26 @@ pppppp_B0219: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m
   cycle   7  E = -15120.27572800  1320.0 s
 pppppp_B0219 def2-tzvp: E = -15120.27572800 Eh, converged True, 8 cycles, 332.3 min
 [2026-12-08 03:47:24 UTC] GPU 0 worker 1618978: exit 0
+[2026-12-08 03:47:24 UTC] GPU 0 worker 1618978: committed: pppppp_b2_B0219 def2-tzvp
+[2026-12-08 03:47:26 UTC] GPU 0 worker 1618978: pushed
+[2026-12-08 03:47:26 UTC] GPU 0 worker 1618978: --sdf qm/batch2.sdf --name mmmmmm_B0062 --tag mmmmmm_b2_B0062 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_b2_B0062_def2-svp.log
+mmmmmm_B0062: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.47819263  490.2 s
+  cycle   1  E = -15101.49076406  309.5 s
+  cycle   2  E = -15106.38934865  289.9 s
+  cycle   3  E = -15106.42744945  267.2 s
+  cycle   4  E = -15106.44460647  250.6 s
+  cycle   5  E = -15106.44504078  224.4 s
+  cycle   6  E = -15106.44512839  205.4 s
+  cycle   7  E = -15106.44513759  190.4 s
+  cycle   8  E = -15106.44513941  178.3 s
+  cycle   9  E = -15106.44513967  166.3 s
+  cycle  10  E = -15106.44513972  152.7 s
+  cycle  11  E = -15106.44513973  139.8 s
+mmmmmm_B0062 def2-svp: E = -15106.44513973 Eh, converged True, 12 cycles, 47.7 min
+[2026-12-08 04:35:12 UTC] GPU 0 worker 1618978: exit 0
+[2026-12-08 04:35:12 UTC] GPU 0 worker 1618978: --sdf qm/batch2.sdf --name mmmmmm_B0062 --tag mmmmmm_b2_B0062 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/mmmmmm_b2_B0062_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/mmmmmm_b2_B0062_def2-tzvp.log
+mmmmmm_B0062: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from mmmmmm_b2_B0062_def2-svp.chk
+  cycle   0  E = -15120.24496685  8745.1 s
