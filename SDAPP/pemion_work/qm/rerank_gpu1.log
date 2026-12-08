@@ -355,3 +355,9 @@ pppppp_B0334: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m
   cycle   1  E = -15120.24835533  2518.1 s
   cycle   2  E = -15120.27001882  2094.6 s
   cycle   3  E = -15120.27265905  1976.7 s
+  cycle   4  E = -15120.27294954  1833.9 s
+  cycle   5  E = -15120.27296425  1909.1 s
+  cycle   6  E = -15120.27296699  1764.2 s
+  cycle   7  E = -15120.27296723  1522.6 s
+pppppp_B0334 def2-tzvp: E = -15120.27296723 Eh, converged True, 8 cycles, 334.4 min
+[2026-12-08 13:33:03 UTC] GPU 1 worker 1618536: exit 0
