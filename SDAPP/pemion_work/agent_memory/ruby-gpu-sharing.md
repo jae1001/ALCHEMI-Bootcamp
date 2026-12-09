@@ -8,7 +8,7 @@ metadata:
   modified: 2026-12-03T16:01:39.645Z
 ---
 
-On ruby (2 x RTX A6000) the user runs other jobs on GPU 0 (2026-12-03: "I am running other stuff on GPU0 now, so be careful not to block that"). Pemion jobs, such as the TZVP re-ranking queue `SDAPP/pemion_work/run_qm_rerank.sh`, go on GPU 1 only. Exception: on 2026-12-04 the user approved a second re-ranking worker on GPU 0 (GPU 0 was idle); that approval covers this queue only. On 2026-12-07 the user also approved GPU 0 for TZVP batch 2 (`--batch qm/batch2_jobs.txt`).
+On ruby (2 x RTX A6000) the user runs other jobs on GPU 0 (2026-12-03: "I am running other stuff on GPU0 now, so be careful not to block that"). Pemion jobs, such as the TZVP re-ranking queue `SDAPP/pemion_work/run_qm_rerank.sh`, go on GPU 1 only. Exception: on 2026-12-04 the user approved a second re-ranking worker on GPU 0 (GPU 0 was idle); that approval covers this queue only. On 2026-12-07 the user also approved GPU 0 for TZVP batch 2 (`--batch qm/batch2_jobs.txt`); batch 2 finished 2026-12-09, so no approval is outstanding.
 
 **Why:** the user's own GPU 0 work must not be slowed or blocked by agent-launched jobs.
 
