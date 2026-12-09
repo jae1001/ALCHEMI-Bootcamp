@@ -31,7 +31,7 @@ density.
 - **The queue survives interruptions.** It runs detached, resumes each job from its last SCF checkpoint, and commits
   and pushes every finished result.
 - **Timing:** def2-TZVP takes 5.5–8 h per structure on an A6000, about 3× slower than on Brev. def2-SVP takes 40–50 min.
-- **Checks:** all twelve batch 1 structures converged in 8 cycles, with 0–1 near-linearly-dependent basis vectors removed.
+- **Checks:** all 24 batch 1+2 structures converged in 8 cycles, with 0–1 near-linearly-dependent basis vectors removed.
 - **B0000:** reuses the Brev single point of the identical structure (coordinates checked equal).
 
 **Batch 1: screened basins B0001–B0004 of each isomer, chosen by AIMNet2 rank** (done 5 Dec; TZVP / AIMNet2, kJ/mol):
@@ -56,26 +56,55 @@ density.
   - B0002 and the rounds 1+2 lowest are the two most extended pppppp structures (radius of gyration about 18 Å, 3–5
     acid H-bonds). Both lie below the compact six-H-bond family at DFT. AIMNet2 favours that compact family by about
     65 kJ/mol in both comparisons (64.5 and 66.6).
-- **The D3 part does not track the errors.** It is identical in both methods, so the errors are in AIMNet2's
-  non-dispersion energy, as in step 9.
+- **The D3 part is identical in both methods**, so the errors are in AIMNet2's non-dispersion energy, as in step 9.
+  In batch 1 it does not track the errors; across the batch 2 pmpmpm structures it loosely does (the less
+  dispersion-bound, less compact structures are the ones AIMNet2 penalises).
 - **Selecting by AIMNet2 rank is biased.** It fills the batch with close relatives of the AIMNet2 favourite. Structures
   of the kind that turned out lowest for pppppp are under-sampled, and pmpmpm and mmmmmm may hide similar ones.
 
-**Batch 2: twelve basins chosen for structural variety** (`select_batch2.py`, started 7 Dec, rows below fill in as
-jobs finish).
+**Batch 2: twelve basins chosen for structural variety** (`select_batch2.py`, done 9 Dec on both GPUs).
 - **Candidates:** screened basins within 80 kJ/mol of each isomer's lowest (AIMNet2), without a TZVP result yet.
 - **Rule:** take the lowest basin for each acid H-bond count not yet covered, each from a lineage (basin-hopping
   chain or round-1/2 family) not yet used. Then the most extended candidate, the lowest round-1/2 lineage, and further
-  unused lineages.
-- **Weighting:** six pppppp, three pmpmpm, three mmmmmm.
-- **Expected finish:** about 9 Dec, on both GPUs.
+  unused lineages. Six pppppp, three pmpmpm, three mmmmmm.
+
+| Isomer | Basin (acid H-bonds, Rg Å) | TZVP / AIMNet2 |
+|---|---|---|
+| pmpmpm | B0007 (7, 12.8) | **−74.9 / 40.1** |
+| pmpmpm | B0015 (5, 11.6) | **−11.1 / 59.7** |
+| pmpmpm | B0017 (4, 11.7) | 22.6 / 62.3 |
+| pppppp | B0005 (4, 18.5) | **−31.1 / 6.7** |
+| pppppp | B0017 (5, 16.8) | 2.0 / 17.2 |
+| pppppp | B0010 (5, 17.3) | 10.7 / 10.7 |
+| pppppp | B0435 (3, 18.6) | 20.0 / 66.3 |
+| pppppp | B0219 (5, 17.3) | 42.8 / 50.8 |
+| pppppp | B0334 (2, 17.0) | 50.0 / 60.9 |
+| mmmmmm | B0049 (4, 10.1) | 101.2 / 56.3 |
+| mmmmmm | B0062 (8, 10.4) | 123.8 / 60.1 |
+| mmmmmm | B0140 (2, 9.6) | 178.3 / 80.0 |
+
+- **pmpmpm has a new DFT-lowest structure: B0007, 75 kJ/mol below the AIMNet2 favourite** (AIMNet2: 40 kJ/mol
+  above). B0015 also undercuts B0000. Both are from other lineages, with fewer acid H-bonds than the B0000 family (8).
+  All 24 batch 1+2 runs converged in 8 cycles with HOMO–LUMO gaps of 7.7–8.3 eV, and B0007 is lowest at def2-SVP too
+  (−43 kJ/mol).
+- **pppppp: B0002 (−61) stays lowest;** B0005, another extended structure (Rg 18.5 Å, 4 H-bonds), is second at −31.
+- **mmmmmm: B0000 holds.** The three varied structures are 100–180 kJ/mol up at DFT, so AIMNet2 now errs the other
+  way, *under*-estimating them by 45–98 kJ/mol.
+- **Over all TZVP results per isomer** (9 / 12 / 9 structures): Spearman 0.28 pmpmpm, 0.52 pppppp, 0.90 mmmmmm;
+  mean |AIMNet2 − TZVP| 37 / 22 / 32 kJ/mol, maximum 115 / 67 / 98.
+- **AIMNet2's error is not a constant compact-family offset.** Its sign depends on the isomer, so a single correction
+  will not fix it. For pmpmpm and pppppp the DFT-lowest basin is not the AIMNet2 favourite, and for pmpmpm it is outside the AIMNet2 top 5.
+- **Basis caveat.** Going from def2-SVP to def2-TZVP moved every reversal further in the same direction (by 32–65 kJ/mol),
+  as expected from reduced basis-set superposition error. A def2-QZVP or counterpoise check on the key pairs would
+  show whether TZVP is converged; the remaining error would probably favour these structures further, not less.
 
 **Next options.**
-1. When batch 2 is in: does any structure outside the AIMNet2 favourite's family undercut it at DFT for pmpmpm or
-   mmmmmm, as pppppp B0002 does?
-2. Relax the DFT-lowest structures (pppppp B0002 first) at a cheaper DFT level, or with a potential fine-tuned on
-   these single points, before trusting their geometries.
-3. As in step 9: acid trimer/tetramer and backbone-strain diagnostics, to explain the about 65 kJ/mol compact-family error.
+1. Relax the DFT-lowest structures (pmpmpm B0007, pppppp B0002, pppppp B0005) at a cheaper DFT level before trusting
+   their geometries, and re-check the ordering.
+2. Larger-basis check (def2-QZVP single points, or counterpoise) for B0000 versus the reversals.
+3. Fine-tune AIMNet2 (or Δ-learn) on these 30 single points and re-screen; AIMNet2 errors for these trimers reach
+   115 kJ/mol.
+4. As in step 9: acid trimer/tetramer and backbone-strain diagnostics, to explain the error.
 """
 
 RESULTS = r'''# Step 10, def2-TZVP re-ranking on ruby: more low basins per isomer, relative to the screened lowest basin (B0000),
@@ -188,9 +217,11 @@ def main():
     # step 9's write-up: point its "re-rank a larger set" option at step 10
     s9 = nb.cells[ids.index(STEP9_WRITEUP)]
     old = "3. Re-rank a larger set of low basins at def2-TZVP on two GPUs (see `pemion_work/REPRODUCE_ON_RUBY.md`)."
+    done = "3. *Done 5-9 Dec on ruby: see step 10.* Re-rank a larger set of low basins at def2-TZVP on two GPUs."
     if old in s9.source:
-        s9.source = s9.source.replace(old, "3. *Done 5 Dec on ruby, batch 2 running: see step 10.* Re-rank a larger set of "
-                                           "low basins at def2-TZVP on two GPUs.")
+        s9.source = s9.source.replace(old, done)
+    s9.source = s9.source.replace("3. *Done 5 Dec on ruby, batch 2 running: see step 10.* Re-rank a larger set of "
+                                  "low basins at def2-TZVP on two GPUs.", done)
 
     tmp = nbformat.v4.new_notebook(metadata=nb.metadata)
     tmp.cells = [nbformat.v4.new_code_cell(RESULTS)]
