@@ -18,6 +18,7 @@ from __future__ import annotations
 import argparse
 import json
 import platform
+import subprocess
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -54,6 +55,8 @@ def main():
     ap.add_argument("--max-steps", type=int, default=400)
     ap.add_argument("--grids-level", type=int, default=2)
     ap.add_argument("--out", type=Path, default=WORK / "qm" / "relax")
+    ap.add_argument("--no-aimnet-hessian", action="store_true",
+                    help="start from geomeTRIC's model Hessian instead of the AIMNet2 Hessian (aimnet_hessian.py)")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     stem = a.out / f"{a.tag}_b973c"
@@ -98,8 +101,21 @@ def main():
               f"{time.time() - t0[0]:.0f} s", flush=True)
         t0[0] = time.time()
 
+    extra = {}
+    if not a.no_aimnet_hessian:   # starting Hessian from the AIMNet2 potential at the (re)start geometry, ALCHEMI env
+        hfile = a.out / f"{a.tag}_aimnet_hessian.txt"
+        xyz = f" --xyz-npz {traj_npz}" if len(steps["energy"]) else ""
+        cmd = (f"cd {WORK.parent.parent} && set -a && . environment/runtime.env && set +a && cd {WORK} && "
+               f"../../.venv/bin/python aimnet_hessian.py --sdf {a.sdf} --name {a.name}{xyz} --out {hfile}")
+        r = subprocess.run(["bash", "-c", cmd], capture_output=True, text=True)
+        if r.returncode == 0 and hfile.exists():
+            print(r.stdout.strip().splitlines()[-1], flush=True)
+            extra["hessian"] = f"file:{hfile}"
+        else:
+            print(f"AIMNet2 Hessian failed (exit {r.returncode}); using geomeTRIC's model Hessian\n{r.stderr[-2000:]}",
+                  flush=True)
     t_start = time.time()
-    conv, mol_eq = optimize(scanner, assert_convergence=False, maxsteps=a.max_steps, callback=cb, **CONV)
+    conv, mol_eq = optimize(scanner, assert_convergence=False, maxsteps=a.max_steps, callback=cb, **CONV, **extra)
     wall = time.time() - t_start
     e_final = float(scanner.base.e_tot)
     p_eq = mol_eq.atom_coords() * BOHR
@@ -126,7 +142,8 @@ def main():
            "word": m.GetProp("word") if m.HasProp("word") else a.tag.split("_")[0],
            "method": {"xc": "B97-3c (GGA_XC_B97_3C, def2-mTZVP, D3(BJ) with ATM, gCP)",
                       "scf": "RKS, density-fitted J (def2-universal-jfit) on GPU", "grids_level": a.grids_level,
-                      "optimizer": "geomeTRIC (TRIC)", "convergence": CONV, "charge": charge, "spin": 0,
+                      "optimizer": "geomeTRIC (TRIC); starting Hessian from AIMNet2+Coulomb+D3 at each (re)start"
+                                   if not a.no_aimnet_hessian else "geomeTRIC (TRIC)", "convergence": CONV, "charge": charge, "spin": 0,
                       "environment": "gas phase"},
            "converged": bool(conv), "e_final_hartree": e_final, "e_start_hartree": float(steps["energy"][0]),
            "relaxation_kJ_mol": (e_final - float(steps["energy"][0])) * 2625.49964,

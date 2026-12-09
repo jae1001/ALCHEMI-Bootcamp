@@ -3,3 +3,4 @@ claims/
 relax/*_traj.xyz
 relax/*.log
 relax/*.tmp.npz
+relax/*_aimnet_hessian.txt
