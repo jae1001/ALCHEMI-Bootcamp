@@ -1,2 +1,5 @@
 *.chk
 claims/
+relax/*_traj.xyz
+relax/*.log
+relax/*.tmp.npz

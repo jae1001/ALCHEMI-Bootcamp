@@ -110,5 +110,6 @@ def main():
 
 
 if __name__ == "__main__":
-    lib.num_threads(8)
+    import os
+    lib.num_threads(int(os.environ.get("QM_THREADS", 8)))
     main()

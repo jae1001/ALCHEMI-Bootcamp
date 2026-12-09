@@ -1,0 +1,148 @@
+"""Relax one stored minimum at B97-3c (GGA B97 with def2-mTZVP, D3(BJ) and gCP; Grimme's composite method for
+geometries) with geomeTRIC, on the GPU (gpu4pyscf, density-fitted J). Closed shell, charge from the SDF, gas phase.
+
+Why B97-3c: the step 10 reversals (pmpmpm B0007, pppppp B0002/B0005) were single points at AIMNet2 geometries. A wB97M
+relaxation of 380 atoms is out of reach on an A6000 (direct SCF, about 4 min per SVP cycle); B97-3c with density
+fitting costs about 1 min per SCF cycle, and is designed for this job.
+
+Restart-safe: every optimizer step (geometry, energy, gradient) is appended to qm/relax/<tag>_b973c_traj.xyz and
+saved in qm/relax/<tag>_b973c_traj.npz; a re-run starts again from the last stored geometry (the optimizer's Hessian
+history is lost, nothing else). On convergence it writes qm/relax/<tag>_b973c.sdf (molecule named <tag>, for
+qm_single_point.py) and qm/relax/<tag>_b973c.json.
+
+Runs in the QM environment (~/qm-venv), from pemion_work:
+  python qm_relax.py --sdf qm/batch2.sdf --name pmpmpm_B0007 --tag pmpmpm_rx_B0007
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import platform
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from types import MethodType
+
+import cupy
+import gpu4pyscf
+import numpy as np
+import pyscf
+from gpu4pyscf import dft
+from gpu4pyscf.drivers.dft_3c_driver import gen_disp_fun, gen_disp_grad_fun, parse_3c
+from pyscf import lib
+from pyscf.geomopt.geometric_solver import kernel as optimize
+from rdkit import Chem
+from rdkit.Geometry import Point3D
+
+from qm_single_point import load
+
+WORK = Path(__file__).resolve().parent
+BOHR = 0.52917721092
+HARTREE_EV = 27.211386245988
+LABEL = "sPPB_type_research_trimer; B97-3c relaxation (gpu4pyscf, DF-J) from the AIMNet2+Coulomb+D3 minimum"
+# geomeTRIC criteria (Hartree, Hartree/bohr, Angstrom): Gaussian "loose", which keeps relative conformer energies
+# to about 1 kJ/mol for floppy molecules while saving most of the tail of the optimization
+CONV = {"convergence_energy": 1e-5, "convergence_grms": 1.7e-3, "convergence_gmax": 2.5e-3,
+        "convergence_drms": 6.7e-3, "convergence_dmax": 1e-2}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--sdf", type=Path, required=True)
+    ap.add_argument("--name", required=True)
+    ap.add_argument("--tag", required=True)
+    ap.add_argument("--max-steps", type=int, default=400)
+    ap.add_argument("--grids-level", type=int, default=2)
+    ap.add_argument("--out", type=Path, default=WORK / "qm" / "relax")
+    a = ap.parse_args()
+    a.out.mkdir(parents=True, exist_ok=True)
+    stem = a.out / f"{a.tag}_b973c"
+    m = load(a.sdf if a.sdf.is_absolute() else WORK / a.sdf, a.name)
+    symbols = [x.GetSymbol() for x in m.GetAtoms()]
+    start = m.GetConformer().GetPositions()
+    traj_npz = Path(f"{stem}_traj.npz")
+    steps = dict(np.load(traj_npz)) if traj_npz.exists() else {"pos": np.zeros((0, len(symbols), 3)),
+                                                             "energy": np.zeros(0), "grad": np.zeros((0, len(symbols), 3))}
+    pos0 = steps["pos"][-1] if len(steps["energy"]) else start
+    print(f"{a.tag}: {len(symbols)} atoms; {'resuming after step ' + str(len(steps['energy'])) if len(steps['energy']) else 'starting'}",
+          flush=True)
+
+    xc, _, basis, _, (xd, _), xg = parse_3c("b973c")
+    charge = Chem.GetFormalCharge(m)
+    mol = pyscf.M(atom=list(zip(symbols, map(tuple, pos0))), basis=basis, charge=charge, spin=0, unit="Angstrom",
+                  verbose=3, output=f"{stem}.log", max_memory=50000)
+    mf = dft.RKS(mol, xc=xc).density_fit(auxbasis="def2-universal-jfit")
+    mf.grids.level = a.grids_level
+    mf.conv_tol = 1e-8
+    mf.max_cycle = 100
+    mf.get_dispersion = MethodType(gen_disp_fun(xd, xg), mf)
+    mf.do_disp = lambda: True
+    g = mf.nuc_grad_method()
+    g.get_dispersion = MethodType(gen_disp_grad_fun(xd, xg), g)
+    g.auxbasis_response = True
+    scanner = g.as_scanner()
+    t0 = [time.time()]
+
+    def cb(env):   # after each optimizer step: store geometry (A), energy (Eh), gradient (Eh/bohr)
+        p = np.asarray(env["mol"].atom_coords()) * BOHR
+        steps["pos"] = np.concatenate([steps["pos"], p[None]])
+        steps["energy"] = np.append(steps["energy"], float(env["energy"]))
+        steps["grad"] = np.concatenate([steps["grad"], np.asarray(env["gradients"])[None]])
+        np.savez(traj_npz.with_suffix(".tmp.npz"), **steps)
+        traj_npz.with_suffix(".tmp.npz").replace(traj_npz)
+        n, gr = len(steps["energy"]), np.asarray(env["gradients"])
+        with open(f"{stem}_traj.xyz", "a") as f:
+            f.write(f"{len(symbols)}\nstep {n} E {steps['energy'][-1]:.8f} Eh\n")
+            f.writelines(f"{s} {x:.6f} {y:.6f} {z:.6f}\n" for s, (x, y, z) in zip(symbols, p))
+        print(f"  step {n:4d}  E = {steps['energy'][-1]:.8f}  gmax {np.abs(gr).max():.2e}  "
+              f"{time.time() - t0[0]:.0f} s", flush=True)
+        t0[0] = time.time()
+
+    t_start = time.time()
+    conv, mol_eq = optimize(scanner, assert_convergence=False, maxsteps=a.max_steps, callback=cb, **CONV)
+    wall = time.time() - t_start
+    e_final = float(scanner.base.e_tot)
+    p_eq = mol_eq.atom_coords() * BOHR
+    if not conv:
+        raise SystemExit(f"{a.tag}: not converged in {a.max_steps} steps (resume to continue)")
+
+    mm = Chem.Mol(m)
+    conf = mm.GetConformer()
+    for i, (x, y, z) in enumerate(p_eq):
+        conf.SetAtomPosition(i, Point3D(float(x), float(y), float(z)))
+    mm.SetProp("_Name", a.tag)
+    for k in ("energy_eV",):        # the AIMNet2 energy belongs to the starting geometry
+        if mm.HasProp(k):
+            mm.ClearProp(k)
+    mm.SetProp("b973c_energy_hartree", f"{e_final:.10f}")
+    mm.SetProp("relaxed_from", f"{a.sdf}:{a.name}")
+    w = Chem.SDWriter(f"{stem}.sdf")
+    w.write(mm)
+    w.close()
+
+    d = p_eq - start
+    rmsd = float(np.sqrt((d ** 2).sum(1).mean()))      # no superposition: the optimizer keeps the frame
+    res = {"label": LABEL, "name": a.name, "tag": a.tag, "source_sdf": str(a.sdf),
+           "word": m.GetProp("word") if m.HasProp("word") else a.tag.split("_")[0],
+           "method": {"xc": "B97-3c (GGA_XC_B97_3C, def2-mTZVP, D3(BJ) with ATM, gCP)",
+                      "scf": "RKS, density-fitted J (def2-universal-jfit) on GPU", "grids_level": a.grids_level,
+                      "optimizer": "geomeTRIC (TRIC)", "convergence": CONV, "charge": charge, "spin": 0,
+                      "environment": "gas phase"},
+           "converged": bool(conv), "e_final_hartree": e_final, "e_start_hartree": float(steps["energy"][0]),
+           "relaxation_kJ_mol": (e_final - float(steps["energy"][0])) * 2625.49964,
+           "n_steps": int(len(steps["energy"])), "rmsd_from_start_A": rmsd,
+           "max_displacement_A": float(np.linalg.norm(d, axis=1).max()),
+           "wall_seconds_this_run": round(wall, 1),
+           "software": {"gpu4pyscf": gpu4pyscf.__version__, "pyscf": pyscf.__version__, "cupy": cupy.__version__,
+                        "python": platform.python_version(),
+                        "gpu": cupy.cuda.runtime.getDeviceProperties(0)["name"].decode()},
+           "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    Path(f"{stem}.json").write_text(json.dumps(res, indent=2))
+    print(f"{a.tag}: converged in {res['n_steps']} steps, relaxation {res['relaxation_kJ_mol']:.1f} kJ/mol, "
+          f"RMSD {rmsd:.2f} A", flush=True)
+
+
+if __name__ == "__main__":
+    import os
+    lib.num_threads(int(os.environ.get("QM_THREADS", 8)))
+    main()

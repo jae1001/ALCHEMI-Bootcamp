@@ -1,0 +1,8 @@
+# B97-3c relaxations (9 Dec 2026), then wB97M-D3(BJ) def2-SVP -> def2-TZVP at the relaxed geometry. The step 10
+# reversals and the B0000 reference of their isomer. <name in sdf> <tag> <sdf> relax
+pmpmpm_B0007 pmpmpm_rx_B0007 qm/batch2.sdf relax
+pppppp_B0002 pppppp_rx_B0002 bh/analysis_screened/basins_lowest.sdf relax
+pmpmpm_B0000 pmpmpm_rx_B0000 bh/analysis_screened/basins_lowest.sdf relax
+pppppp_B0000 pppppp_rx_B0000 bh/analysis_screened/basins_lowest.sdf relax
+pmpmpm_B0015 pmpmpm_rx_B0015 qm/batch2.sdf relax
+pppppp_B0005 pppppp_rx_B0005 qm/batch2.sdf relax

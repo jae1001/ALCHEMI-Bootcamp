@@ -15,6 +15,9 @@
 # Options: --after PID     wait for PID (e.g. an orphaned qm_single_point.py) to exit before taking jobs.
 #          --batch FILE    take jobs from FILE (lines: <name in sdf> <tag> <sdf>) instead of batch 1.
 #                          Batch 2 (7 Dec 2026, chosen by select_batch2.py): --batch qm/batch2_jobs.txt
+#                          A 4th field "relax" first relaxes the structure at B97-3c (qm_relax.py, restart-safe) and
+#                          then runs the single points at the relaxed geometry (qm/relax/<tag>_b973c.sdf, named <tag>).
+#                          Relaxations (9 Dec 2026): --batch qm/relax_jobs.txt
 # Stop: kill the worker (bash) PID and its qm_single_point.py child; then just start again.
 #
 # Loss-free restarts:
@@ -91,7 +94,9 @@ publish() {   # commit (and push) every finished re-ranking result
         shopt -s nullglob
         [ "$(git rev-parse --abbrev-ref HEAD)" = "$BRANCH" ] || { say "not on $BRANCH: commit skipped"; exit 0; }
         git add -- SDAPP/pemion_work/qm/*_bhs_*.json SDAPP/pemion_work/qm/*_bhs_*.log SDAPP/pemion_work/qm/*_b2_*.json \
-            SDAPP/pemion_work/qm/*_b2_*.log SDAPP/pemion_work/qm/rerank_gpu*.log
+            SDAPP/pemion_work/qm/*_b2_*.log SDAPP/pemion_work/qm/*_rx_*.json SDAPP/pemion_work/qm/*_rx_*.log \
+            SDAPP/pemion_work/qm/relax/*.json SDAPP/pemion_work/qm/relax/*.sdf SDAPP/pemion_work/qm/relax/*_traj.npz \
+            SDAPP/pemion_work/qm/rerank_gpu*.log SDAPP/pemion_work/qm/relax_gpu*.log
         if ! git diff --cached --quiet -- SDAPP/pemion_work/qm; then
             git commit -q -m "Pemion TZVP re-ranking on ruby: $1
 
@@ -103,10 +108,25 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- SDAPP/pemion_work/qm
     ) 9> qm/claims/.gitlock
 }
 
+relax() {   # relax <tag> <name> <sdf>: B97-3c relaxation, resumed after an interruption; up to 3 attempts
+    local i
+    for i in 1 2 3; do
+        [ -f qm/relax/${1}_b973c.json ] && return 0
+        say "relax $1 (attempt $i)"
+        ${QM_PY:-$HOME/qm-venv/bin/python} -W ignore qm_relax.py --sdf $3 --name $2 --tag $1; say "relax exit $?"
+    done
+    [ -f qm/relax/${1}_b973c.json ]
+}
+
 for job in "${JOBS[@]}"; do
-    read -r name tag SDF <<< "$job"
+    read -r name tag SDF mode <<< "$job"
     [ -f qm/${tag}_def2-tzvp.json ] && continue
     claim $tag || continue                                  # a live worker has it
+    if [ "$mode" = relax ]; then
+        relax $tag $name $SDF || { say "relaxation of $tag failed"; continue; }
+        publish "$tag B97-3c relaxation"
+        SDF=qm/relax/${tag}_b973c.sdf; name=$tag
+    fi
     if [ ! -f qm/${tag}_def2-svp.json ]; then
         stage $tag $name def2-svp || continue
     fi
