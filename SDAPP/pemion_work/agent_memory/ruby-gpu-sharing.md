@@ -1,6 +1,6 @@
 ---
 name: ruby-gpu-sharing
-description: "On ruby GPU use changes with who else is working - since 2026-12-09 14:36 UTC pemion jobs on GPU 0 only, GPU 1 left for mow26"
+description: "On ruby GPU use changes with who else is working - since 2026-12-10 23:45 UTC pemion follow-up may use both GPUs (GPU 1 approved again)"
 metadata:
   node_type: memory
   type: feedback
@@ -12,6 +12,8 @@ On ruby (2 x RTX A6000) the user runs other jobs on GPU 0 (2026-12-03: "I am run
 
 **Current rule (2026-12-09 14:36 UTC):** the user said "move all jobs to GPU0 and leave GPU1 for mow26" (another ruby user running nequip-train on GPU 1). All pemion jobs now run with `CUDA_VISIBLE_DEVICES=0`; do not put anything on GPU 1 until the user says it is free again. This supersedes the GPU 1-only rule above for now.
 
+**Current rule (2026-12-10 ~23:45 UTC):** I asked whether GPU 1 (idle all day) could take the two waiting B97-3c relaxations, and the user said "yes, use GPU 1". Pemion follow-up work may now use both GPUs: 4 relax workers on GPU 0 and 2 on GPU 1. If mow26 (or anyone else) shows up on GPU 1 again, ask before adding more there.
+
 **Why:** the user's own GPU 0 work must not be slowed or blocked by agent-launched jobs.
 
-**How to apply:** pin every pemion launch to the GPU allowed by the current rule (now GPU 0). Ask before using the other GPU, even if `nvidia-smi` shows it idle. To move or free a GPU, kill the worker (bash) and its python child (qm_single_point.py / qm_relax.py) by PID, then start a worker pinned to the allowed GPU: the claim is taken over and the job resumes from its checkpoint or last relaxation step. Related: [[user-compute-setup]], [[pemion-run-operations]].
+**How to apply:** pin every pemion launch to the GPU allowed by the current rule (now both, for the follow-up). Ask before using the other GPU, even if `nvidia-smi` shows it idle. To move or free a GPU, kill the worker (bash) and its python child (qm_single_point.py / qm_relax.py) by PID, then start a worker pinned to the allowed GPU: the claim is taken over and the job resumes from its checkpoint or last relaxation step. Related: [[user-compute-setup]], [[pemion-run-operations]].
