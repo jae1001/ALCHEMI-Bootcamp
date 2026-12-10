@@ -108,9 +108,9 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>" -- SDAPP/pemion_work/qm
     ) 9> qm/claims/.gitlock
 }
 
-relax() {   # relax <tag> <name> <sdf>: B97-3c relaxation, resumed after an interruption; up to 3 attempts
+relax() {   # relax <tag> <name> <sdf>: B97-3c relaxation, resumed after an interruption; up to 6 attempts (GPU OOM restarts resume)
     local i
-    for i in 1 2 3; do
+    for i in 1 2 3 4 5 6; do
         [ -f qm/relax/${1}_b973c.json ] && return 0
         say "relax $1 (attempt $i)"
         ${QM_PY:-$HOME/qm-venv/bin/python} -W ignore qm_relax.py --sdf $3 --name $2 --tag $1; say "relax exit $?"

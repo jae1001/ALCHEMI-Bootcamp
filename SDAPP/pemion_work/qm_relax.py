@@ -32,6 +32,11 @@ from gpu4pyscf import dft
 from gpu4pyscf.drivers.dft_3c_driver import gen_disp_fun, gen_disp_grad_fun, parse_3c
 from pyscf import lib
 from pyscf.geomopt.geometric_solver import kernel as optimize
+from pyscf.geomopt import geometric_solver
+
+# pyscf's wrapper treats hessian="file:<path>" as "compute the analytic Hessian into <path>" (a multi-hour DFT Hessian
+# for 380 atoms, which then fails in gpu4pyscf's DF code); pass the option through so geomeTRIC reads our file instead
+geometric_solver._make_hessian = lambda g_scanner, hessian_option, tmpdir: hessian_option
 from rdkit import Chem
 from rdkit.Geometry import Point3D
 
@@ -83,6 +88,17 @@ def main():
     g = mf.nuc_grad_method()
     g.get_dispersion = MethodType(gen_disp_grad_fun(xd, xg), g)
     g.auxbasis_response = True
+    # Grid response is required: without it the level-2 grid stays fixed in space, the gradient carries a spurious
+    # torque (0.03-0.2 Eh on these trimers) and geomeTRIC stalls rotating fragments at gmax ~1e-2 (10 Dec 2026).
+    g.grid_response = True
+    # Keep the SCF on the same solution across restarts: save the orbitals each step and restart from them
+    # (a fresh MINAO guess at the same geometry gave energies 2-110 kJ/mol higher on 9 Dec).
+    mf.chkfile = f"{stem}.chk"
+    if Path(mf.chkfile).exists() and len(steps["energy"]):
+        from pyscf.lib import chkfile as chk
+        d = chk.load(mf.chkfile, "scf")
+        mf.mo_coeff, mf.mo_occ = cupy.asarray(d["mo_coeff"]), cupy.asarray(d["mo_occ"])
+        print(f"SCF guess: orbitals from {mf.chkfile}", flush=True)
     scanner = g.as_scanner()
     t0 = [time.time()]
 
