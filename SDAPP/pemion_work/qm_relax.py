@@ -100,6 +100,11 @@ def main():
         mf.mo_coeff, mf.mo_occ = cupy.asarray(d["mo_coeff"]), cupy.asarray(d["mo_occ"])
         print(f"SCF guess: orbitals from {mf.chkfile}", flush=True)
     scanner = g.as_scanner()
+    # Rebind the D3+gCP hooks to the scanners: MethodType(..., mf) binds them to the original mf/g objects, whose mol
+    # stays at the start geometry, so every later step used dispersion/gCP energies and gradients from the (re)start
+    # geometry (found 10 Dec 2026: errors ~4e-3 Eh / 9e-4 Eh/bohr after a 3% stretch of a 21-atom test molecule).
+    scanner.base.get_dispersion = MethodType(gen_disp_fun(xd, xg), scanner.base)
+    scanner.get_dispersion = MethodType(gen_disp_grad_fun(xd, xg), scanner)
     t0 = [time.time()]
 
     def cb(env):   # after each optimizer step: store geometry (A), energy (Eh), gradient (Eh/bohr)

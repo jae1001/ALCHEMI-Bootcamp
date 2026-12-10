@@ -5,3 +5,4 @@ relax/*.log
 relax/*.tmp.npz
 relax/*_aimnet_hessian.txt
 relax/*.chk
+relax/*_traj_v1.npz
