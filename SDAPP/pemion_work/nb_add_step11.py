@@ -143,29 +143,149 @@ print("Step 10 TZVP single points at the AIMNet2 geometries, for comparison (kJ/
 summary
 '''
 
+VIEWER_ID = "step11-b973c-relax-viewer"
+VIEWER = r'''# Step 11, B97-3c relaxations: step through the geometries of one structure (needs a running kernel)
+# Frames: the AIMNet2 start, the steps before the 10 Dec fix (geometries only; their energies are not valid), then the
+# steps since the fix. Every frame is aligned onto the start geometry. Dashed blue lines: acid O-H...O hydrogen bonds.
+import glob, os
+import numpy as np
+import ipywidgets as widgets
+import py3Dmol
+from IPython.display import display
+
+HARTREE_KJ = 2625.49964
+RELAX = "pemion_work/qm/relax"
+
+
+def _symbols(xyz_file):
+    with open(xyz_file) as f:
+        n = int(f.readline()); f.readline()
+        return [f.readline().split()[0] for _ in range(n)]
+
+
+def _align(x, ref):
+    xc, rc = x - x.mean(0), ref - ref.mean(0)
+    u, _, vt = np.linalg.svd(xc.T @ rc)
+    d = np.sign(np.linalg.det(u @ vt))
+    return xc @ (u @ np.diag([1, 1, d]) @ vt) + ref.mean(0)
+
+
+def _rmsd(a, b):
+    return float(np.sqrt(((a - b) ** 2).sum(1).mean()))
+
+
+relax_frames = {}
+for f in sorted(glob.glob(f"{RELAX}/*_rx_*_b973c_traj.npz")):
+    tag = os.path.basename(f).replace("_b973c_traj.npz", "")
+    cur = np.load(f)
+    v1_file = f.replace("_traj.npz", "_traj_v1.npz")
+    v1 = np.load(v1_file) if os.path.exists(v1_file) else None
+    start = cur["pos"][0]
+    frames = [("AIMNet2 start", start, cur["energy"][0], cur["grad"][0])]
+    if v1 is not None:
+        frames += [("before fix", p, np.nan, None) for p in v1["pos"][1:]]
+    frames += [("since fix", p, e, g) for p, e, g in zip(cur["pos"][2:], cur["energy"][2:], cur["grad"][2:])]
+    relax_frames[tag] = dict(symbols=_symbols(f"{RELAX}/{tag}_b973c_traj.xyz"), start=start,
+                             frames=[(ph, _align(p, start), e, g) for ph, p, e, g in frames])
+
+# reference energy per isomer: the latest energy of its B0000 relaxation (as in the plots above)
+relax_ref = {t.split("_rx_")[0]: v["frames"][-1][2] for t, v in relax_frames.items() if t.endswith("_rx_B0000")}
+
+
+def _acid_hbonds(sym, x, d_oh=1.15, d_ho=2.2):
+    sym = np.array(sym)
+    o, h = np.where(sym == "O")[0], np.where(sym == "H")[0]
+    dist = np.linalg.norm(x[h][:, None] - x[o][None], axis=2)
+    out = []
+    for i, hi in enumerate(h):
+        donor = np.argmin(dist[i])
+        if dist[i, donor] > d_oh:
+            continue
+        for j in np.where(dist[i] < d_ho)[0]:
+            if j != donor:
+                v1, v2 = x[o[donor]] - x[hi], x[o[j]] - x[hi]
+                if np.dot(v1, v2) / np.linalg.norm(v1) / np.linalg.norm(v2) < -0.5:   # O-H...O angle > 120 deg
+                    out.append((hi, o[j]))
+    return out
+
+
+def _xyz(sym, x):
+    return f"{len(sym)}\n\n" + "".join(f"{s} {a:.4f} {b:.4f} {c:.4f}\n" for s, (a, b, c) in zip(sym, x))
+
+
+pick = widgets.Dropdown(options=list(relax_frames), value=list(relax_frames)[1], description="structure")
+frame = widgets.IntSlider(min=0, max=len(relax_frames[pick.value]["frames"]) - 1, description="frame",
+                          continuous_update=False, layout=widgets.Layout(width="520px"))
+play = widgets.Play(interval=1200, min=0, max=frame.max)
+widgets.jslink((play, "value"), (frame, "value"))
+show_hb = widgets.Checkbox(value=True, description="acid H-bonds", indent=False)
+info = widgets.HTML()
+out = widgets.Output()
+
+
+def _draw(*_):
+    t = relax_frames[pick.value]
+    ph, x, e, g = t["frames"][frame.value]
+    iso = pick.value.split("_rx_")[0]
+    hb = _acid_hbonds(t["symbols"], x)
+    e_txt = "energy not valid (before the 10 Dec fix)" if np.isnan(e) else (
+        f"E = {(e - relax_ref[iso]) * HARTREE_KJ:+.1f} kJ/mol vs {iso} B0000 (latest); "
+        f"{(e - t['frames'][0][2]) * HARTREE_KJ:+.1f} kJ/mol vs the AIMNet2 start")
+    g_txt = "" if g is None else f"; gmax {np.abs(g).max():.1e} Eh/bohr"
+    info.value = (f"<b>{pick.value}</b>, frame {frame.value}/{frame.max} ({ph}): {e_txt}{g_txt}; "
+                  f"RMSD from start {_rmsd(x, t['start']):.2f} &Aring;; {len(hb)} acid H-bonds")
+    view = py3Dmol.view(width=900, height=600)
+    view.addModel(_xyz(t["symbols"], x), "xyz")
+    view.setStyle({"stick": {"radius": 0.12, "colorscheme": "grayCarbon"}})
+    if show_hb.value:
+        for hi, oj in hb:
+            view.addCylinder({"start": dict(zip("xyz", map(float, x[hi]))), "end": dict(zip("xyz", map(float, x[oj]))),
+                              "radius": 0.07, "color": "blue", "dashed": True})
+    view.zoomTo()
+    with out:
+        out.clear_output(wait=True)
+        view.show()
+
+
+def _new_structure(*_):
+    n = len(relax_frames[pick.value]["frames"]) - 1
+    frame.max = play.max = n
+    frame.value = n          # open at the latest geometry
+    _draw()
+
+
+pick.observe(_new_structure, names="value")
+frame.observe(_draw, names="value")
+show_hb.observe(_draw, names="value")
+display(widgets.VBox([widgets.HBox([pick, show_hb]), widgets.HBox([play, frame]), info, out]))
+_new_structure()
+'''
+
 
 def main():
     nb = nbformat.read(NB, as_version=4)
-    nb.cells = [c for c in nb.cells if c.get("id") not in (WRITEUP_ID, RESULTS_ID)]
+    nb.cells = [c for c in nb.cells if c.get("id") not in (WRITEUP_ID, RESULTS_ID, VIEWER_ID)]
     ids = [c.get("id") for c in nb.cells]
     at = ids.index(STEP10_RESULTS) + 1
     md = nbformat.v4.new_markdown_cell(WRITEUP)
     md["id"] = WRITEUP_ID
     code = nbformat.v4.new_code_cell(RESULTS)
     code["id"] = RESULTS_ID
+    view = nbformat.v4.new_code_cell(VIEWER)   # widget cell: tested below, saved without outputs (needs a live kernel)
+    view["id"] = VIEWER_ID
 
     tmp = nbformat.v4.new_notebook(metadata=nb.metadata)
-    tmp.cells = [nbformat.v4.new_code_cell(RESULTS)]
+    tmp.cells = [nbformat.v4.new_code_cell(RESULTS), nbformat.v4.new_code_cell(VIEWER)]
     NotebookClient(tmp, timeout=600, kernel_name=nb.metadata["kernelspec"]["name"],
                    resources={"metadata": {"path": str(NB.parent)}}).execute()
-    errs = [o for o in tmp.cells[0].outputs if o.output_type == "error"]
+    errs = [o for c in tmp.cells for o in c.outputs if o.output_type == "error"]
     if errs:
         raise SystemExit(f"step 11 cell failed: {errs[0].ename}: {errs[0].evalue}")
     code.outputs = tmp.cells[0].outputs
     code.execution_count = None
-    nb.cells[at:at] = [md, code]
+    nb.cells[at:at] = [md, code, view]
     nbformat.write(nb, NB)
-    print(f"step 11 written at cells {at}-{at + 1}; outputs: {len(code.outputs)}")
+    print(f"step 11 written at cells {at}-{at + 2}; outputs: {len(code.outputs)}")
 
 
 if __name__ == "__main__":
