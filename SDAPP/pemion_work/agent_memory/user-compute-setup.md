@@ -13,3 +13,5 @@ metadata:
 - **Notebook-first working style.** Results go into `SDAPP/pemion-trimer.ipynb` with write-ups. The user often asks for a "review" of the current state after a break.
 
 **How to apply:** default to stopping the Brev instance when work ends. Suggest ruby for long multi-GPU jobs. Keep `agent_memory/` in the repo in sync. Related: [[pemion-run-operations]].
+
+- **Remote notebook access (11 Dec 2026).** The user wanted to view and edit ruby's notebooks from home without downloading them. JupyterLab runs detached on ruby at `127.0.0.1:8888`, started from the repo root through `runtime.env`. Its log, with the token URL, is `.alchemi-runtime/jupyterlab-ruby.log`. The user connects through an SSH tunnel: `ssh -N -L 8888:localhost:8888 jae1001@ruby.msm.cam.ac.uk`. The user may now have `pemion-trimer.ipynb` open there, so before rewriting it on disk (nb_add_step*.py), check whether it is open (see [[jupyter-mcp-saving]]) or tell the user to reload from disk afterwards.
