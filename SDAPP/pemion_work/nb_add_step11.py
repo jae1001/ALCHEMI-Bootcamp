@@ -146,10 +146,12 @@ summary
 VIEWER_ID = "step11-b973c-relax-viewer"
 VIEWER = r'''# Step 11, B97-3c relaxations: step through the geometries of one structure (needs a running kernel)
 # Frames: the AIMNet2 start, the steps before the 10 Dec fix (geometries only; their energies are not valid), then the
-# steps since the fix. Every frame is aligned onto the start geometry. Dashed blue lines: acid O-H...O hydrogen bonds.
+# steps since the fix. Every frame is aligned onto the start geometry. Dashed lines: acid O-H...O hydrogen bonds,
+# coloured by motif (step 12): double H-bond blue, ring of 3 or more SO3H groups orange, open (single/chain) grey.
 import glob, os
 import numpy as np
 import ipywidgets as widgets
+import networkx as nx
 import py3Dmol
 from IPython.display import display
 
@@ -209,6 +211,31 @@ def _acid_hbonds(sym, x, d_oh=1.15, d_ho=2.2):
     return out
 
 
+def _motifs(sym, x, hb):
+    """Classify each acid H-bond by the motif it belongs to: 'double' (2-cycle between two SO3H groups), 'ring'
+    (cycle of 3 or more groups) or 'open'. Groups are named by their S atom index."""
+    sym = np.array(sym)
+    s_idx = np.where(sym == "S")[0]
+    o_idx = np.where(sym == "O")[0]
+    o_group = {o: s_idx[np.argmin(np.linalg.norm(x[s_idx] - x[o], axis=1))] for o in o_idx}
+    h_group = {h: o_group[o_idx[np.argmin(np.linalg.norm(x[o_idx] - x[h], axis=1))]] for h, _ in hb}
+    edges = {(h_group[h], o_group[o]): (h, o) for h, o in hb if h_group[h] != o_group[o]}
+    g = nx.DiGraph(list(edges))
+    kind = {e: "open" for e in edges}
+    cycles = list(nx.simple_cycles(g))
+    for c in sorted(cycles, key=len):
+        for i in range(len(c)):
+            e = (c[i], c[(i + 1) % len(c)])
+            if kind[e] == "open":
+                kind[e] = "double" if len(c) == 2 else "ring"
+    counts = {"doubles": sum(len(c) == 2 for c in cycles), "3-rings": sum(len(c) == 3 for c in cycles),
+              "4+-rings": sum(len(c) >= 4 for c in cycles), "open": sum(k == "open" for k in kind.values())}
+    return [(h, o, kind[e]) for e, (h, o) in edges.items()], counts
+
+
+MOTIF_COLOURS = {"double": "#257de0", "ring": "#f47230", "open": "#9c9c9c"}
+
+
 def _xyz(sym, x):
     return f"{len(sym)}\n\n" + "".join(f"{s} {a:.4f} {b:.4f} {c:.4f}\n" for s, (a, b, c) in zip(sym, x))
 
@@ -228,19 +255,22 @@ def _draw(*_):
     ph, x, e, g = t["frames"][frame.value]
     iso = pick.value.split("_rx_")[0]
     hb = _acid_hbonds(t["symbols"], x)
+    hb_kind, counts = _motifs(t["symbols"], x, hb)
     e_txt = "energy not valid (before the 10 Dec fix)" if np.isnan(e) else (
         f"E = {(e - relax_ref[iso]) * HARTREE_KJ:+.1f} kJ/mol vs {iso} B0000 (latest); "
         f"{(e - t['frames'][0][2]) * HARTREE_KJ:+.1f} kJ/mol vs the AIMNet2 start")
     g_txt = "" if g is None else f"; gmax {np.abs(g).max():.1e} Eh/bohr"
     info.value = (f"<b>{pick.value}</b>, frame {frame.value}/{frame.max} ({ph}): {e_txt}{g_txt}; "
-                  f"RMSD from start {_rmsd(x, t['start']):.2f} &Aring;; {len(hb)} acid H-bonds")
+                  f"RMSD from start {_rmsd(x, t['start']):.2f} &Aring;; {len(hb)} acid H-bonds: "
+                  f"{counts['doubles']} double, {counts['3-rings']} 3-ring, {counts['4+-rings']} 4+-ring, "
+                  f"{counts['open']} open")
     view = py3Dmol.view(width=900, height=600)
     view.addModel(_xyz(t["symbols"], x), "xyz")
     view.setStyle({"stick": {"radius": 0.12, "colorscheme": "grayCarbon"}})
     if show_hb.value:
-        for hi, oj in hb:
+        for hi, oj, kind in hb_kind:
             view.addCylinder({"start": dict(zip("xyz", map(float, x[hi]))), "end": dict(zip("xyz", map(float, x[oj]))),
-                              "radius": 0.07, "color": "blue", "dashed": True})
+                              "radius": 0.09 if kind != "open" else 0.06, "color": MOTIF_COLOURS[kind], "dashed": True})
     view.zoomTo()
     with out:
         out.clear_output(wait=True)
