@@ -4827,3 +4827,6 @@ Step   34 : Displace = [0m8.431e-03[0m/[0m3.580e-02[0m (rms/max) Trust = 1.0
 Hessian Eigenvalues: 1.89765e-03 2.49630e-03 2.90013e-03 ... 5.13864e+01 6.50747e+01 2.49250e+02
 Terminated
 [2026-12-12 23:51:46 UTC] GPU 0 worker 1707332: relax exit 143
+[2026-12-12 23:51:46 UTC] GPU 0 worker 1707332: committed: pmpmpm_rx_B0007 B97-3c relaxation
+[2026-12-12 23:51:49 UTC] GPU 0 worker 1707332: pushed
+[2026-12-12 23:51:49 UTC] GPU 0 worker 1707332: --sdf qm/relax/pmpmpm_rx_B0007_b973c.sdf --name pmpmpm_rx_B0007 --tag pmpmpm_rx_B0007 --basis def2-svp
