@@ -10,6 +10,14 @@ saved in qm/relax/<tag>_b973c_traj.npz; a re-run starts again from the last stor
 history is lost, nothing else). On convergence it writes qm/relax/<tag>_b973c.sdf (molecule named <tag>, for
 qm_single_point.py) and qm/relax/<tag>_b973c.json.
 
+Early stop (12 Dec 2026): on these 380-atom trimers geomeTRIC's displacement criteria can stay unmet for days while
+the geometry creeps along flat SO3H/ring modes at <0.1 kJ/mol per step. --finalize writes the same .sdf/.json from the
+last stored step without any DFT, if the soft criterion holds (each of the last 3 steps |dE| < 0.1 kJ/mol, largest
+atomic gradient < 2.5e-3 and rms gradient < 1.7e-3 Eh/bohr); the .json then has "converged": false and
+"stopped_early" with the numbers. --check only tests the criterion (exit 0 if met). Stop the running qm_relax.py
+after --finalize: the queue worker then finds the .json and goes on to the single points.
+  python qm_relax.py --sdf qm/batch2.sdf --name pmpmpm_B0007 --tag pmpmpm_rx_B0007 --finalize
+
 Runs in the QM environment (~/qm-venv), from pemion_work:
   python qm_relax.py --sdf qm/batch2.sdf --name pmpmpm_B0007 --tag pmpmpm_rx_B0007
 """
@@ -50,6 +58,22 @@ LABEL = "sPPB_type_research_trimer; B97-3c relaxation (gpu4pyscf, DF-J) from the
 # to about 1 kJ/mol for floppy molecules while saving most of the tail of the optimization
 CONV = {"convergence_energy": 1e-5, "convergence_grms": 1.7e-3, "convergence_gmax": 2.5e-3,
         "convergence_drms": 6.7e-3, "convergence_dmax": 1e-2}
+SOFT = {"last_steps": 3, "max_abs_dE_kJ_mol": 0.1, "gmax_atom": 2.5e-3, "grms": 1.7e-3}
+HARTREE_KJ = 2625.49964
+
+
+def soft_criterion(steps):
+    """(met, numbers) for the early-stop criterion on the stored trajectory (NaN placeholder frames are skipped)."""
+    ok = np.isfinite(steps["energy"])
+    e, g = steps["energy"][ok], steps["grad"][ok]
+    n = SOFT["last_steps"]
+    if len(e) < n + 1:
+        return False, {"n_valid_steps": int(len(e))}
+    de = np.diff(e[-(n + 1):]) * HARTREE_KJ
+    gmax = float(np.linalg.norm(g[-1], axis=1).max())
+    grms = float(np.sqrt((g[-1] ** 2).mean()))
+    num = {"last_dE_kJ_mol": [round(float(x), 4) for x in de], "gmax_atom": gmax, "grms": grms, "criterion": SOFT}
+    return bool(np.all(np.abs(de) < SOFT["max_abs_dE_kJ_mol"]) and gmax < SOFT["gmax_atom"] and grms < SOFT["grms"]), num
 
 
 def main():
@@ -62,6 +86,9 @@ def main():
     ap.add_argument("--out", type=Path, default=WORK / "qm" / "relax")
     ap.add_argument("--no-aimnet-hessian", action="store_true",
                     help="start from geomeTRIC's model Hessian instead of the AIMNet2 Hessian (aimnet_hessian.py)")
+    ap.add_argument("--finalize", action="store_true",
+                    help="write .sdf/.json from the last stored step if the early-stop criterion holds (no DFT)")
+    ap.add_argument("--check", action="store_true", help="only test the early-stop criterion; exit 0 if met")
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
     stem = a.out / f"{a.tag}_b973c"
@@ -74,6 +101,17 @@ def main():
     pos0 = steps["pos"][-1] if len(steps["energy"]) else start
     print(f"{a.tag}: {len(symbols)} atoms; {'resuming after step ' + str(len(steps['energy'])) if len(steps['energy']) else 'starting'}",
           flush=True)
+    if a.finalize or a.check:
+        met, num = soft_criterion(steps)
+        print(f"{a.tag}: early-stop criterion {'met' if met else 'NOT met'}: {num}", flush=True)
+        if not met:
+            raise SystemExit(1)
+        if a.check:
+            return
+        last = np.flatnonzero(np.isfinite(steps["energy"]))[-1]
+        write_outputs(a, m, start, steps, steps["pos"][last], float(steps["energy"][last]), False, None,
+                      {**num, "step": int(last + 1), "note": "stopped before geomeTRIC's displacement criteria were met"})
+        return
 
     xc, _, basis, _, (xd, _), xg = parse_3c("b973c")
     charge = Chem.GetFormalCharge(m)
@@ -142,6 +180,12 @@ def main():
     p_eq = mol_eq.atom_coords() * BOHR
     if not conv:
         raise SystemExit(f"{a.tag}: not converged in {a.max_steps} steps (resume to continue)")
+    write_outputs(a, m, start, steps, p_eq, e_final, conv, wall)
+
+
+def write_outputs(a, m, start, steps, p_eq, e_final, conv, wall, stopped_early=None):
+    stem = a.out / f"{a.tag}_b973c"
+    charge = Chem.GetFormalCharge(m)
 
     mm = Chem.Mol(m)
     conf = mm.GetConformer()
@@ -167,16 +211,18 @@ def main():
                                    if not a.no_aimnet_hessian else "geomeTRIC (TRIC)", "convergence": CONV, "charge": charge, "spin": 0,
                       "environment": "gas phase"},
            "converged": bool(conv), "e_final_hartree": e_final, "e_start_hartree": float(steps["energy"][0]),
-           "relaxation_kJ_mol": (e_final - float(steps["energy"][0])) * 2625.49964,
+           "relaxation_kJ_mol": (e_final - float(steps["energy"][0])) * HARTREE_KJ,
            "n_steps": int(len(steps["energy"])), "rmsd_from_start_A": rmsd,
            "max_displacement_A": float(np.linalg.norm(d, axis=1).max()),
-           "wall_seconds_this_run": round(wall, 1),
+           "wall_seconds_this_run": None if wall is None else round(wall, 1),
            "software": {"gpu4pyscf": gpu4pyscf.__version__, "pyscf": pyscf.__version__, "cupy": cupy.__version__,
                         "python": platform.python_version(),
                         "gpu": cupy.cuda.runtime.getDeviceProperties(0)["name"].decode()},
            "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    if stopped_early:
+        res["stopped_early"] = stopped_early
     Path(f"{stem}.json").write_text(json.dumps(res, indent=2))
-    print(f"{a.tag}: converged in {res['n_steps']} steps, relaxation {res['relaxation_kJ_mol']:.1f} kJ/mol, "
+    print(f"{a.tag}: {'converged' if conv else 'stopped early'} after {res['n_steps']} steps, relaxation {res['relaxation_kJ_mol']:.1f} kJ/mol, "
           f"RMSD {rmsd:.2f} A", flush=True)
 
 
