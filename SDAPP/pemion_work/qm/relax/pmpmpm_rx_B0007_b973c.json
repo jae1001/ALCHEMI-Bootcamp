@@ -1,0 +1,56 @@
+{
+  "label": "sPPB_type_research_trimer; B97-3c relaxation (gpu4pyscf, DF-J) from the AIMNet2+Coulomb+D3 minimum",
+  "name": "pmpmpm_B0007",
+  "tag": "pmpmpm_rx_B0007",
+  "source_sdf": "qm/batch2.sdf",
+  "word": "pmpmpm",
+  "method": {
+    "xc": "B97-3c (GGA_XC_B97_3C, def2-mTZVP, D3(BJ) with ATM, gCP)",
+    "scf": "RKS, density-fitted J (def2-universal-jfit) on GPU",
+    "grids_level": 2,
+    "optimizer": "geomeTRIC (TRIC); starting Hessian from AIMNet2+Coulomb+D3 at each (re)start",
+    "convergence": {
+      "convergence_energy": 1e-05,
+      "convergence_grms": 0.0017,
+      "convergence_gmax": 0.0025,
+      "convergence_drms": 0.0067,
+      "convergence_dmax": 0.01
+    },
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "converged": false,
+  "e_final_hartree": -15106.29445507248,
+  "e_start_hartree": -15106.169911449637,
+  "relaxation_kJ_mol": -326.98923694043776,
+  "n_steps": 37,
+  "rmsd_from_start_A": 0.7694831258464079,
+  "max_displacement_A": 2.2183578491060607,
+  "wall_seconds_this_run": null,
+  "software": {
+    "gpu4pyscf": "1.9.3",
+    "pyscf": "2.15.1",
+    "cupy": "14.2.0",
+    "python": "3.12.13",
+    "gpu": "NVIDIA RTX A6000"
+  },
+  "finished_utc": "2026-12-12T23:51:45+00:00",
+  "stopped_early": {
+    "last_dE_kJ_mol": [
+      -0.0663,
+      -0.0588,
+      -0.0322
+    ],
+    "gmax_atom": 0.0002452156968407441,
+    "grms": 3.248114995177122e-05,
+    "criterion": {
+      "last_steps": 3,
+      "max_abs_dE_kJ_mol": 0.1,
+      "gmax_atom": 0.0025,
+      "grms": 0.0017
+    },
+    "step": 37,
+    "note": "stopped before geomeTRIC's displacement criteria were met"
+  }
+}
