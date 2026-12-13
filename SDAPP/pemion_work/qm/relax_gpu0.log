@@ -5006,3 +5006,49 @@ Step    5 : Displace = [0m7.874e-03[0m/[0m2.088e-02[0m (rms/max) Trust = 7.7
 Hessian Eigenvalues: 2.79228e-03 3.08228e-03 3.17586e-03 ... 4.93861e+01 1.47627e+02 1.74151e+02
 Terminated
 [2026-12-13 07:04:50 UTC] GPU 0 worker 1707453: relax exit 143
+[2026-12-13 07:04:51 UTC] GPU 0 worker 1707453: committed: pppppp_rx_B0002 B97-3c relaxation
+[2026-12-13 07:04:53 UTC] GPU 0 worker 1707453: pushed
+[2026-12-13 07:04:53 UTC] GPU 0 worker 1707453: --sdf qm/relax/pppppp_rx_B0002_b973c.sdf --name pppppp_rx_B0002 --tag pppppp_rx_B0002 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_rx_B0002_def2-svp.log
+pppppp_rx_B0002: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  step   46  E = -15106.26449449  gmax 3.41e-04  4584 s
+Step   43 : Displace = [0m2.417e-02[0m/[0m9.271e-02[0m (rms/max) Trust = 3.000e-01 (=) Grad = [92m8.348e-05[0m/[92m4.228e-04[0m (rms/max) E (change) = -15106.2644944905 ([0m-4.114e-05[0m) Quality = [0m1.171[0m
+Hessian Eigenvalues: 7.80404e-04 2.21293e-03 2.41236e-03 ... 5.32988e+01 9.47193e+01 2.17275e+02
+  cycle   0  E = -15102.34865347  1751.1 s
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   1  E = -15100.69437225  1046.5 s
+  cycle   2  E = -15106.44518537  974.5 s
+  cycle   3  E = -15106.48414889  905.0 s
+  cycle   4  E = -15106.50418972  864.5 s
+  step   37  E = -15106.27515285  gmax 3.67e-03  6171 s
+Step   34 : Displace = [0m2.237e-02[0m/[0m6.674e-02[0m (rms/max) Trust = 2.364e-02 ([92m+[0m) Grad = [92m7.444e-04[0m/[0m3.841e-03[0m (rms/max) E (change) = -15106.2751528482 ([0m-6.859e-04[0m) Quality = [0m0.881[0m
+Hessian Eigenvalues: 3.31911e-03 9.38804e-03 2.28028e-02 ... 4.54907e+01 1.07534e+02 2.14327e+02
+  cycle   5  E = -15106.50467041  716.6 s
+  step   47  E = -15106.26455035  gmax 4.58e-04  4622 s
+Step   44 : Displace = [0m4.352e-02[0m/[0m1.686e-01[0m (rms/max) Trust = 3.000e-01 (=) Grad = [92m1.168e-04[0m/[92m5.352e-04[0m (rms/max) E (change) = -15106.2645503547 ([0m-5.586e-05[0m) Quality = [0m1.338[0m
+Hessian Eigenvalues: 5.85153e-04 2.22439e-03 2.40569e-03 ... 5.32966e+01 9.42407e+01 2.17189e+02
+  cycle   6  E = -15106.50478742  709.3 s
+  cycle   7  E = -15106.50479834  677.3 s
+  cycle   8  E = -15106.50480060  638.8 s
+  cycle   9  E = -15106.50480088  600.0 s
+  cycle  10  E = -15106.50480093  550.1 s
+  cycle  11  E = -15106.50480094  522.2 s
+pppppp_rx_B0002 def2-svp: E = -15106.50480094 Eh, converged True, 12 cycles, 165.9 min
+[2026-12-13 09:50:51 UTC] GPU 0 worker 1707453: exit 0
+[2026-12-13 09:50:51 UTC] GPU 0 worker 1707453: --sdf qm/relax/pppppp_rx_B0002_b973c.sdf --name pppppp_rx_B0002 --tag pppppp_rx_B0002 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pppppp_rx_B0002_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_rx_B0002_def2-tzvp.log
+pppppp_rx_B0002: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pppppp_rx_B0002_def2-svp.chk
+  step   48  E = -15106.26455868  gmax 6.42e-04  4648 s
+Step   45 : Displace = [0m4.460e-02[0m/[0m1.796e-01[0m (rms/max) Trust = 3.000e-01 (=) Grad = [92m1.363e-04[0m/[92m7.555e-04[0m (rms/max) E (change) = -15106.2645586828 ([92m-8.328e-06[0m) Quality = [0m0.181[0m
+Hessian Eigenvalues: 1.69517e-03 2.27099e-03 2.42328e-03 ... 5.33419e+01 9.32897e+01 2.17176e+02
+  step   38  E = -15106.27548146  gmax 3.59e-03  6215 s
+Step   35 : Displace = [0m3.379e-02[0m/[0m1.008e-01[0m (rms/max) Trust = 3.344e-02 ([92m+[0m) Grad = [92m7.817e-04[0m/[0m3.928e-03[0m (rms/max) E (change) = -15106.2754814561 ([0m-3.286e-04[0m) Quality = [0m0.423[0m
+Hessian Eigenvalues: 6.08897e-03 9.41603e-03 2.28087e-02 ... 4.54685e+01 1.07056e+02 2.14722e+02
+  step   49  E = -15106.26461008  gmax 8.49e-04  4693 s
+Step   46 : Displace = [0m2.412e-02[0m/[0m9.699e-02[0m (rms/max) Trust = 2.230e-02 ([91m-[0m) Grad = [92m1.334e-04[0m/[92m1.209e-03[0m (rms/max) E (change) = -15106.2646100775 ([0m-5.139e-05[0m) Quality = [0m0.724[0m
+Hessian Eigenvalues: 1.68627e-03 2.39201e-03 2.61812e-03 ... 5.35225e+01 9.27886e+01 2.16994e+02
+  step   39  E = -15106.27655604  gmax 3.27e-03  6219 s
+Step   36 : Displace = [0m3.553e-02[0m/[0m1.205e-01[0m (rms/max) Trust = 3.344e-02 (=) Grad = [92m7.082e-04[0m/[0m3.465e-03[0m (rms/max) E (change) = -15106.2765560403 ([0m-1.075e-03[0m) Quality = [0m0.769[0m
+Hessian Eigenvalues: 3.77442e-03 9.41077e-03 2.26318e-02 ... 4.55224e+01 1.07580e+02 2.14287e+02
+  cycle   0  E = -15120.26731643  33138.7 s
