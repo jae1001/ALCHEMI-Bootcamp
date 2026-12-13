@@ -569,3 +569,13 @@ atomic radii adjust function: <function treutler_atomic_radii_adjust at 0xc1b54d
 small_rho_cutoff = 0
 Set gradient conv threshold to 0.001
 tot grids = 4843264
+Calc dispersion correction with DFTD3.
+Parameters: xc=wb97m, version=d3bj, atm=False
+init E= -15113.9878779353
+
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+
+  HOMO = -0.312452933229109  LUMO = -0.0196553696699534  gap/eV = 7.96743
+cycle= 1 E= -15120.2412829847  delta_E= -6.25  |g|= 0.504  |ddm|=  221
+  HOMO = -0.305896784296454  LUMO = -0.0117269979186585  gap/eV = 8.00477
