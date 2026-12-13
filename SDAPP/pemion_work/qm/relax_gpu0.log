@@ -4830,3 +4830,179 @@ Terminated
 [2026-12-12 23:51:46 UTC] GPU 0 worker 1707332: committed: pmpmpm_rx_B0007 B97-3c relaxation
 [2026-12-12 23:51:49 UTC] GPU 0 worker 1707332: pushed
 [2026-12-12 23:51:49 UTC] GPU 0 worker 1707332: --sdf qm/relax/pmpmpm_rx_B0007_b973c.sdf --name pmpmpm_rx_B0007 --tag pmpmpm_rx_B0007 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_rx_B0007_def2-svp.log
+pmpmpm_rx_B0007: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+Terminated
+[2026-12-12 23:52:24 UTC] GPU 0 worker 1707453: relax exit 143
+[2026-12-12 23:52:24 UTC] GPU 0 worker 1707453: relax pppppp_rx_B0002 (attempt 2)
+pppppp_rx_B0002: 380 atoms; resuming after step 40
+overwrite output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/relax/pppppp_rx_B0002_b973c.log
+SCF guess: orbitals from /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/relax/pppppp_rx_B0002_b973c.chk
+pppppp_B0002: Hessian 1140x1140 in 115 s; 19 negative eigenvalues (lowest -2.61e-03), 65 below the floor; written /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/relax/pppppp_rx_B0002_aimnet_hessian.txt
+geometric-optimize called with the following command line:
+qm_relax.py --sdf bh/analysis_screened/basins_lowest.sdf --name pppppp_B0002 --tag pppppp_rx_B0002
+
+                                        [91m())))))))))))))))/[0m                     
+                                    [91m())))))))))))))))))))))))),[0m                
+                                [91m*)))))))))))))))))))))))))))))))))[0m             
+                        [94m#,[0m    [91m()))))))))/[0m                [91m.)))))))))),[0m          
+                      [94m#%%%%,[0m  [91m())))))[0m                        [91m.))))))))*[0m        
+                      [94m*%%%%%%,[0m  [91m))[0m              [93m..[0m              [91m,))))))).[0m      
+                        [94m*%%%%%%,[0m         [93m***************/.[0m        [91m.)))))))[0m     
+                [94m#%%/[0m      [94m(%%%%%%,[0m    [93m/*********************.[0m       [91m)))))))[0m    
+              [94m.%%%%%%#[0m      [94m*%%%%%%,[0m  [93m*******/,[0m     [93m**********,[0m      [91m.))))))[0m   
+                [94m.%%%%%%/[0m      [94m*%%%%%%,[0m  [93m**[0m              [93m********[0m      [91m.))))))[0m  
+          [94m##[0m      [94m.%%%%%%/[0m      [94m(%%%%%%,[0m                  [93m,******[0m      [91m/)))))[0m  
+        [94m%%%%%%[0m      [94m.%%%%%%#[0m      [94m*%%%%%%,[0m    [92m,/////.[0m       [93m******[0m      [91m))))))[0m 
+      [94m#%[0m      [94m%%[0m      [94m.%%%%%%/[0m      [94m*%%%%%%,[0m  [92m////////,[0m      [93m*****/[0m     [91m,)))))[0m 
+    [94m#%%[0m  [94m%%%[0m  [94m%%%#[0m      [94m.%%%%%%/[0m      [94m(%%%%%%,[0m  [92m///////.[0m     [93m/*****[0m      [91m))))).[0m
+  [94m#%%%%.[0m      [94m%%%%%#[0m      [94m/%%%%%%*[0m      [94m#%%%%%%[0m   [92m/////)[0m     [93m******[0m      [91m))))),[0m
+    [94m#%%%%##%[0m  [94m%%%#[0m      [94m.%%%%%%/[0m      [94m(%%%%%%,[0m  [92m///////.[0m     [93m/*****[0m      [91m))))).[0m
+      [94m##[0m     [94m%%%[0m      [94m.%%%%%%/[0m      [94m*%%%%%%,[0m  [92m////////.[0m      [93m*****/[0m     [91m,)))))[0m 
+        [94m#%%%%#[0m      [94m/%%%%%%/[0m      [94m(%%%%%%[0m      [92m/)/)//[0m       [93m******[0m      [91m))))))[0m 
+          [94m##[0m      [94m.%%%%%%/[0m      [94m(%%%%%%,[0m                  [93m*******[0m      [91m))))))[0m  
+                [94m.%%%%%%/[0m      [94m*%%%%%%,[0m  [93m**.[0m             [93m/*******[0m      [91m.))))))[0m  
+              [94m*%%%%%%/[0m      [94m(%%%%%%[0m   [93m********/*..,*/*********[0m       [91m*))))))[0m   
+                [94m#%%/[0m      [94m(%%%%%%,[0m    [93m*********************/[0m        [91m)))))))[0m    
+                        [94m*%%%%%%,[0m         [93m,**************/[0m         [91m,))))))/[0m     
+                      [94m(%%%%%%[0m   [91m()[0m                              [91m))))))))[0m       
+                      [94m#%%%%,[0m  [91m())))))[0m                        [91m,)))))))),[0m        
+                        [94m#,[0m    [91m())))))))))[0m                [91m,)))))))))).[0m          
+                                 [91m()))))))))))))))))))))))))))))))/[0m             
+                                    [91m())))))))))))))))))))))))).[0m                
+                                         [91m())))))))))))))),[0m                     
+
+-=# [1;94m geomeTRIC started. Version: 1.1.1 [0m #=-
+Current date and time: 2026-12-12 23:54:41
+#========================================================#
+#| [92m    Arguments passed to driver run_optimizer():     [0m |#
+#========================================================#
+convergence_dmax          0.01 
+convergence_drms          0.0067 
+convergence_energy        1e-05 
+convergence_gmax          0.0025 
+convergence_grms          0.0017 
+customengine              <pyscf.geomopt.geometric_solver.PySCFEngine object at 0x13de92949c40> 
+hessian                   file:/home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/relax/pppppp_rx_B0002_aimnet_hessian.txt 
+input                     /tmp/tmpi7kzqckq/78cc9276-4440-49b1-8ba9-9798ce7a340e 
+logIni                    /home/jae1001/qm-venv/lib/python3.12/site-packages/pyscf/geomopt/log.ini 
+maxiter                   400 
+----------------------------------------------------------
+ Hessian data will be read from file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/relax/pppppp_rx_B0002_aimnet_hessian.txt
+Custom engine selected.
+Bonds will be generated from interatomic distances less than 1.20 times sum of covalent radii
+1140 internal coordinates being used (instead of 1140 Cartesians)
+<class 'geometric.internal.Distance'> : 412
+<class 'geometric.internal.Angle'> : 480
+<class 'geometric.internal.OutOfPlane'> : 198
+<class 'geometric.internal.Dihedral'> : 1028
+<class 'geometric.internal.TranslationX'> : 1
+<class 'geometric.internal.TranslationY'> : 1
+<class 'geometric.internal.TranslationZ'> : 1
+<class 'geometric.internal.RotationA'> : 1
+<class 'geometric.internal.RotationB'> : 1
+<class 'geometric.internal.RotationC'> : 1
+> ===== Optimization Info: ====
+> Job type: Energy minimization
+> Maximum number of optimization cycles: 400
+> Initial / maximum trust radius (Angstrom): 0.100 / 0.300
+> Convergence Criteria:
+> Will converge when all 5 criteria are reached:
+>  |Delta-E| < 1.00e-05
+>  RMS-Grad  < 1.70e-03
+>  Max-Grad  < 2.50e-03
+>  RMS-Disp  < 6.70e-03
+>  Max-Disp  < 1.00e-02
+> === End Optimization Info ===
+WARN: Mole.unit (Angstrom) is changed to Bohr
+Overwritten attributes  get_dispersion do_disp  of <class 'pyscf.scf.hf.DFRKS_Scanner'>
+  step   40  E = -15106.26417342  gmax 6.96e-04  4584 s
+Step   37 : Displace = [0m2.186e-02[0m/[0m7.906e-02[0m (rms/max) Trust = 1.395e-01 ([92m+[0m) Grad = [92m1.446e-04[0m/[92m7.398e-04[0m (rms/max) E (change) = -15106.2641734221 ([0m-1.078e-04[0m) Quality = [0m0.954[0m
+Hessian Eigenvalues: 1.48557e-03 2.20704e-03 2.45423e-03 ... 5.31910e+01 9.62604e+01 2.17552e+02
+  step   32  E = -15106.27309770  gmax 3.83e-03  5772 s
+Step   29 : Displace = [0m1.563e-02[0m/[0m5.576e-02[0m (rms/max) Trust = 1.688e-02 (=) Grad = [92m8.006e-04[0m/[0m4.320e-03[0m (rms/max) E (change) = -15106.2730976991 ([0m-5.106e-04[0m) Quality = [0m0.795[0m
+Hessian Eigenvalues: 5.29297e-03 1.19675e-02 2.28126e-02 ... 4.34333e+01 9.01871e+01 2.14593e+02
+  cycle   0  E = -15102.43642926  1860.1 s
+Overwritten attributes  get_dispersion  of <class 'gpu4pyscf.grad.rhf.Gradients_Scanner'>
+  cycle   1  E = -15100.83976512  1209.7 s
+  cycle   2  E = -15106.49005907  1141.1 s
+  step   41  E = -15106.27561368  gmax 3.45e-04  4667 s
+>> Using Hessian data provided via params...
+>> Initial Cartesian Hessian Eigenvalues
+Hessian Eigenvalues: 1.00000e-03 1.00000e-03 1.00000e-03 ... 1.47179e+00 1.48072e+00 1.48154e+00
+
+== Summary of harmonic free energy analysis ==
+Note: Rotational symmetry is set to 1 regardless of true symmetry
+No Imaginary Frequencies
+
+Free energy contributions calculated at @ 300.00 K:
+Zero-point vibrational energy:                                 1790.5843 kcal/mol 
+H   (Trans + Rot + Vib = Tot):   1.4904 +   0.8942 + 130.0633 = 132.4480 kcal/mol 
+S   (Trans + Rot + Vib = Tot):  50.3504 +  50.3955 + 833.9019 = 934.6478 cal/mol/K
+TS  (Trans + Rot + Vib = Tot):  15.1051 +  15.1186 + 250.1706 = 280.3943 kcal/mol 
+
+Ground State Electronic Energy    : E0                        = -15106.27561368 au (  -9479331.0654 kcal/mol)
+Free Energy Correction (Harmonic) : ZPVE + [H-TS]_T,R,V       =     2.61771024 au (      1642.6380 kcal/mol)
+Gibbs Free Energy (Harmonic)      : E0 + ZPVE + [H-TS]_T,R,V  = -15103.65790344 au (  -9477688.4274 kcal/mol)
+
+Vibrational analysis written to /tmp/tmpi7kzqckq/78cc9276-4440-49b1-8ba9-9798ce7a340e.vdata_first
+Step    0 : Gradient = 8.581e-05/3.498e-04 (rms/max) Energy = -15106.2756136789
+Hessian Eigenvalues: 2.79246e-03 3.07451e-03 3.17491e-03 ... 4.98652e+01 1.58409e+02 2.30118e+02
+  cycle   3  E = -15106.52907393  992.9 s
+  step   41  E = -15106.26424442  gmax 5.37e-04  4590 s
+Step   38 : Displace = [0m2.124e-02[0m/[0m8.804e-02[0m (rms/max) Trust = 1.973e-01 ([92m+[0m) Grad = [92m1.413e-04[0m/[92m7.230e-04[0m (rms/max) E (change) = -15106.2642444165 ([0m-7.099e-05[0m) Quality = [0m0.844[0m
+Hessian Eigenvalues: 1.61226e-03 2.20887e-03 2.41765e-03 ... 5.31171e+01 9.59902e+01 2.17480e+02
+  cycle   4  E = -15106.55045246  976.9 s
+  cycle   5  E = -15106.55101953  882.2 s
+  step   33  E = -15106.27358542  gmax 3.87e-03  6158 s
+Step   30 : Displace = [0m2.284e-02[0m/[0m7.176e-02[0m (rms/max) Trust = 2.388e-02 ([92m+[0m) Grad = [92m8.335e-04[0m/[0m4.335e-03[0m (rms/max) E (change) = -15106.2735854165 ([0m-4.877e-04[0m) Quality = [0m0.640[0m
+Hessian Eigenvalues: 6.87251e-03 1.42695e-02 2.28780e-02 ... 4.42132e+01 9.59997e+01 2.15176e+02
+  cycle   6  E = -15106.55117030  794.4 s
+  cycle   7  E = -15106.55118239  761.0 s
+  step   42  E = -15106.27557883  gmax 4.48e-04  4375 s
+Step    1 : Displace = [92m5.455e-03[0m/[0m2.585e-02[0m (rms/max) Trust = 1.000e-01 (=) Grad = [92m1.316e-04[0m/[92m6.316e-04[0m (rms/max) E (change) = -15106.2755788327 ([91m+3.485e-05[0m) Quality = [91m-0.659[0m
+Hessian Eigenvalues: 2.79248e-03 3.04661e-03 3.17593e-03 ... 4.98355e+01 1.58247e+02 2.27329e+02
+  cycle   8  E = -15106.55118485  663.9 s
+  step   42  E = -15106.26431201  gmax 5.63e-04  4574 s
+Step   39 : Displace = [0m1.966e-02[0m/[0m7.710e-02[0m (rms/max) Trust = 2.790e-01 ([92m+[0m) Grad = [92m1.043e-04[0m/[92m5.954e-04[0m (rms/max) E (change) = -15106.2643120055 ([0m-6.759e-05[0m) Quality = [0m0.955[0m
+Hessian Eigenvalues: 1.60320e-03 2.21096e-03 2.44164e-03 ... 5.30492e+01 9.58672e+01 2.17458e+02
+  cycle   9  E = -15106.55118515  644.7 s
+  cycle  10  E = -15106.55118522  615.7 s
+  cycle  11  E = -15106.55118522  558.2 s
+pmpmpm_rx_B0007 def2-svp: E = -15106.55118522 Eh, converged True, 12 cycles, 185.0 min
+[2026-12-13 02:56:52 UTC] GPU 0 worker 1707332: exit 0
+[2026-12-13 02:56:52 UTC] GPU 0 worker 1707332: --sdf qm/relax/pmpmpm_rx_B0007_b973c.sdf --name pmpmpm_rx_B0007 --tag pmpmpm_rx_B0007 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pmpmpm_rx_B0007_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_rx_B0007_def2-tzvp.log
+pmpmpm_rx_B0007: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_rx_B0007_def2-svp.chk
+  step   43  E = -15106.27563560  gmax 3.53e-04  4177 s
+Step    2 : Displace = [92m2.831e-03[0m/[92m8.790e-03[0m (rms/max) Trust = 2.727e-03 ([91m-[0m) Grad = [92m8.115e-05[0m/[92m3.696e-04[0m (rms/max) E (change) = -15106.2756356029 ([0m-5.677e-05[0m) Quality = [0m1.058[0m
+Hessian Eigenvalues: 2.79248e-03 3.05487e-03 3.17596e-03 ... 4.97461e+01 1.57898e+02 2.21052e+02
+  step   34  E = -15106.27413500  gmax 3.85e-03  6057 s
+Step   31 : Displace = [0m2.311e-02[0m/[0m4.859e-02[0m (rms/max) Trust = 2.388e-02 (=) Grad = [92m7.911e-04[0m/[0m4.379e-03[0m (rms/max) E (change) = -15106.2741350012 ([0m-5.496e-04[0m) Quality = [0m0.834[0m
+Hessian Eigenvalues: 6.65383e-03 1.19944e-02 2.28578e-02 ... 4.27752e+01 8.88038e+01 2.17952e+02
+  step   43  E = -15106.26436791  gmax 4.63e-04  4272 s
+Step   40 : Displace = [0m1.398e-02[0m/[0m5.227e-02[0m (rms/max) Trust = 3.000e-01 ([92m+[0m) Grad = [92m8.737e-05[0m/[92m4.981e-04[0m (rms/max) E (change) = -15106.2643679124 ([0m-5.591e-05[0m) Quality = [0m1.059[0m
+Hessian Eigenvalues: 1.60023e-03 2.21066e-03 2.44160e-03 ... 5.31095e+01 9.57437e+01 2.17447e+02
+  step   44  E = -15106.27567092  gmax 2.02e-04  4189 s
+Step    3 : Displace = [92m4.063e-03[0m/[0m1.115e-02[0m (rms/max) Trust = 3.857e-03 ([92m+[0m) Grad = [92m4.326e-05[0m/[92m2.262e-04[0m (rms/max) E (change) = -15106.2756709163 ([0m-3.531e-05[0m) Quality = [0m1.082[0m
+Hessian Eigenvalues: 2.79242e-03 3.06489e-03 3.17611e-03 ... 4.96629e+01 1.57045e+02 2.09179e+02
+  step   44  E = -15106.26441280  gmax 3.51e-04  4380 s
+Step   41 : Displace = [0m1.176e-02[0m/[0m4.364e-02[0m (rms/max) Trust = 3.000e-01 (=) Grad = [92m8.221e-05[0m/[92m4.407e-04[0m (rms/max) E (change) = -15106.2644128024 ([0m-4.489e-05[0m) Quality = [0m1.100[0m
+Hessian Eigenvalues: 1.45730e-03 2.20648e-03 2.44196e-03 ... 5.32447e+01 9.53429e+01 2.17572e+02
+  step   35  E = -15106.27411890  gmax 3.74e-03  6195 s
+Step   32 : Displace = [0m3.344e-02[0m/[0m8.467e-02[0m (rms/max) Trust = 3.376e-02 ([92m+[0m) Grad = [92m8.430e-04[0m/[0m3.814e-03[0m (rms/max) E (change) = -15106.2741188954 ([91m+1.611e-05[0m) Quality = [91m-0.029[0m
+Hessian Eigenvalues: 7.13038e-03 1.30060e-02 2.28604e-02 ... 4.43329e+01 1.01693e+02 2.14119e+02
+  step   45  E = -15106.27569419  gmax 1.59e-04  4135 s
+Step    4 : Displace = [92m5.487e-03[0m/[0m1.569e-02[0m (rms/max) Trust = 5.455e-03 ([92m+[0m) Grad = [92m3.894e-05[0m/[92m1.910e-04[0m (rms/max) E (change) = -15106.2756941884 ([0m-2.327e-05[0m) Quality = [0m1.210[0m
+Hessian Eigenvalues: 2.79243e-03 3.07924e-03 3.17591e-03 ... 4.95206e+01 1.54572e+02 1.90324e+02
+  step   45  E = -15106.26445336  gmax 2.97e-04  4531 s
+Step   42 : Displace = [0m2.376e-02[0m/[0m8.742e-02[0m (rms/max) Trust = 3.000e-01 (=) Grad = [92m8.757e-05[0m/[92m4.108e-04[0m (rms/max) E (change) = -15106.2644533552 ([0m-4.055e-05[0m) Quality = [0m0.953[0m
+Hessian Eigenvalues: 1.16742e-03 2.21015e-03 2.43629e-03 ... 5.33104e+01 9.51239e+01 2.17405e+02
+  step   36  E = -15106.27446698  gmax 3.75e-03  5915 s
+Step   33 : Displace = [0m1.668e-02[0m/[0m4.837e-02[0m (rms/max) Trust = 1.672e-02 ([91m-[0m) Grad = [92m7.639e-04[0m/[0m3.824e-03[0m (rms/max) E (change) = -15106.2744669815 ([0m-3.481e-04[0m) Quality = [0m0.951[0m
+Hessian Eigenvalues: 7.12976e-03 1.30749e-02 2.28616e-02 ... 4.53955e+01 1.06968e+02 2.14148e+02
+  step   46  E = -15106.27571800  gmax 1.65e-04  4182 s
+Step    5 : Displace = [0m7.874e-03[0m/[0m2.088e-02[0m (rms/max) Trust = 7.714e-03 ([92m+[0m) Grad = [92m4.413e-05[0m/[92m2.015e-04[0m (rms/max) E (change) = -15106.2757180014 ([0m-2.381e-05[0m) Quality = [0m1.228[0m
+Hessian Eigenvalues: 2.79228e-03 3.08228e-03 3.17586e-03 ... 4.93861e+01 1.47627e+02 1.74151e+02
+Terminated
+[2026-12-13 07:04:50 UTC] GPU 0 worker 1707453: relax exit 143
