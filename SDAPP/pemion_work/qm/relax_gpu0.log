@@ -5177,3 +5177,37 @@ Step   65 : Displace = [0m1.001e-02[0m/[0m2.585e-02[0m (rms/max) Trust = 3.0
 Hessian Eigenvalues: 1.34838e-03 2.10697e-03 2.25923e-03 ... 4.86169e+01 8.58786e+01 2.11423e+02
 Terminated
 [2026-12-14 09:42:59 UTC] GPU 0 worker 1707736: relax exit 143
+[2026-12-14 09:43:00 UTC] GPU 0 worker 1707736: committed: pppppp_rx_B0000 B97-3c relaxation
+[2026-12-14 09:43:02 UTC] GPU 0 worker 1707736: pushed
+[2026-12-14 09:43:02 UTC] GPU 0 worker 1707736: --sdf qm/relax/pppppp_rx_B0000_b973c.sdf --name pppppp_rx_B0000 --tag pppppp_rx_B0000 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_rx_B0000_def2-svp.log
+pppppp_rx_B0000: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.37621630  406.0 s
+  cycle   1  E = -15100.78087239  244.6 s
+  cycle   2  E = -15106.44107739  224.7 s
+  cycle   3  E = -15106.48179406  210.4 s
+  cycle   4  E = -15106.50187628  199.0 s
+  cycle   5  E = -15106.50233679  180.8 s
+  cycle   6  E = -15106.50244592  166.5 s
+  cycle   7  E = -15106.50245640  155.7 s
+  cycle   8  E = -15106.50245846  146.5 s
+  cycle   9  E = -15106.50245872  137.4 s
+  cycle  10  E = -15106.50245876  126.6 s
+  cycle  11  E = -15106.50245877  116.8 s
+pppppp_rx_B0000 def2-svp: E = -15106.50245877 Eh, converged True, 12 cycles, 38.6 min
+[2026-12-14 10:21:39 UTC] GPU 0 worker 1707736: exit 0
+[2026-12-14 10:21:39 UTC] GPU 0 worker 1707736: --sdf qm/relax/pppppp_rx_B0000_b973c.sdf --name pppppp_rx_B0000 --tag pppppp_rx_B0000 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pppppp_rx_B0000_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pppppp_rx_B0000_def2-tzvp.log
+pppppp_rx_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pppppp_rx_B0000_def2-svp.chk
+WARN: 1 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.23332759  6712.2 s
+  cycle   1  E = -15120.25916910  2607.3 s
+  cycle   2  E = -15120.28017170  2173.2 s
+  cycle   3  E = -15120.28313489  2045.6 s
+  cycle   4  E = -15120.28342785  1879.5 s
+  cycle   5  E = -15120.28344645  1627.3 s
+  cycle   6  E = -15120.28344950  1529.9 s
+  cycle   7  E = -15120.28344978  1307.2 s
+pppppp_rx_B0000 def2-tzvp: E = -15120.28344978 Eh, converged True, 8 cycles, 329.9 min
+[2026-12-14 15:53:03 UTC] GPU 0 worker 1707736: exit 0
