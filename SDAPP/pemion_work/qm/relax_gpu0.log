@@ -5144,3 +5144,25 @@ Hessian Eigenvalues: 1.47232e-03 2.02889e-03 2.39442e-03 ... 5.08481e+01 8.71808
   cycle   7  E = -15120.31734596  6540.2 s
 pmpmpm_rx_B0007 def2-tzvp: E = -15120.31734596 Eh, converged True, 8 cycles, 1660.6 min
 [2026-12-14 06:39:10 UTC] GPU 0 worker 1707332: exit 0
+[2026-12-14 06:39:10 UTC] GPU 0 worker 1707332: committed: pmpmpm_rx_B0007 def2-tzvp
+[2026-12-14 06:39:12 UTC] GPU 0 worker 1707332: pushed
+[2026-12-14 06:39:12 UTC] GPU 0 worker 1707332: no jobs left
+  step   50  E = -15106.28006939  gmax 2.26e-03  5846 s
+Step   47 : Displace = [0m3.383e-02[0m/[0m9.364e-02[0m (rms/max) Trust = 3.344e-02 ([92m+[0m) Grad = [92m5.488e-04[0m/[0m2.586e-03[0m (rms/max) E (change) = -15106.2800693914 ([0m-7.781e-04[0m) Quality = [0m0.886[0m
+Hessian Eigenvalues: 5.57137e-03 1.05507e-02 1.58656e-02 ... 4.53741e+01 1.13768e+02 2.20747e+02
+  step   65  E = -15106.26496475  gmax 3.19e-04  3637 s
+Step   62 : Displace = [0m9.816e-03[0m/[0m3.813e-02[0m (rms/max) Trust = 3.000e-01 (=) Grad = [92m7.263e-05[0m/[92m4.384e-04[0m (rms/max) E (change) = -15106.2649647539 ([0m-1.603e-05[0m) Quality = [0m1.177[0m
+Hessian Eigenvalues: 1.39951e-03 2.04465e-03 2.37354e-03 ... 4.98443e+01 8.71467e+01 2.12423e+02
+  cycle   6  E = -15120.29169729  5181.6 s
+  step   66  E = -15106.26498056  gmax 3.54e-04  3306 s
+Step   63 : Displace = [0m1.368e-02[0m/[0m4.319e-02[0m (rms/max) Trust = 3.000e-01 (=) Grad = [92m6.854e-05[0m/[92m4.919e-04[0m (rms/max) E (change) = -15106.2649805608 ([0m-1.581e-05[0m) Quality = [0m1.069[0m
+Hessian Eigenvalues: 1.41582e-03 2.05587e-03 2.30198e-03 ... 4.88943e+01 8.69641e+01 2.11960e+02
+  step   51  E = -15106.28108059  gmax 1.96e-03  4686 s
+Step   48 : Displace = [0m5.051e-02[0m/[0m1.482e-01[0m (rms/max) Trust = 4.729e-02 ([92m+[0m) Grad = [92m5.460e-04[0m/[92m2.206e-03[0m (rms/max) E (change) = -15106.2810805920 ([0m-1.011e-03[0m) Quality = [0m0.836[0m
+Hessian Eigenvalues: 4.18009e-03 1.03466e-02 1.55542e-02 ... 4.55247e+01 1.13877e+02 2.52248e+02
+  step   67  E = -15106.26499355  gmax 3.67e-04  3061 s
+Step   64 : Displace = [0m7.203e-03[0m/[0m1.888e-02[0m (rms/max) Trust = 3.000e-01 (=) Grad = [92m6.013e-05[0m/[92m4.765e-04[0m (rms/max) E (change) = -15106.2649935505 ([0m-1.299e-05[0m) Quality = [0m1.297[0m
+Hessian Eigenvalues: 1.41091e-03 2.11285e-03 2.30582e-03 ... 4.86019e+01 8.67060e+01 2.11540e+02
+  cycle   7  E = -15120.29169760  4218.1 s
+pppppp_rx_B0002 def2-tzvp: E = -15120.29169760 Eh, converged True, 8 cycles, 1391.0 min
+[2026-12-14 09:03:37 UTC] GPU 0 worker 1707453: exit 0
