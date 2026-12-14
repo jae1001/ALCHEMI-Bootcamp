@@ -1,0 +1,82 @@
+{
+  "label": "sPPB_type_research_trimer; quantum reference single point at the AIMNet2+Coulomb+D3 minimum geometry",
+  "name": "pmpmpm_rx_B0007",
+  "tag": "pmpmpm_rx_B0007",
+  "source_sdf": "qm/relax/pmpmpm_rx_B0007_b973c.sdf",
+  "word": "pmpmpm",
+  "aimnet_energy_eV": null,
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-tzvp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-06,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "converged": true,
+  "e_tot_hartree": -15120.31734596237,
+  "e_tot_eV": -411444.7954628942,
+  "dispersion_hartree": -0.9929433688713846,
+  "homo_lumo_gap_eV": 7.9938729027532185,
+  "overlap_eigenvectors_removed": 1,
+  "guess": "qm/pmpmpm_rx_B0007_def2-svp.chk",
+  "natm": 380,
+  "nao": 8502,
+  "nelectron": 1802,
+  "n_cycles": 8,
+  "wall_seconds": 99634.9,
+  "cycles": [
+    {
+      "cycle": 0,
+      "e_tot": -15120.267316427902,
+      "seconds": 33138.7
+    },
+    {
+      "cycle": 1,
+      "e_tot": -15120.292836281156,
+      "seconds": 13112.2
+    },
+    {
+      "cycle": 2,
+      "e_tot": -15120.314008254883,
+      "seconds": 11145.7
+    },
+    {
+      "cycle": 3,
+      "e_tot": -15120.317014067628,
+      "seconds": 10276.1
+    },
+    {
+      "cycle": 4,
+      "e_tot": -15120.317320030203,
+      "seconds": 9539.2
+    },
+    {
+      "cycle": 5,
+      "e_tot": -15120.31734217097,
+      "seconds": 8226.2
+    },
+    {
+      "cycle": 6,
+      "e_tot": -15120.31734553357,
+      "seconds": 7757.4
+    },
+    {
+      "cycle": 7,
+      "e_tot": -15120.31734596237,
+      "seconds": 6540.2
+    }
+  ],
+  "software": {
+    "gpu4pyscf": "1.9.3",
+    "pyscf": "2.15.1",
+    "cupy": "14.2.0",
+    "python": "3.12.13",
+    "gpu": "NVIDIA RTX A6000"
+  },
+  "gpu_peak_bytes": 1203999744,
+  "finished_utc": "2026-12-14T06:39:09+00:00"
+}
