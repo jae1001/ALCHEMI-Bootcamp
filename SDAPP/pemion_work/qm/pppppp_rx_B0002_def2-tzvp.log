@@ -579,3 +579,7 @@ The support for low-rank overlap matrix is not fully tested. Please report any b
   HOMO = -0.312452933229109  LUMO = -0.0196553696699534  gap/eV = 7.96743
 cycle= 1 E= -15120.2412829847  delta_E= -6.25  |g|= 0.504  |ddm|=  221
   HOMO = -0.305896784296454  LUMO = -0.0117269979186585  gap/eV = 8.00477
+cycle= 2 E= -15120.2669250305  delta_E= -0.0256  |g|= 0.372  |ddm|= 5.57
+  HOMO = -0.309571557415012  LUMO = -0.0165407300371795  gap/eV = 7.97377
+cycle= 3 E= -15120.2883849547  delta_E= -0.0215  |g|= 0.136  |ddm|= 0.728
+  HOMO = -0.310990040834786  LUMO = -0.0178023792036562  gap/eV = 7.97804

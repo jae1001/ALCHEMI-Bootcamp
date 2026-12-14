@@ -1114,3 +1114,37 @@ Converged! =D
     Time elapsed since start of run_optimizer: 241254.988 seconds
 pmpmpm_rx_B0015: converged in 107 steps, relaxation -348.8 kJ/mol, RMSD 1.54 A
 [2026-12-13 18:31:46 UTC] GPU 1 worker 1708636: relax exit 0
+[2026-12-13 18:31:46 UTC] GPU 1 worker 1708636: committed: pmpmpm_rx_B0015 B97-3c relaxation
+[2026-12-13 18:31:49 UTC] GPU 1 worker 1708636: pushed
+[2026-12-13 18:31:49 UTC] GPU 1 worker 1708636: --sdf qm/relax/pmpmpm_rx_B0015_b973c.sdf --name pmpmpm_rx_B0015 --tag pmpmpm_rx_B0015 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_rx_B0015_def2-svp.log
+pmpmpm_rx_B0015: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.38291322  443.5 s
+  cycle   1  E = -15100.68857487  277.2 s
+  cycle   2  E = -15106.47821745  259.1 s
+  cycle   3  E = -15106.51834714  239.9 s
+  cycle   4  E = -15106.53890865  226.3 s
+  cycle   5  E = -15106.53937835  204.1 s
+  cycle   6  E = -15106.53949274  188.0 s
+  cycle   7  E = -15106.53950402  174.2 s
+  cycle   8  E = -15106.53950635  163.7 s
+  cycle   9  E = -15106.53950664  151.8 s
+  cycle  10  E = -15106.53950669  139.9 s
+  cycle  11  E = -15106.53950670  127.7 s
+pmpmpm_rx_B0015 def2-svp: E = -15106.53950670 Eh, converged True, 12 cycles, 43.3 min
+[2026-12-13 19:15:06 UTC] GPU 1 worker 1708636: exit 0
+[2026-12-13 19:15:06 UTC] GPU 1 worker 1708636: --sdf qm/relax/pmpmpm_rx_B0015_b973c.sdf --name pmpmpm_rx_B0015 --tag pmpmpm_rx_B0015 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pmpmpm_rx_B0015_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_rx_B0015_def2-tzvp.log
+pmpmpm_rx_B0015: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_rx_B0015_def2-svp.chk
+WARN: 2 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.25767554  7843.0 s
+  cycle   1  E = -15120.28316211  3082.0 s
+  cycle   2  E = -15120.30468763  2595.5 s
+  cycle   3  E = -15120.30771743  2402.1 s
+  cycle   4  E = -15120.30801938  2219.2 s
+  cycle   5  E = -15120.30803862  1924.6 s
+  cycle   6  E = -15120.30804182  1798.4 s
+  cycle   7  E = -15120.30804215  1512.9 s
+pmpmpm_rx_B0015 def2-tzvp: E = -15120.30804215 Eh, converged True, 8 cycles, 387.9 min
+[2026-12-14 01:44:46 UTC] GPU 1 worker 1708636: exit 0
