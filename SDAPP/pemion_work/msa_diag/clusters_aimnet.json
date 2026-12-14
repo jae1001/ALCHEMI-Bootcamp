@@ -1,0 +1,291 @@
+{
+  "label": "methanesulfonic acid clusters, H-bond motif test; AIMNet2+Coulomb+D3 (pemion_lib.build_model), gas phase; energies in kJ/mol",
+  "settings": {
+    "batch_size": 64,
+    "fire_fmax": 0.02,
+    "fire_steps": 2000,
+    "final_fmax": 0.002,
+    "final_steps": 10000,
+    "refill_every": 10,
+    "n_starts": {
+      "3": 512,
+      "4": 768
+    },
+    "seed": 42000000,
+    "hbond_cut_A": 2.2
+  },
+  "monomer_energy_eV": -18084.98646213346,
+  "clusters": [
+    {
+      "name": "msa_n3_ring3",
+      "n": 3,
+      "motif": "ring3",
+      "hbonds": 3,
+      "doubles": 0,
+      "rings": [
+        3
+      ],
+      "open": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "energy_eV": -54256.54157638911,
+      "rel_to_lowest_same_n_kJ": 0.0,
+      "times_found_within_0.1kJ": 1,
+      "binding_kJ": -152.65812653890256,
+      "interaction_kJ": -191.88722307686416,
+      "two_body_kJ": -174.8177721819058,
+      "many_body_kJ": -17.06945089495835,
+      "pair_interactions_kJ": {
+        "01": -44.01630830000002,
+        "02": -58.6726011289154,
+        "12": -72.12886275299039
+      }
+    },
+    {
+      "name": "msa_n3_double1_open1",
+      "n": 3,
+      "motif": "double1+open1",
+      "hbonds": 3,
+      "doubles": 1,
+      "rings": [],
+      "open": 1,
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "energy_eV": -54256.51459725835,
+      "rel_to_lowest_same_n_kJ": 2.603090391519974,
+      "times_found_within_0.1kJ": 1,
+      "binding_kJ": -150.05503614738257,
+      "interaction_kJ": -196.18518490490763,
+      "two_body_kJ": -188.60938518286437,
+      "many_body_kJ": -7.575799722043257,
+      "pair_interactions_kJ": {
+        "01": -17.486219959924252,
+        "02": -117.96055720342818,
+        "12": -53.162608019511936
+      }
+    },
+    {
+      "name": "msa_n3_open2",
+      "n": 3,
+      "motif": "open2",
+      "hbonds": 2,
+      "doubles": 0,
+      "rings": [],
+      "open": 2,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "energy_eV": -54256.252829623474,
+      "rel_to_lowest_same_n_kJ": 27.859827580658692,
+      "times_found_within_0.1kJ": 1,
+      "binding_kJ": -124.79829895824386,
+      "interaction_kJ": -142.4481291299606,
+      "two_body_kJ": -140.99491049960307,
+      "many_body_kJ": -1.4532186303575259,
+      "pair_interactions_kJ": {
+        "01": -40.34124028625179,
+        "02": -68.82614351837388,
+        "12": -31.82752669497738
+      }
+    },
+    {
+      "name": "msa_n4_double1_open2",
+      "n": 4,
+      "motif": "double1+open2",
+      "hbonds": 4,
+      "doubles": 1,
+      "rings": [],
+      "open": 2,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "energy_eV": -72342.19757769689,
+      "rel_to_lowest_same_n_kJ": 0.0,
+      "times_found_within_0.1kJ": 1,
+      "binding_kJ": -217.2588361411868,
+      "interaction_kJ": -267.4688967818586,
+      "two_body_kJ": -266.2167496020896,
+      "many_body_kJ": -1.252147179768997,
+      "pair_interactions_kJ": {
+        "01": -65.7559316295789,
+        "02": -5.339329860900539,
+        "03": -55.175278985743724,
+        "12": -27.387478233246714,
+        "13": -5.28263004382572,
+        "23": -107.276100848794
+      }
+    },
+    {
+      "name": "msa_n4_ring4",
+      "n": 4,
+      "motif": "ring4",
+      "hbonds": 4,
+      "doubles": 0,
+      "rings": [
+        4
+      ],
+      "open": 0,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "energy_eV": -72342.1823354479,
+      "rel_to_lowest_same_n_kJ": 1.4706534562347255,
+      "times_found_within_0.1kJ": 1,
+      "binding_kJ": -215.7881826849521,
+      "interaction_kJ": -260.9633370714586,
+      "two_body_kJ": -227.7746820350739,
+      "many_body_kJ": -33.188655036384716,
+      "pair_interactions_kJ": {
+        "01": -50.12138482682516,
+        "02": -41.7125280025418,
+        "03": -20.830601569999807,
+        "12": -22.698685347200353,
+        "13": -48.58561047228646,
+        "23": -43.825871816220335
+      }
+    },
+    {
+      "name": "msa_n4_ring3_open1",
+      "n": 4,
+      "motif": "ring3+open1",
+      "hbonds": 4,
+      "doubles": 0,
+      "rings": [
+        3
+      ],
+      "open": 1,
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "energy_eV": -72342.17088006927,
+      "rel_to_lowest_same_n_kJ": 2.5759294675366493,
+      "times_found_within_0.1kJ": 1,
+      "binding_kJ": -214.68290667365017,
+      "interaction_kJ": -277.3069043115458,
+      "two_body_kJ": -266.50532352111674,
+      "many_body_kJ": -10.801580790429057,
+      "pair_interactions_kJ": {
+        "01": -69.72888652578209,
+        "02": -15.139301700258311,
+        "03": 1.3590442486825065,
+        "12": -55.03558681133833,
+        "13": -85.01946004194802,
+        "23": -42.94113269047248
+      }
+    },
+    {
+      "name": "msa_n4_open3",
+      "n": 4,
+      "motif": "open3",
+      "hbonds": 3,
+      "doubles": 0,
+      "rings": [],
+      "open": 3,
+      "edges": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "energy_eV": -72341.9892362093,
+      "rel_to_lowest_same_n_kJ": 20.101897625079197,
+      "times_found_within_0.1kJ": 1,
+      "binding_kJ": -197.1569385161076,
+      "interaction_kJ": -231.66730973266718,
+      "two_body_kJ": -218.710695457386,
+      "many_body_kJ": -12.956614275281169,
+      "pair_interactions_kJ": {
+        "01": -67.82829044470624,
+        "02": 1.7394636039596734,
+        "03": -68.84454731842402,
+        "12": -26.628846779418144,
+        "13": 1.7031720414474578,
+        "23": -58.851646560244724
+      }
+    }
+  ]
+}
