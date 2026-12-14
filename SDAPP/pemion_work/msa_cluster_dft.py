@@ -10,11 +10,12 @@ Same functional, basis, grids and SCF route as the trimer single points (qm_sing
 xc "wb97m-d3bj", direct J/K, grids level 3), conv_tol 1e-9. No counterpoise: the TZVP dimer BSSE was 2-5 kJ/mol
 (msa_dft.py), similar for AIMNet2-vs-DFT in every motif, and the trimer comparison has none either.
 Each SCF is cached in msa_diag/cluster_dft_cache.json (restart skips finished ones). Writes
-msa_diag/clusters_comparison.json.
-  CUDA_VISIBLE_DEVICES=0 python msa_cluster_dft.py
+msa_diag/clusters_comparison.json. --acid bsa: benzenesulfonic acid clusters (bsa_clusters*.json, bsa_cluster_dft_cache.json).
+  CUDA_VISIBLE_DEVICES=0 python msa_cluster_dft.py [--acid bsa]
 """
 from __future__ import annotations
 
+import argparse
 import itertools
 import json
 import time
@@ -29,7 +30,11 @@ WORK = Path(__file__).resolve().parent
 OUT = WORK / "msa_diag"
 H = 2625.499639
 BASIS = "def2-tzvp"
-cache_path = OUT / "cluster_dft_cache.json"
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--acid", choices=["msa", "bsa"], default="msa")
+ACID = _ap.parse_args().acid
+PRE = "" if ACID == "msa" else "bsa_"
+cache_path = OUT / f"{PRE}cluster_dft_cache.json"
 cache = json.loads(cache_path.read_text()) if cache_path.exists() else {}
 
 
@@ -52,13 +57,13 @@ def scf(key, sym, pos):
 
 
 def main():
-    ms = {m.GetProp("_Name"): m for m in Chem.SDMolSupplier(str(OUT / "clusters.sdf"), removeHs=False, sanitize=False)}
-    ai = json.loads((OUT / "clusters_aimnet.json").read_text())
-    mono = ms["msa_monomer"]
+    ms = {m.GetProp("_Name"): m for m in Chem.SDMolSupplier(str(OUT / f"{PRE}clusters.sdf"), removeHs=False, sanitize=False)}
+    ai = json.loads((OUT / f"{PRE}clusters_aimnet.json").read_text())
+    mono = ms[f"{ACID}_monomer"]
     n1 = mono.GetNumAtoms()
     sym1 = [a.GetSymbol() for a in mono.GetAtoms()]
-    e_mono = scf("msa_monomer", sym1, mono.GetConformer().GetPositions())
-    out = {"label": "methanesulfonic acid clusters, H-bond motif test: wB97M-D3(BJ)/def2-TZVP at AIMNet2+Coulomb+D3 "
+    e_mono = scf(f"{ACID}_monomer", sym1, mono.GetConformer().GetPositions())
+    out = {"label": f"{ACID}: " + "methanesulfonic (msa) / benzenesulfonic (bsa) acid clusters, H-bond motif test: wB97M-D3(BJ)/def2-TZVP at AIMNet2+Coulomb+D3 "
                     "geometries vs AIMNet2, gas phase; energies in kJ/mol; error = AIMNet2 - DFT", "clusters": []}
     for c in sorted(ai["clusters"], key=lambda c: (c["n"], c["energy_eV"])):  # trimers first
         name, n = c["name"], c["n"]
@@ -79,7 +84,7 @@ def main():
             row[f"error_{k}"] = row[f"AIMNet2_{k}"] - row[f"DFT_{k}"]
         row["error_binding_per_hbond"] = row["error_binding"] / max(c["hbonds"], 1)
         out["clusters"].append(row)
-        (OUT / "clusters_comparison.json").write_text(json.dumps(out, indent=2))
+        (OUT / f"{PRE}clusters_comparison.json").write_text(json.dumps(out, indent=2))
         print({k: (round(v, 1) if isinstance(v, float) else v) for k, v in row.items()}, flush=True)
 
 
