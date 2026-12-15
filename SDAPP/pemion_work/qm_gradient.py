@@ -32,11 +32,11 @@ WORK = Path(__file__).resolve().parent
 HARTREE_EV, BOHR = 27.211386245988, 0.52917721092
 
 
-def main(sp_json: Path):
+def main(sp_json: Path, df: bool = False, suffix: str = ""):
     sp = json.loads(sp_json.read_text())
     tag = sp["tag"] or sp["name"]
     basis, xc = sp["method"]["basis"], sp["method"]["xc"]
-    stem = WORK / "qm" / f"{tag}_{basis}_grad"
+    stem = WORK / "qm" / f"{tag}_{basis}_grad{suffix}"
     sdf = Path(sp["source_sdf"])
     m = load(sdf if sdf.is_absolute() else WORK / sdf, sp["name"])
     symbols = [x.GetSymbol() for x in m.GetAtoms()]
@@ -45,6 +45,8 @@ def main(sp_json: Path):
                 unit="Angstrom", verbose=4, output=f"{stem}.log", max_memory=50000)
     assert mol.natm == sp["natm"] and mol.nao == sp["nao"]
     mf = dft.RKS(mol, xc=xc)
+    if df:   # 15 Dec 2026: direct J/K took 6 h per 380-atom structure (2.4 h SCF + 3.7 h gradient) on an A6000
+        mf = mf.density_fit(auxbasis="def2-universal-jkfit")
     mf.grids.level = sp["method"]["grids_level"]
     mf.conv_tol = 1e-8                     # tighter than the 1e-6 single point: the gradient needs a tight density
     mf.max_cycle = 60
@@ -72,14 +74,19 @@ def main(sp_json: Path):
     if not mf.converged:
         raise SystemExit(f"{tag}: SCF not converged")
     t0 = time.time()
-    g = mf.nuc_grad_method().kernel()
+    gm = mf.nuc_grad_method()
+    if df:
+        gm.auxbasis_response = True
+    g = gm.kernel()
     g = g.get() if isinstance(g, cupy.ndarray) else np.asarray(g)
     t_grad = time.time() - t0
     forces = -g * HARTREE_EV / BOHR
     np.savez(f"{stem}.npz", symbols=np.array(symbols), positions_A=pos, energy_hartree=float(e), gradient_hartree_bohr=g,
              forces_eV_A=forces)
     res = {"tag": tag, "name": sp["name"], "source_sdf": sp["source_sdf"], "word": sp.get("word"),
-           "single_point_json": str(sp_json.name), "method": {**sp["method"], "conv_tol": 1e-8},
+           "single_point_json": str(sp_json.name), "method": {**sp["method"], "conv_tol": 1e-8,
+                                                              **({"scf": "RKS, density-fitted J/K (def2-universal-jkfit) "
+                                                                         "on GPU, auxbasis response"} if df else {})},
            "e_tot_hartree": float(e), "e_single_point_hartree": sp["e_tot_hartree"],
            "e_difference_microhartree": (float(e) - sp["e_tot_hartree"]) * 1e6,
            "max_force_eV_A": float(np.linalg.norm(forces, axis=1).max()),
@@ -99,4 +106,8 @@ def main(sp_json: Path):
 
 if __name__ == "__main__":
     lib.num_threads(int(os.environ.get("QM_THREADS", 8)))
-    main(Path(sys.argv[1]))
+    # usage: qm_gradient.py <single point json> [--df] [--suffix S]   (env QM_GRAD_DF=1 also selects --df)
+    args = sys.argv[1:]
+    df = "--df" in args or os.environ.get("QM_GRAD_DF") == "1"
+    suffix = args[args.index("--suffix") + 1] if "--suffix" in args else ""
+    main(Path(args[0]), df=df, suffix=suffix)
