@@ -158,6 +158,28 @@
       "error_two_body": -33.35492791252602,
       "error_many_body": 1.5368224603100202,
       "error_binding_per_hbond": -6.062412172248763
+    },
+    {
+      "name": "bsa_n4_open3",
+      "n": 4,
+      "motif": "open3",
+      "hbonds": 3,
+      "doubles": 0,
+      "rings": [],
+      "open": 3,
+      "DFT_binding": -186.79301276524004,
+      "DFT_interaction": -217.75703689423585,
+      "DFT_two_body": -208.76786469679575,
+      "DFT_many_body": -8.989172197440098,
+      "AIMNet2_binding": -204.10745505002978,
+      "AIMNet2_interaction": -241.81688595121932,
+      "AIMNet2_two_body": -241.27442609360406,
+      "AIMNet2_many_body": -0.5424598576152562,
+      "error_binding": -17.31444228478975,
+      "error_interaction": -24.059849056983467,
+      "error_two_body": -32.50656139680831,
+      "error_many_body": 8.446712339824842,
+      "error_binding_per_hbond": -5.771480761596583
     }
   ]
 }

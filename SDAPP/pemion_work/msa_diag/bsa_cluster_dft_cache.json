@@ -404,5 +404,40 @@
   "natm": 32,
   "seconds": 704.3,
   "engine": "gpu4pyscf"
+ },
+ "bsa_n4_open3|02": {
+  "e": -1712.9697677927297,
+  "nao": 704,
+  "natm": 32,
+  "seconds": 1028.3,
+  "engine": "gpu4pyscf"
+ },
+ "bsa_n4_open3|03": {
+  "e": -1712.9681590410516,
+  "nao": 704,
+  "natm": 32,
+  "seconds": 594.3,
+  "engine": "gpu4pyscf"
+ },
+ "bsa_n4_open3|12": {
+  "e": -1712.9525609190175,
+  "nao": 704,
+  "natm": 32,
+  "seconds": 531.9,
+  "engine": "gpu4pyscf"
+ },
+ "bsa_n4_open3|13": {
+  "e": -1712.9568341897168,
+  "nao": 704,
+  "natm": 32,
+  "seconds": 609.0,
+  "engine": "gpu4pyscf"
+ },
+ "bsa_n4_open3|23": {
+  "e": -1712.9587865168337,
+  "nao": 704,
+  "natm": 32,
+  "seconds": 626.2,
+  "engine": "gpu4pyscf"
  }
 }
