@@ -5211,3 +5211,6 @@ The support for low-rank overlap matrix is not fully tested. Please report any b
   cycle   7  E = -15120.28344978  1307.2 s
 pppppp_rx_B0000 def2-tzvp: E = -15120.28344978 Eh, converged True, 8 cycles, 329.9 min
 [2026-12-14 15:53:03 UTC] GPU 0 worker 1707736: exit 0
+[2026-12-14 15:53:03 UTC] GPU 0 worker 1707736: committed: pppppp_rx_B0000 def2-tzvp
+[2026-12-14 15:53:06 UTC] GPU 0 worker 1707736: pushed
+[2026-12-14 15:53:06 UTC] GPU 0 worker 1707736: no jobs left

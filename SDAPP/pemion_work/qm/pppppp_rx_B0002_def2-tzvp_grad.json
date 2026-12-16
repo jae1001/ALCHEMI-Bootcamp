@@ -1,0 +1,35 @@
+{
+  "tag": "pppppp_rx_B0002",
+  "name": "pppppp_rx_B0002",
+  "source_sdf": "qm/relax/pppppp_rx_B0002_b973c.sdf",
+  "word": "pppppp",
+  "single_point_json": "pppppp_rx_B0002_def2-tzvp.json",
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-tzvp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-08,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "e_tot_hartree": -15120.291697671566,
+  "e_single_point_hartree": -15120.291697595925,
+  "e_difference_microhartree": -0.0756408553570509,
+  "max_force_eV_A": 2.4521230725528076,
+  "rms_force_eV_A": 0.7335336250941034,
+  "net_force_eV_A": 0.02076343711769221,
+  "scf_cycles": 4,
+  "scf_seconds": 7578.7,
+  "gradient_seconds": 12387.3,
+  "software": {
+    "gpu4pyscf": "1.9.3",
+    "pyscf": "2.15.1",
+    "cupy": "14.2.0",
+    "python": "3.12.13",
+    "gpu": "NVIDIA RTX A6000"
+  },
+  "finished_utc": "2026-12-15T19:00:00+00:00"
+}

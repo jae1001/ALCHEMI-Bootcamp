@@ -1,0 +1,35 @@
+{
+  "tag": "pmpmpm_rx_B0015",
+  "name": "pmpmpm_rx_B0015",
+  "source_sdf": "qm/relax/pmpmpm_rx_B0015_b973c.sdf",
+  "word": "pmpmpm",
+  "single_point_json": "pmpmpm_rx_B0015_def2-tzvp.json",
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-tzvp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-08,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "e_tot_hartree": -15120.308042227281,
+  "e_single_point_hartree": -15120.30804214729,
+  "e_difference_microhartree": -0.07999187801033258,
+  "max_force_eV_A": 2.444969241625517,
+  "rms_force_eV_A": 0.7314249687293298,
+  "net_force_eV_A": 0.014976013195718906,
+  "scf_cycles": 4,
+  "scf_seconds": 9081.3,
+  "gradient_seconds": 13490.9,
+  "software": {
+    "gpu4pyscf": "1.9.3",
+    "pyscf": "2.15.1",
+    "cupy": "14.2.0",
+    "python": "3.12.13",
+    "gpu": "NVIDIA RTX A6000"
+  },
+  "finished_utc": "2026-12-15T07:54:47+00:00"
+}
