@@ -1530,3 +1530,38 @@ Converged! =D
     Time elapsed since start of run_optimizer: 143605.036 seconds
 pmpmpm_rx_B0000: converged after 140 steps, relaxation -389.8 kJ/mol, RMSD 0.94 A
 [2026-12-16 01:37:06 UTC] GPU 1 worker 1741090: relax exit 0
+[2026-12-16 01:37:07 UTC] GPU 1 worker 1741090: committed: pmpmpm_rx_B0000 B97-3c relaxation
+[2026-12-16 01:37:09 UTC] GPU 1 worker 1741090: pushed
+[2026-12-16 01:37:09 UTC] GPU 1 worker 1741090: --sdf qm/relax/pmpmpm_rx_B0000_b973c.sdf --name pmpmpm_rx_B0000 --tag pmpmpm_rx_B0000 --basis def2-svp
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_rx_B0000_def2-svp.log
+pmpmpm_rx_B0000: 380 atoms, 1802 electrons, 4162 basis functions (def2-svp), wb97m-d3bj, grids level 3; guess minao
+  cycle   0  E = -15102.44749821  527.8 s
+  cycle   1  E = -15100.83797337  336.3 s
+  cycle   2  E = -15106.50864445  311.3 s
+  cycle   3  E = -15106.54864491  287.7 s
+  cycle   4  E = -15106.56999452  270.4 s
+  cycle   5  E = -15106.57052034  242.4 s
+  cycle   6  E = -15106.57064616  221.6 s
+  cycle   7  E = -15106.57065844  204.5 s
+  cycle   8  E = -15106.57066102  192.4 s
+  cycle   9  E = -15106.57066137  179.1 s
+  cycle  10  E = -15106.57066144  164.2 s
+  cycle  11  E = -15106.57066145  151.1 s
+  cycle  12  E = -15106.57066145  140.2 s
+pmpmpm_rx_B0000 def2-svp: E = -15106.57066145 Eh, converged True, 13 cycles, 53.8 min
+[2026-12-16 02:31:00 UTC] GPU 1 worker 1741090: exit 0
+[2026-12-16 02:31:00 UTC] GPU 1 worker 1741090: --sdf qm/relax/pmpmpm_rx_B0000_b973c.sdf --name pmpmpm_rx_B0000 --tag pmpmpm_rx_B0000 --basis def2-tzvp --conv-tol 1e-6 --guess-chk qm/pmpmpm_rx_B0000_def2-svp.chk
+output file: /home/jae1001/ALCHEMI-Bootcamp/SDAPP/pemion_work/qm/pmpmpm_rx_B0000_def2-tzvp.log
+pmpmpm_rx_B0000: 380 atoms, 1802 electrons, 8502 basis functions (def2-tzvp), wb97m-d3bj, grids level 3; guess projected from pmpmpm_rx_B0000_def2-svp.chk
+WARN: 2 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+The support for low-rank overlap matrix is not fully tested. Please report any bug you encountered to the developers.
+  cycle   0  E = -15120.26788373  9749.7 s
+  cycle   1  E = -15120.29346152  3805.0 s
+  cycle   2  E = -15120.31476707  3168.1 s
+  cycle   3  E = -15120.31776170  2950.9 s
+  cycle   4  E = -15120.31806569  2689.7 s
+  cycle   5  E = -15120.31808628  2310.8 s
+  cycle   6  E = -15120.31808944  2162.4 s
+  cycle   7  E = -15120.31808977  1816.5 s
+pmpmpm_rx_B0000 def2-tzvp: E = -15120.31808977 Eh, converged True, 8 cycles, 476.0 min
+[2026-12-16 10:28:35 UTC] GPU 1 worker 1741090: exit 0
