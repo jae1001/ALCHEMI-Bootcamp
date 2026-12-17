@@ -55,8 +55,9 @@ def main(sp_json: Path, df: bool = False, suffix: str = ""):
     keep = Path(f"{stem}.guess.chk")       # the run rewrites its own .chk from cycle 0, so read the guess from a copy
     mf.chkfile = str(own)
     if guess.exists():
-        keep.write_bytes(guess.read_bytes())
-        dm0 = mf.init_guess_by_chkfile(str(keep), project=False)
+        if guess == own:
+            keep.write_bytes(own.read_bytes())
+        dm0 = mf.init_guess_by_chkfile(str(keep if guess == own else guess), project=False)
     else:                                  # some early single points kept no .chk (14 Dec 2026): full SCF from minao
         mf.max_cycle = 100
         dm0, guess = None, Path("minao")
@@ -100,6 +101,8 @@ def main(sp_json: Path, df: bool = False, suffix: str = ""):
            "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     Path(f"{stem}.json").write_text(json.dumps(res, indent=2))
     keep.unlink(missing_ok=True)
+    if (WORK / "qm" / f"{tag}_{basis}.chk").exists():   # 0.6 GB each; the disk filled up on 17 Dec 2026
+        own.unlink(missing_ok=True)
     print(f"{tag}: E = {e:.10f} (single point {sp['e_tot_hartree']:.10f}), max |F| {res['max_force_eV_A']:.3f} eV/A, "
           f"SCF {t_scf / 60:.0f} min, gradient {t_grad / 60:.0f} min", flush=True)
 

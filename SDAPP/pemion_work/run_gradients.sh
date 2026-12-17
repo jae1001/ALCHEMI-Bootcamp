@@ -24,6 +24,7 @@ for f in $(ls qm/*_rx_*_def2-tzvp.json; ls qm/*_def2-tzvp.json | grep -v _rx_); 
     tag=$(basename "$f" _def2-tzvp.json)
     [ -f qm/${tag}_def2-tzvp_grad.json ] && continue
     claim $tag || continue
+    while [ "$(df --output=avail -BG . | tail -1 | tr -dc 0-9)" -lt 5 ]; do say "under 5 GB free on disk, waiting"; sleep 600; done
     say "start $tag"
     ${QM_PY:-$HOME/qm-venv/bin/python} -W ignore qm_gradient.py "$f"; say "exit $? $tag"
 done
