@@ -1,6 +1,7 @@
 #!/bin/bash
 # wB97M-D3(BJ)/def2-TZVP forces (qm_gradient.py, direct J/K) for every finished TZVP single point that has none yet,
-# on the GPU given by CUDA_VISIBLE_DEVICES; relaxed (_rx_) structures first. Force labels for fine-tuning AIMNet2
+# on the GPU given by CUDA_VISIBLE_DEVICES; tags in qm/grad_priority.txt first
+# (17 Dec 2026: the unrelaxed partners of the _rx_ structures, to test energy-force consistency), then relaxed (_rx_) ones. Force labels for fine-tuning AIMNet2
 # (plan step 3, 14 Dec 2026). Several workers (one per GPU) share the list through claims qm/claims/grad_<tag>/owner
 # (a claim whose worker is gone is taken over). Re-run to pick up new single points.
 # Density fitting (qm_gradient.py --df) is not usable here: wB97M's range-separated K made the DF tensors exceed
@@ -20,7 +21,7 @@ claim() {
         mkdir -p "$d" && echo $$ > "$d/owner"
     ) 9> qm/claims/.lock
 }
-for f in $(ls qm/*_rx_*_def2-tzvp.json; ls qm/*_def2-tzvp.json | grep -v _rx_); do
+for f in $(sed "s|.*|qm/&_def2-tzvp.json|" qm/grad_priority.txt 2>/dev/null; ls qm/*_rx_*_def2-tzvp.json; ls qm/*_def2-tzvp.json | grep -v _rx_); do
     tag=$(basename "$f" _def2-tzvp.json)
     [ -f qm/${tag}_def2-tzvp_grad.json ] && continue
     claim $tag || continue
