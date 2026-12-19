@@ -17,7 +17,7 @@ clusters of one acid are predicted from training on the other acid's. Hyperparam
   python finetune_pemion.py --check              # correction route vs the full pipeline, and force finite differences
   python finetune_pemion.py --cv [--epochs N]    # leave-one-group-out -> finetune/cv.json
   python finetune_pemion.py --final              # train on everything -> finetune/energy_mlp.pt
-  options: --device cpu|cuda  --no-clusters  --no-forces  --cluster-basis def2-qzvp  --cluster-cv
+  options: --reg R  --s-e kJ  --no-rx  --suffix S  --device cpu|cuda (GPU: about 3-4 min per fold, CPU: 20-50 min)  --no-clusters  --no-forces  --cluster-basis def2-qzvp  --cluster-cv
 """
 from __future__ import annotations
 
@@ -39,7 +39,7 @@ import pemion_lib as L  # noqa: E402
 
 OUT = WORK / "finetune"
 HA_EV, EV_KJ = 27.211386245988, L.EV_TO_KJ
-S_E, S_F, S_I = 10.0 / EV_KJ, 0.10, 2.0 / EV_KJ      # eV, eV/A, eV
+S_F, S_I = 0.10, 2.0 / EV_KJ                         # eV/A, eV (energy scale: --s-e)
 REG, LR, SEED = 1e-2, 3e-4, 1
 
 
@@ -48,6 +48,9 @@ def args_():
     for f in ("check", "cv", "final", "no-clusters", "no-forces", "cluster-cv"):
         p.add_argument(f"--{f}", action="store_true")
     p.add_argument("--no-rx", action="store_true", help="leave the B97-3c-relaxed structures out of training and test")
+    p.add_argument("--reg", type=float, default=REG, help="pull towards the base weights (larger = less overfitting)")
+    p.add_argument("--s-e", type=float, default=10.0, help="energy loss scale in kJ/mol (larger = energies weigh less)")
+    p.add_argument("--suffix", default="", help="added to the output file names, e.g. _36")
     p.add_argument("--device", default="cpu")
     p.add_argument("--epochs", type=int, default=60)
     p.add_argument("--cluster-basis", default="def2-tzvp")
@@ -187,7 +190,7 @@ class Pemion:
                 r = tri[i]
                 # energies of all training trimers (cheap: cached features), offset c eliminated
                 res = torch.stack([self.d_energy(mlp, q) for q in tri]) - tE
-                le = (((res - res.mean()) / S_E) ** 2).mean()
+                le = (((res - res.mean()) / (self.a.s_e / EV_KJ)) ** 2).mean()
                 lf = li = torch.zeros((), device=self.dev, dtype=torch.float64)
                 if not self.a.no_forces:
                     _, f = self.d_energy_forces(mlp, r, True)
@@ -196,7 +199,7 @@ class Pemion:
                     li = torch.stack([((self.d_int(mlp, q) - q["dEint"]) / S_I) ** 2 for q in clu]).mean()
                 reg = sum(((p - w) ** 2).sum() for p, w in zip(mlp.parameters(), w0))
                 opt.zero_grad()
-                (le + lf + li + REG * reg).backward()
+                (le + lf + li + self.a.reg * reg).backward()
                 torch.nn.utils.clip_grad_norm_(mlp.parameters(), 10.0)
                 opt.step()
                 sched.step()
@@ -301,9 +304,9 @@ def main():
     gs = groups(tri)
     print(f"{len(tri)} trimers ({len(gs)} groups), {len(clu)} cluster interaction energies", flush=True)
     info = {"label": "fine-tuning of AIMNet2's energy_mlp; residuals = DFT - model", "epochs": a.epochs, "lr": LR,
-            "reg": REG, "scales_eV": [S_E, S_F, S_I], "seed": SEED, "forces": not a.no_forces,
+            "reg": a.reg, "scales_eV": [a.s_e / EV_KJ, S_F, S_I], "seed": SEED, "forces": not a.no_forces,
             "cluster_basis": None if a.no_clusters else a.cluster_basis, "n_trimers": len(tri), "n_groups": len(gs)}
-    name = ("_nof" if a.no_forces else "") + ("_noclu" if a.no_clusters else "") + ("_norx" if a.no_rx else "")
+    name = ("_nof" if a.no_forces else "") + ("_noclu" if a.no_clusters else "") + ("_norx" if a.no_rx else "") + a.suffix
     if a.cv:
         rows = []
         for k, g in enumerate(gs[: a.max_folds or None]):
