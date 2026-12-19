@@ -14,6 +14,8 @@ On ruby (2 x RTX A6000) the user runs other jobs on GPU 0 (2026-12-03: "I am run
 
 **Current rule (2026-12-10 ~23:45 UTC):** I asked whether GPU 1 (idle all day) could take the two waiting B97-3c relaxations, and the user said "yes, use GPU 1". Pemion follow-up work may now use both GPUs: 4 relax workers on GPU 0 and 2 on GPU 1. If mow26 (or anyone else) shows up on GPU 1 again, ask before adding more there.
 
+**Current rule (2026-12-19): both ruby GPUs must be free by 09:00 on Monday 2026-12-21** - the user promised them to their student. The force queue runs with `DEADLINE="2026-12-21 08:30"` (run_gradients.sh starts nothing that may not finish and kills leftovers). From then on launch nothing on ruby's GPUs, not even leftovers, until the user says so; CPU-only work (fine-tuning CV) does not use them.
+
 **Why:** the user's own GPU 0 work must not be slowed or blocked by agent-launched jobs.
 
 **How to apply:** pin every pemion launch to the GPU allowed by the current rule (now both, for the follow-up). Ask before using the other GPU, even if `nvidia-smi` shows it idle. To move or free a GPU, kill the worker (bash) and its python child (qm_single_point.py / qm_relax.py) by PID, then start a worker pinned to the allowed GPU: the claim is taken over and the job resumes from its checkpoint or last relaxation step. Related: [[user-compute-setup]], [[pemion-run-operations]].
