@@ -1,0 +1,31 @@
+Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:333)
+/home/jae1001/ALCHEMI-Bootcamp/.venv/lib/python3.12/site-packages/nvalchemi/models/aimnet2.py:354: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:838.)
+  values = [float(v) for v in (rc_s, rc_v) if v is not None]
+W1218 08:02:12.132000 1962472 torch/utils/cpp_extension.py:140] [3/0_1] No CUDA runtime is found, using CUDA_HOME='/opt/nvidia/hpc_sdk/Linux_x86_64/23.1/compilers'
+W1218 08:02:41.920000 1962472 torch/_dynamo/convert_frame.py:1853] [6/8] torch._dynamo hit config.recompile_limit (8)
+W1218 08:02:41.920000 1962472 torch/_dynamo/convert_frame.py:1853] [6/8]    function: 'neighbor_list' (/home/jae1001/ALCHEMI-Bootcamp/.venv/lib/python3.12/site-packages/nvalchemiops/torch/neighbors/__init__.py:102)
+W1218 08:02:41.920000 1962472 torch/_dynamo/convert_frame.py:1853] [6/8]    last reason: 6/7: cutoff == 15.0  # _batch_naive_neighbor_matrix_no_pbc(  # nvalchemiops/torch/neighbors/batch_naive.py:1968 in batch_naive_neighbor_list (_ops.py:871 in __call__)
+W1218 08:02:41.920000 1962472 torch/_dynamo/convert_frame.py:1853] [6/8] To log all recompilation reasons, use TORCH_LOGS="recompiles".
+W1218 08:02:41.920000 1962472 torch/_dynamo/convert_frame.py:1853] [6/8] To diagnose recompilation issues, see https://docs.pytorch.org/docs/main/user_guide/torch_compiler/compile/programming_model.recompilation.html
+mmmmmm_b2_B0049: dE correction route 14.105, full pipeline 14.105 kJ/mol; max |dF difference| 3.50e-06 of max |dF| 2.35e-02 eV/A
+force-loss gradient along itself: autograd 2.0184e-01, finite difference 2.0723e-01
+15 trimers in 10 groups: mmmmmm_b2_B0049; mmmmmm_b2_B0062; mmmmmm_b2_B0140; mmmmmm_bh_B0000, mmmmmm_bhs_B0001; pmpmpm_b2_B0007, pmpmpm_rx_B0007; pmpmpm_bh_B0000, pmpmpm_rx_B0000; pmpmpm_rx_B0015; pppppp_b2_B0005, pppppp_rx_B0005; pppppp_bhs_B0002, pppppp_rx_B0002; pppppp_rx_B0000
+no bsa_cluster_dft_cache_def2-qzvp.json: bsa clusters skipped
+15 trimers (10 groups), 40 cluster interaction energies
+fold 0: mmmmmm_b2_B0049    E error  -152.0 ->   +30.8 kJ/mol, F MAE 0.122 -> 0.093 eV/A  (1183 s)
+fold 1: mmmmmm_b2_B0062    E error  -172.1 ->  -116.2 kJ/mol, F MAE 0.111 -> 0.084 eV/A  (1198 s)
+fold 2: mmmmmm_b2_B0140    E error  -209.2 ->   -35.7 kJ/mol, F MAE 0.121 -> 0.084 eV/A  (1192 s)
+fold 3: mmmmmm_bh_B0000    E error  -111.7 ->   +82.9 kJ/mol, F MAE 0.113 -> 0.084 eV/A  (1087 s)
+fold 3: mmmmmm_bhs_B0001   E error  -109.2 ->   +85.7 kJ/mol, F MAE 0.113 -> 0.084 eV/A  (1088 s)
+fold 4: pmpmpm_b2_B0007    E error   -55.3 ->   -35.0 kJ/mol, F MAE 0.108 -> 0.071 eV/A  (1093 s)
+fold 4: pmpmpm_rx_B0007    E error  +228.6 ->   +25.8 kJ/mol, F MAE 0.100 -> 0.070 eV/A  (1093 s)
+fold 5: pmpmpm_bh_B0000    E error  -176.6 ->  -121.5 kJ/mol, F MAE 0.119 -> 0.093 eV/A  (1101 s)
+fold 5: pmpmpm_rx_B0000    E error  +257.5 ->   +56.9 kJ/mol, F MAE 0.115 -> 0.082 eV/A  (1101 s)
+fold 6: pmpmpm_rx_B0015    E error  +207.8 ->    -9.3 kJ/mol, F MAE 0.103 -> 0.071 eV/A  (1207 s)
+fold 7: pppppp_b2_B0005    E error  -100.8 ->   +63.9 kJ/mol, F MAE 0.108 -> 0.071 eV/A  (1097 s)
+fold 7: pppppp_rx_B0005    E error  +152.1 ->   +69.0 kJ/mol, F MAE 0.096 -> 0.065 eV/A  (1097 s)
+fold 8: pppppp_bhs_B0002   E error   -69.4 ->   -57.5 kJ/mol, F MAE 0.107 -> 0.073 eV/A  (1096 s)
+fold 8: pppppp_rx_B0002    E error  +159.4 ->   -65.4 kJ/mol, F MAE 0.102 -> 0.069 eV/A  (1097 s)
+fold 9: pppppp_rx_B0000    E error  +163.4 ->   +41.2 kJ/mol, F MAE 0.102 -> 0.065 eV/A  (1179 s)
+held out: E RMSE 164.7 -> 67.4 kJ/mol; F MAE 0.109 -> 0.077 eV/A

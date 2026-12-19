@@ -1,0 +1,35 @@
+{
+  "tag": "mmmmmm_r12_B0000",
+  "name": "mmmmmm_B0000",
+  "source_sdf": "production_round2/analysis/basins_lowest.sdf",
+  "word": "mmmmmm",
+  "single_point_json": "mmmmmm_r12_B0000_def2-tzvp.json",
+  "method": {
+    "xc": "wb97m-d3bj",
+    "basis": "def2-tzvp",
+    "dispersion": "D3(BJ) via pyscf-dispersion (from the xc keyword)",
+    "scf": "RKS, direct J/K on GPU (no density fitting)",
+    "grids_level": 3,
+    "conv_tol": 1e-08,
+    "charge": 0,
+    "spin": 0,
+    "environment": "gas phase"
+  },
+  "e_tot_hartree": -15120.315178668377,
+  "e_single_point_hartree": -15120.3151786064,
+  "e_difference_microhartree": -0.06197660695761442,
+  "max_force_eV_A": 0.8248599011472804,
+  "rms_force_eV_A": 0.2877496729326571,
+  "net_force_eV_A": 0.003943095157972628,
+  "scf_cycles": 13,
+  "scf_seconds": 30610.5,
+  "gradient_seconds": 13484.8,
+  "software": {
+    "gpu4pyscf": "1.9.3",
+    "pyscf": "2.15.1",
+    "cupy": "14.2.0",
+    "python": "3.12.13",
+    "gpu": "NVIDIA RTX A6000"
+  },
+  "finished_utc": "2026-12-19T03:10:16+00:00"
+}

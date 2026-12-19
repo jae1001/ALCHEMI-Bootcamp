@@ -47,6 +47,7 @@ def args_():
     p = argparse.ArgumentParser()
     for f in ("check", "cv", "final", "no-clusters", "no-forces", "cluster-cv"):
         p.add_argument(f"--{f}", action="store_true")
+    p.add_argument("--no-rx", action="store_true", help="leave the B97-3c-relaxed structures out of training and test")
     p.add_argument("--device", default="cpu")
     p.add_argument("--epochs", type=int, default=60)
     p.add_argument("--cluster-basis", default="def2-tzvp")
@@ -295,18 +296,23 @@ def main():
     if not (a.cv or a.final or a.cluster_cv):
         return
     tri, clu = p.trimers(), [] if a.no_clusters else p.clusters()
+    if a.no_rx:
+        tri = [r for r in tri if "_rx_" not in r["tag"]]
     gs = groups(tri)
     print(f"{len(tri)} trimers ({len(gs)} groups), {len(clu)} cluster interaction energies", flush=True)
     info = {"label": "fine-tuning of AIMNet2's energy_mlp; residuals = DFT - model", "epochs": a.epochs, "lr": LR,
             "reg": REG, "scales_eV": [S_E, S_F, S_I], "seed": SEED, "forces": not a.no_forces,
             "cluster_basis": None if a.no_clusters else a.cluster_basis, "n_trimers": len(tri), "n_groups": len(gs)}
-    name = ("_nof" if a.no_forces else "") + ("_noclu" if a.no_clusters else "")
+    name = ("_nof" if a.no_forces else "") + ("_noclu" if a.no_clusters else "") + ("_norx" if a.no_rx else "")
     if a.cv:
         rows = []
         for k, g in enumerate(gs[: a.max_folds or None]):
             t0 = time.time()
             tr = [tri[i] for i in range(len(tri)) if i not in g]
             mlp, c, hist = p.train(tr, clu, a.epochs)
+            with torch.no_grad():
+                fit = np.array([float(p.d_energy(mlp, r)) + c - r["dE"] for r in tr]) * EV_KJ
+            print(f"fold {k}: training structures, E RMSE {np.sqrt((fit ** 2).mean()):.1f} kJ/mol", flush=True)
             c0 = float(np.mean([r["dE"] for r in tr]))                     # base model with its own best offset
             for i in g:
                 r = tri[i]
@@ -315,13 +321,21 @@ def main():
                 fb, fa = force_stats(p, mlp, r)
                 rows.append({"tag": r["tag"], "word": r["word"], "fold": k, "E_dft_eV": r["E_dft"],
                              "E_err_base_kJ": (c0 - r["dE"]) * EV_KJ, "E_err_ft_kJ": (e + c - r["dE"]) * EV_KJ,
-                             "F_mae_base": fb, "F_mae_ft": fa})
+                             "F_mae_base": fb, "F_mae_ft": fa,
+                             "E_train_rmse_kJ": float(np.sqrt((fit ** 2).mean()))})
                 print(f"fold {k}: {r['tag']:18s} E error {rows[-1]['E_err_base_kJ']:+7.1f} -> {rows[-1]['E_err_ft_kJ']:+7.1f} "
                       f"kJ/mol, F MAE {fb:.3f} -> {fa:.3f} eV/A  ({time.time() - t0:.0f} s)", flush=True)
             (OUT / f"cv{name}.json").write_text(json.dumps({**info, "rows": rows}, indent=1))
         eb, ef = (np.array([r[k] for r in rows]) for k in ("E_err_base_kJ", "E_err_ft_kJ"))
         print(f"held out: E RMSE {np.sqrt((eb ** 2).mean()):.1f} -> {np.sqrt((ef ** 2).mean()):.1f} kJ/mol; F MAE "
               f"{np.mean([r['F_mae_base'] for r in rows]):.3f} -> {np.mean([r['F_mae_ft'] for r in rows]):.3f} eV/A")
+        # ranking: errors of energy differences between conformers of one isomer, relaxed and unrelaxed kept apart
+        for kind in ("unrelaxed", "relaxed"):
+            ix = [i for i, r in enumerate(rows) if ("_rx_" in r["tag"]) == (kind == "relaxed")]
+            pr = [(i, j) for i, j in itertools.combinations(ix, 2) if rows[i]["word"] == rows[j]["word"]]
+            if pr:
+                g = [np.sqrt(np.mean([(e[i] - e[j]) ** 2 for i, j in pr])) for e in (eb, ef)]
+                print(f"ranking, {kind}: RMS error of {len(pr)} same-isomer gaps {g[0]:.1f} -> {g[1]:.1f} kJ/mol")
     if a.cluster_cv:
         for held in ("msa", "bsa"):
             mlp, _, _ = p.train(tri, [q for q in clu if q["acid"] != held], a.epochs)
